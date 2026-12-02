@@ -259,7 +259,7 @@ return `<svg viewBox="0 0 100 170" aria-hidden="true"><rect x="43" y="96" width=
 function opts(){const D=DATA();for(const k in ORDER){const el=document.querySelector(`[data-f=${k}]`);const n=v=>R.filter(r=>r[k]===v).length;el.innerHTML=ORDER[k].filter(v=>n(v)).map(v=>`<button type="button" class="chip" aria-pressed="false" data-k="${k}" data-v="${esc(v)}">${esc(LABEL[v]||v)}</button>`).join('')}
 const subs=[...new Set(D.map(r=>r.sub).filter(Boolean))].sort((a,b)=>['Men','Women','Unisex','Junior','Racket bag','Backpack','Bag'].indexOf(a)-['Men','Women','Unisex','Junior','Racket bag','Backpack','Bag'].indexOf(b));
 document.querySelector('[data-f=sub]').innerHTML=subs.map(v=>`<button type="button" class="chip" aria-pressed="false" data-k="sub" data-v="${esc(v)}">${esc(v)}</button>`).join('');$('subh').textContent=CAT==='shoes'?'Gender':'Type';
-const sz=[...new Set(D.filter(r=>r.available).flatMap(r=>(r.sizes||[]).map(szB)).filter(Boolean))].sort((a,b)=>a-b).map(String);
+const sz=[...new Set(D.filter(r=>r.available).flatMap(r=>(r.sizes||[]).flatMap(szB)))].sort((a,b)=>a-b).map(String);
 document.querySelector('[data-f=size]').innerHTML=sz.map(v=>`<button type="button" class="chip" aria-pressed="false" data-k="size" data-v="${esc(v)}">${esc(v)}</button>`).join('');
 const brands=[...new Set(D.map(r=>r.brand))].sort();$('brand').innerHTML='<option value="">All brands</option>'+brands.map(b=>`<option>${esc(b)}</option>`).join('');
 const mx=Math.ceil(Math.max(...D.map(r=>r.priceCode))/10)*10;$('price').max=mx;st.price=mx;$('price').value=mx}
@@ -267,14 +267,16 @@ const mx=Math.ceil(Math.max(...D.map(r=>r.priceCode))/10)*10;$('price').max=mx;s
 function pass(r){if(st.stock&&!r.available)return false;if(st.sale&&!(r.rrp>r.price))return false;if(st.promo&&!r.promo)return false;if(r.priceCode>st.price)return false;
 if(st.weight<385&&!(r.weightMin!=null&&r.weightMin<=st.weight))return false;if(st.brand&&r.brand!==st.brand)return false;
 if(st.q){const hay=norm([r.name,r.brand,r.year,r.shape,r.level,r.style,r.faces,r.core,r.sub].join(' '));if(!norm(st.q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w)))return false}
-for(const k in st.f){const s=st.f[k];if(!s.size)continue;if(k==='size'){if(!(r.sizes||[]).some(z=>s.has(String(szB(z)))))return false}else if(!s.has(r[k]))return false}return true}
+for(const k in st.f){const s=st.f[k];if(!s.size)continue;if(k==='size'){if(!(r.sizes||[]).some(z=>szB(z).some(b=>s.has(String(b)))))return false}else if(!s.has(r[k]))return false}return true}
 
 function score(r){return (r.available?0:1000)+r.priceCode/(1+(r.rrp-r.price)/r.rrp)}
 function sorted(L){const s=st.sort,c={pa:(a,b)=>a.priceCode-b.priceCode,pd:(a,b)=>b.priceCode-a.priceCode,off:(a,b)=>(b.rrp-b.price)/b.rrp-(a.rrp-a.price)/a.rrp,new:(a,b)=>(b.year||0)-(a.year||0)||a.priceCode-b.priceCode,light:(a,b)=>(a.weightMin??999)-(b.weightMin??999),rel:(a,b)=>score(a)-score(b)};return L.sort(c[s])}
 
 const est=(r,k)=>(r.src[k]||'').startsWith('deduced')?`<span class="est" title="${esc(r.src[k])}">≈</span>`:'';
 const PH='<svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M3 7h18v12H3zM8 7V5h8v2"/></svg>';
-const szB=z=>{const v=parseFloat(String(z).replace(',','.'));return isNaN(v)?null:Math.floor(v)};
+const szB=z=>{const t=String(z).replace(',','.');const nums=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>n>=15&&n<=55);if(!nums.length)return [];
+ if(/^\s*\d+(\.\d+)?\s*-\s*\d+(\.\d+)?\s*$/.test(t))return [...new Set([Math.floor(nums[0]),Math.floor(nums[1]??nums[0])])];
+ const frac=/\d\s+\d\/\d/.test(t)||!Number.isInteger(nums[0]);const b=Math.floor(nums[0]);return frac?[b,b+1]:[b]};
 function sizeRange(r){const z=(r.sizes||[]).filter(x=>/^\d/.test(x));return z.length?(z.length>1?`Sizes ${z[0]}–${z[z.length-1]}`:`Size ${z[0]}`):''}
 function pcard(r){const off=r.rrp>r.price?Math.round((1-r.price/r.rrp)*100):0;const tags=[r.sub,r.year,sizeRange(r)].filter(Boolean);
 return `<article class="card"><button type="button" class="pic" data-det="${r.id}" aria-label="See details of ${esc(r.name)}">${off?`<span class="off">−${off}%</span>`:''}${r.available?'':'<span class="oos">Out of stock</span>'}${PH}<img src="${esc(imgOf(r))}" data-alt="${esc(imgOf(r)!==r.img?r.img||'':'')}" alt="${esc(r.name)}" loading="lazy" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()"><span class="zoom">See details</span></button>

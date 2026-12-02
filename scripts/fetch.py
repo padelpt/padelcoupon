@@ -19,17 +19,20 @@ UA = {'User-Agent': 'Mozilla/5.0 (compatible; padelcoupon-catalog/1.0; +https://
 RACKET_TYPES = {'Palas'}
 OTHER_TYPES = {'Zapatillas', 'Paletero', 'Mochila', 'Bolsas'}
 S = requests.Session(); S.headers.update(UA)
+SECTION = {'id': 'template--26596132454705__main'}   # secção da página de produto que tem a tabela de detalhes
+BUDGET = int(os.environ.get('FETCH_BUDGET_MIN', '25')) * 60  # minutos máximos a pedir produtos novos por execução
 
 
 def get(url, **kw):
-    for i in range(5):
+    for i in range(4):
         try:
             r = S.get(url, timeout=30, **kw)
             if r.status_code == 429 or r.status_code >= 500:
-                time.sleep(3 * (i + 1)); continue
+                wait = min(float(r.headers.get('Retry-After') or 2 * (i + 1)), 20)
+                time.sleep(wait); continue
             return r
         except requests.RequestException:
-            time.sleep(3 * (i + 1))
+            time.sleep(2 * (i + 1))
     raise RuntimeError('falhou: ' + url)
 
 
@@ -48,14 +51,21 @@ ROW = re.compile(r'product-details-table__label">\s*(.*?)\s*</td>\s*<td class="p
 def english(p, with_table):
     """Endereço, título e descrição em inglês (+ tabela de detalhes, se pedida)."""
     url = f"{SHOP}/en/products/{p['handle']}"
+    table = None
     if with_table:
-        r = get(url)
-    else:  # só precisamos do endereço final (a página tem ~2 MB)
+        # pede só a secção com a tabela (~170 KB em vez dos ~2 MB da página inteira)
+        r = get(url + '?section_id=' + SECTION['id'])
+        if r.status_code != 200 or 'product-details-table' not in r.text:
+            r = get(url)  # o tema pode ter mudado: página inteira e volta a descobrir a secção
+            m = re.search(r'id="shopify-section-(template--\d+__main)"', r.text)
+            if m: SECTION['id'] = m.group(1)
+        if r.status_code != 200: return None
+        table = [[html.unescape(re.sub('<[^>]+>', '', a)).strip(), html.unescape(re.sub('<[^>]+>', '', b)).strip()]
+                 for a, b in ROW.findall(r.text)]
+    else:  # só precisamos do endereço final
         r = S.head(url, allow_redirects=True, timeout=30)
-    if r.status_code != 200: return None
+        if r.status_code != 200: return None
     handle = r.url.split('/products/')[1].split('?')[0]
-    table = [[html.unescape(re.sub('<[^>]+>', '', a)).strip(), html.unescape(re.sub('<[^>]+>', '', b)).strip()]
-             for a, b in ROW.findall(r.text)] if with_table else None
     j = get(f'{SHOP}/en/products/{handle}.js').json()
     return {'handle': handle, 'title': j['title'], 'description': j.get('description', ''), 'table': table}
 
@@ -70,16 +80,27 @@ def main():
     todo = [p for p in rackets + others if str(p['id']) not in cache]
     print('a pedir em inglês', len(todo))
 
+    # raquetes primeiro (são o centro do site), depois sapatilhas e sacos
+    todo.sort(key=lambda p: 0 if p['product_type'] == 'Palas' else 1)
+
     def job(p):
+        if time.time() - t0 > BUDGET: return str(p['id']), None
         try:
             e = english(p, p['product_type'] in ('Palas', 'Zapatillas'))
-            time.sleep(0.2)
+            time.sleep(0.3)
             return str(p['id']), e
         except Exception as ex:
-            print('erro', p['handle'], ex, file=sys.stderr); return str(p['id']), None
-    with ThreadPoolExecutor(4) as ex:
+            print('erro', p['handle'], ex, file=sys.stderr, flush=True); return str(p['id']), None
+    done = 0
+    with ThreadPoolExecutor(3) as ex:
         for pid, e in ex.map(job, todo):
+            done += 1
             if e: cache[pid] = e
+            if done % 50 == 0:
+                print(f'  {done}/{len(todo)} ({time.time() - t0:.0f}s)', flush=True)
+                json.dump(cache, open(P('dados', 'cache_en.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    if time.time() - t0 > BUDGET:
+        print('limite de tempo atingido: os restantes ficam para a próxima execução', flush=True)
     live = {str(p['id']) for p in rackets + others}
     cache = {k: v for k, v in cache.items() if k in live}
     json.dump(cache, open(P('dados', 'cache_en.json'), 'w', encoding='utf-8'), ensure_ascii=False)
