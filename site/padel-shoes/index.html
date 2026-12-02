@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-cat="shoes" data-site="1">
+<html lang="en" data-cat="shoes" data-site="1" data-preset="{}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -112,6 +112,17 @@ input[type=search],select{width:100%;padding:10px 12px;border:1px solid var(--li
 label.tog{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
 label.tog input{width:20px;height:20px;accent-color:var(--court)}
 .pic .ph{width:40%;height:60%;opacity:.35}
+.ranks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-size:13px}.ranks span{color:var(--mute);font-weight:600;margin-right:4px}
+.ranks a,.ranks2 a{text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;white-space:nowrap}.ranks a[aria-current=page]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ranks2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px}.ranks2 a{font-size:13px}
+.toplist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.toplist li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 6px;background:var(--bg)}
+.toplist .tn{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:4px;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.tr-n{width:30px;height:30px;flex:none;border-radius:50%;background:var(--navy);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:14px}
+.tr-t{flex:1;min-width:0;display:flex;flex-direction:column}.tr-t b{font-size:15px;font-weight:600}.tr-t small{font-size:12px;color:var(--mute)}
+.tr-p{white-space:nowrap;text-align:right;font-size:13px}.tr-p s{color:var(--mute)}.tr-p b{font-size:17px;margin-left:4px}
+.toplist .btn{flex:none;min-height:40px;padding:0 14px}
+@media(max-width:600px){.tr-p{display:flex;flex-direction:column}.toplist .btn{display:none}}
 .intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}.intro h2{font-size:18px;font-weight:700;margin-bottom:6px}.intro p{margin:0;color:var(--mute);font-size:14px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .bar h2{font-size:24px;font-weight:700}.bar select{width:auto}
@@ -232,6 +243,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
     </div><div class="afoot"><button class="btn cmp" id="reset" type="button">Clear all</button><button class="btn buy" id="fshow" type="button">Show results</button></div>
   </aside>
   <section aria-live="polite" id="rackets">
+    <nav class="ranks" aria-label="Best padel rackets"><span>Best rackets:</span><a href="/best-padel-rackets-under-100/">Under €100</a><a href="/best-padel-rackets-under-150/">Under €150</a><a href="/best-padel-rackets-under-200/">Under €200</a><a href="/best-padel-rackets-for-beginners/">Beginners</a><a href="/best-padel-rackets-for-intermediate-players/">Intermediate</a><a href="/best-padel-rackets-for-advanced-players/">Advanced</a><a href="/best-control-padel-rackets/">Control</a><a href="/best-power-padel-rackets/">Power</a><a href="/best-lightweight-padel-rackets/">Lightweight</a></nav>
     <div class="intro"><h2>Padel shoes</h2><p>308 pairs in stock. Choose your gender and EU size to see only the shoes you can actually order; prices already include the 10% PADELPT discount.</p></div>
     <div class="tool" role="group" aria-label="Quick filters and sorting"><label class="tog tg"><input type="checkbox" id="stock" checked> In stock only</label><label class="tog tg"><input type="checkbox" id="sale"> On sale only</label><label class="tog tg cw" id="promotog" hidden><input type="checkbox" id="promo"> <span id="promolab">Promotion only</span></label>
       <button type="button" class="allf" id="ft" aria-controls="filters" aria-expanded="false">All filters</button>
@@ -252,7 +264,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
     <h3>Why compare padel rackets here</h3>
     <p>Each racket is listed with its shape, balance, weight, core, faces and level, plus scores for power, control, comfort and manoeuvrability. Prices with the code are worked out for you, and the list is refreshed every day.</p>
   </div>
-  <div id="faq">
+  <div id="faq"><h2>Best padel rackets</h2><p class="ranks2"><a href="/best-padel-rackets-under-100/">Under €100</a><a href="/best-padel-rackets-under-150/">Under €150</a><a href="/best-padel-rackets-under-200/">Under €200</a><a href="/best-padel-rackets-for-beginners/">Beginners</a><a href="/best-padel-rackets-for-intermediate-players/">Intermediate</a><a href="/best-padel-rackets-for-advanced-players/">Advanced</a><a href="/best-control-padel-rackets/">Control</a><a href="/best-power-padel-rackets/">Power</a><a href="/best-lightweight-padel-rackets/">Lightweight</a></p>
     <h2>Frequently asked questions</h2>
     <details><summary>Is there a PadelPROShop discount code?</summary><p>Yes. PADELPT gives 10% off everything on padelproshop.com.</p></details>
     <details><summary>Does the padel discount code work on sale items?</summary><p>Yes. PADELPT applies to every product, including items already on sale and promotions such as Cyber Week.</p></details>
@@ -339,7 +351,7 @@ $('more').hidden=L.length<=page;$('fshow').textContent=`Show ${L.length} results
 const act=[];if(st.q)act.push(['q','',`“${st.q}”`]);if(st.price<+$('price').max)act.push(['price','',`Up to ${eur(+st.price)}`]);if(st.wmin>300||st.wmax<385)act.push(['weight','',`${st.wmin}–${st.wmax} g`]);if(st.brand)act.push(['brand','',st.brand]);if(st.sale)act.push(['sale','','On sale']);if(st.promo)act.push(['promo','',(PROMO?PROMO.name:'Promotion')+' deals']);if(!st.stock)act.push(['stock','','Incl. out of stock']);
 for(const k in st.f)for(const v of st.f[k])act.push(['f',k+'|'+v,LABEL[v]||v]);
 $('active').hidden=!act.length;$('active').innerHTML=act.map(([t,v,l])=>`<button type="button" class="chip" data-x="${t}" data-xv="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ×</button>`).join('')+(act.length?'<button type="button" class="clr" data-clear>Clear filters</button>':'');$('pv').textContent=eur(+st.price);$('wv').textContent=(st.wmin<=300&&st.wmax>=385)?'any':`${st.wmin}–${st.wmax} g`;{const d=document.querySelector('.dual');d.style.setProperty('--a',((st.wmin-300)/85*100)+'%');d.style.setProperty('--b',((st.wmax-300)/85*100)+'%')};
-try{localStorage.setItem('prf-'+CAT,JSON.stringify({...st,f:Object.fromEntries(Object.entries(st.f).map(([k,v])=>[k,[...v]]))}))}catch(e){}}
+try{if(!window.__nosave)localStorage.setItem('prf-'+CAT,JSON.stringify({...st,f:Object.fromEntries(Object.entries(st.f).map(([k,v])=>[k,[...v]]))}))}catch(e){}}
 
 function tray(){picked=R.filter(r=>sel.has(r.id));$('tray').classList.toggle('on',picked.length>0&&CAT==='rackets');
 $('pills').innerHTML=picked.map(r=>`<span class="pill"><span>${esc(r.name)}</span><button type="button" data-rm="${r.id}" aria-label="Remove ${esc(r.name)}">×</button></span>`).join('');
@@ -482,7 +494,10 @@ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',st.f
 
 async function load(){let data=window.CATALOG;if(!data){try{data=await (await fetch('catalog.json')).json()}catch(e){$('count').textContent='Could not load the racket list.';return}}
 R=data.rackets;PR=data.products||[];window.__meta=data.meta;const pm=data.meta.promo;if(pm&&today()<=pm.end)PROMO=pm;$('upd').textContent=new Date((data.meta.updated||today())+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-bind();const h0=SITE?document.documentElement.dataset.cat:(location.hash.slice(1)||'rackets');if(NOUN[h0])CAT=h0;opts();restore();promoStrip();hero();render();tray();if(CAT!=='rackets'){const c=CAT;CAT='rackets';setCat(c);restore();render()}
+bind();const h0=SITE?document.documentElement.dataset.cat:(location.hash.slice(1)||'rackets');if(NOUN[h0])CAT=h0;opts();
+ let PRE={};try{PRE=JSON.parse(document.documentElement.dataset.preset||'{}')}catch(e){}
+ if(Object.keys(PRE).length){window.__nosave=true;if(PRE.price){st.price=Math.min(PRE.price,+$('price').max);$('price').value=st.price}if(PRE.wmax){st.wmax=PRE.wmax;$('wmax').value=PRE.wmax}
+  for(const k of ['level','style','shape'])(PRE[k]||[]).forEach(v=>st.f[k].add(v));document.querySelectorAll('#filters .chip').forEach(c=>c.setAttribute('aria-pressed',st.f[c.dataset.k]?.has(c.dataset.v)||false))}else restore();promoStrip();hero();render();tray();if(CAT!=='rackets'){const c=CAT;CAT='rackets';setCat(c);restore();render()}
 {const tb=$('themebtn');const setT=d=>{document.documentElement.dataset.theme=d?'dark':'light';tb.setAttribute('aria-pressed',d);tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};
  tb.setAttribute('aria-pressed',document.documentElement.dataset.theme==='dark');tb.addEventListener('click',()=>setT(document.documentElement.dataset.theme!=='dark'))}
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('PADELPT');$('copy').textContent='Copied!'}catch(e){$('copy').textContent='PADELPT'}setTimeout(()=>$('copy').textContent='Copy code',2000)});
