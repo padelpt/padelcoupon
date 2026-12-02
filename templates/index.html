@@ -17,7 +17,7 @@
 /* VOICE: practical shop-floor guide, confident, no fluff
    IDEA: a padel court seen from above: blue court, white lines, yellow ball for the code
    PICTURE: the live racket grid itself, each card with the racket's head shape drawn
-   COLOUR and TYPE: court blue #1d4f91, turf #2e7d5b support, ball yellow #e4ef3a accent; Barlow Condensed + Barlow
+   COLOUR and TYPE: court blue #1d4f91, turf #2e7d5b support, ball yellow #d4f24a accent; Barlow Condensed + Barlow
    LAYOUT: court-blue header band with the code ball; filters column left, results right; compare tray docked at bottom */
 :root{color-scheme:light dark;--navy:#0f1b2d;--lime:#d4f24a;--acc:light-dark(#0f1b2d,#d4f24a);--bg:light-dark(#f4f6f9,#0e1620);--card:light-dark(#fff,#16212e);--ink:light-dark(#12202f,#e8eef5);--mute:light-dark(#5b6b7c,#93a4b6);--line:light-dark(#dde3ea,#26364a);--court:#0f1b2d;--court2:#163f75;--turf:#2e7d5b;--ball:#d4f24a;--ballink:#0f1b2d;--sale:#c8322b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -287,7 +287,7 @@ for(const k in ORDER)st.f[k]=new Set();st.f.sub=new Set();st.f.size=new Set();
 const imgOf=r=>(window.IMGS&&IMGS[r.id])||r.imgLocal||r.img;
 const SHAPES={Round:'M50 6C24 6 8 26 8 52c0 24 16 44 42 44s42-20 42-44C92 26 76 6 50 6z',Teardrop:'M50 4C28 4 10 22 10 50c0 26 18 46 40 46s40-20 40-46C90 22 72 4 50 4z',Diamond:'M50 4C38 4 18 22 12 46c-4 18 14 40 38 50 24-10 42-32 38-50C82 22 62 4 50 4z',Geometric:'M30 6h40l20 22v34L50 96 10 62V28z'};
 function racketSVG(shape){const d=SHAPES[shape]||SHAPES.Teardrop;let holes='';for(let y=26;y<74;y+=10)for(let x=30;x<=70;x+=10)holes+=`<circle cx="${x+(y%20?5:0)}" cy="${y}" r="2.2" fill="#245f46"/>`;
-return `<svg viewBox="0 0 100 170" aria-hidden="true"><rect x="43" y="96" width="14" height="66" rx="5" fill="#13242e"/><path d="${d}" fill="#fbfbf2" stroke="#e4ef3a" stroke-width="4"/>${holes}</svg>`}
+return `<svg viewBox="0 0 100 170" aria-hidden="true"><rect x="43" y="96" width="14" height="66" rx="5" fill="#13242e"/><path d="${d}" fill="#fbfbf2" stroke="#d4f24a" stroke-width="4"/>${holes}</svg>`}
 
 function opts(){const D=DATA();for(const k in ORDER){const el=document.querySelector(`[data-f=${k}]`);const n=v=>R.filter(r=>r[k]===v).length;el.innerHTML=ORDER[k].filter(v=>n(v)).map(v=>`<button type="button" class="chip" aria-pressed="false" data-k="${k}" data-v="${esc(v)}">${esc(LABEL[v]||v)}</button>`).join('')}
 const subs=[...new Set(D.map(r=>r.sub).filter(Boolean))].sort((a,b)=>['Men','Women','Unisex','Junior','Racket bag','Backpack','Bag'].indexOf(a)-['Men','Women','Unisex','Junior','Racket bag','Backpack','Bag'].indexOf(b));
