@@ -20,7 +20,7 @@ RACKET_TYPES = {'Palas'}
 OTHER_TYPES = {'Zapatillas', 'Paletero', 'Mochila', 'Bolsas'}
 S = requests.Session(); S.headers.update(UA)
 SECTION = {'id': 'template--26596132454705__main'}   # secção da página de produto que tem a tabela de detalhes
-BUDGET = int(os.environ.get('FETCH_BUDGET_MIN', '25')) * 60  # minutos máximos a pedir produtos novos por execução
+BUDGET = int(os.environ.get('FETCH_BUDGET_MIN', '50')) * 60  # minutos máximos a pedir produtos novos por execução
 
 
 def get(url, **kw):
@@ -45,6 +45,29 @@ def all_products(path='/products.json'):
     return out
 
 
+def en_handles_from_sitemap():
+    """Mapa foto -> endereço em inglês, a partir dos sitemaps /en/ da loja (poucos pedidos para todos os produtos)."""
+    out = {}
+    try:
+        idx = get(f'{SHOP}/sitemap.xml').text
+        for loc in re.findall(r'<loc>(https://[^<]+/en/sitemap_products_\d+\.xml[^<]*)</loc>', idx):
+            xml = get(html.unescape(loc)).text
+            for block in re.findall(r'<url>(.*?)</url>', xml, re.S):
+                u = re.search(r'<loc>[^<]*/en/products/([^<?]+)</loc>', block)
+                im = re.search(r'<image:loc>([^<?]+)', block)
+                if u and im: out[im.group(1).split('/')[-1]] = u.group(1)
+    except Exception as ex:
+        print('sitemap: falhou', ex, file=sys.stderr, flush=True)
+    return out
+
+
+SITEMAP = {}
+
+
+def clean(t):
+    return html.unescape(re.sub('<[^>]+>', '', t)).strip()
+
+
 ROW = re.compile(r'product-details-table__label">\s*(.*?)\s*</td>\s*<td class="product-details-table__value">\s*(.*?)\s*</td>', re.S)
 
 
@@ -52,6 +75,16 @@ def english(p, with_table):
     """Endereço, título e descrição em inglês (+ tabela de detalhes, se pedida)."""
     url = f"{SHOP}/en/products/{p['handle']}"
     table = None
+    if not with_table:
+        img = p['images'][0]['src'].split('?')[0].split('/')[-1] if p['images'] else None
+        handle = SITEMAP.get(img)
+        if not handle:
+            r = S.head(url, allow_redirects=True, timeout=30)
+            if r.status_code != 200: return None
+            handle = r.url.split('/products/')[1].split('?')[0]
+        j = get(f'{SHOP}/en/products/{handle}.js')
+        if j.status_code != 200: return None
+        return {'handle': handle, 'title': j.json()['title'], 'description': '', 'table': None}
     if with_table:
         # pede só a secção com a tabela (~170 KB em vez dos ~2 MB da página inteira)
         r = get(url + '?section_id=' + SECTION['id'])
@@ -60,14 +93,14 @@ def english(p, with_table):
             m = re.search(r'id="shopify-section-(template--\d+__main)"', r.text)
             if m: SECTION['id'] = m.group(1)
         if r.status_code != 200: return None
-        table = [[html.unescape(re.sub('<[^>]+>', '', a)).strip(), html.unescape(re.sub('<[^>]+>', '', b)).strip()]
-                 for a, b in ROW.findall(r.text)]
-    else:  # só precisamos do endereço final
-        r = S.head(url, allow_redirects=True, timeout=30)
-        if r.status_code != 200: return None
+        table = [[clean(a), clean(b)] for a, b in ROW.findall(r.text)]
     handle = r.url.split('/products/')[1].split('?')[0]
-    j = get(f'{SHOP}/en/products/{handle}.js').json()
-    return {'handle': handle, 'title': j['title'], 'description': j.get('description', ''), 'table': table}
+    h1 = re.search(r'<h1[^>]*>(.*?)</h1>', r.text, re.S)
+    if h1 and clean(h1.group(1)):
+        title = clean(h1.group(1))
+    else:
+        title = get(f'{SHOP}/en/products/{handle}.js').json()['title']
+    return {'handle': handle, 'title': title, 'description': '', 'table': table}
 
 
 def main():
@@ -78,7 +111,9 @@ def main():
     others = [p for p in prods if p['product_type'] in OTHER_TYPES]
     cache = json.load(open(P('dados', 'cache_en.json'), encoding='utf-8')) if os.path.exists(P('dados', 'cache_en.json')) else {}
     todo = [p for p in rackets + others if str(p['id']) not in cache]
-    print('a pedir em inglês', len(todo))
+    print('a pedir em inglês', len(todo), flush=True)
+    if any(p['product_type'] not in ('Palas', 'Zapatillas') for p in todo):
+        SITEMAP.update(en_handles_from_sitemap()); print('sitemap', len(SITEMAP), flush=True)
 
     # raquetes primeiro (são o centro do site), depois sapatilhas e sacos
     todo.sort(key=lambda p: 0 if p['product_type'] == 'Palas' else 1)
@@ -92,7 +127,7 @@ def main():
         except Exception as ex:
             print('erro', p['handle'], ex, file=sys.stderr, flush=True); return str(p['id']), None
     done = 0
-    with ThreadPoolExecutor(3) as ex:
+    with ThreadPoolExecutor(2) as ex:
         for pid, e in ex.map(job, todo):
             done += 1
             if e: cache[pid] = e
