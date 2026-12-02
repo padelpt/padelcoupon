@@ -37,7 +37,7 @@ button,input,select{font:inherit;color:inherit}
 .tin{max-width:1240px;margin:auto;padding:14px max(5vw,16px);display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .logo{font:800 22px/1 Sora,system-ui,sans-serif;letter-spacing:-.035em;color:#fff;text-decoration:none}.logo span{color:var(--lime)}
 .tin nav{display:flex;gap:22px;flex-wrap:wrap}.tin nav a{color:#c9d3e2;text-decoration:none;font-size:14px;font-weight:500;padding:8px 0}.tin nav a:hover{color:#fff}
-.codechip{margin-left:auto;display:inline-flex;align-items:center;gap:10px;border:1.5px dashed #ffffff88;border-radius:10px;padding:7px 12px;color:#fff;text-decoration:none;font-size:13px}.codechip strong{font-size:15px;letter-spacing:.04em;color:var(--lime)}
+.codechip{margin-left:auto;display:inline-flex;align-items:center;gap:10px;border:1.5px dashed #ffffff88;border-radius:10px;padding:7px 12px;color:#fff;text-decoration:none;font-size:13px}.codechip strong{font-size:16px;letter-spacing:.05em;color:var(--lime);line-height:1.1}.codechip .cl{display:flex;flex-direction:column;gap:2px}.codechip small{font-size:11px;color:#c9d3e2}.codechip em{font-style:normal;background:var(--lime);color:var(--navy);font-weight:800;font-size:13px;padding:6px 9px;border-radius:7px;white-space:nowrap}
 .hero{background:var(--card);border-bottom:1px solid var(--line)}
 .hin{max-width:1240px;margin:auto;padding:clamp(28px,4vw,48px) max(5vw,16px) clamp(28px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
 .kick{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--mute)}
@@ -189,7 +189,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
 </head>
 <body>
 <div class="strip" id="strip" hidden></div>
-<header class="top"><div class="tin"><a class="logo" href="{{HREF_home}}">padel<span>coupon</span></a><nav aria-label="Main"><a href="{{HREF_rackets}}" data-cat="rackets">Rackets</a><a href="{{HREF_shoes}}" data-cat="shoes">Shoes</a><a href="{{HREF_bags}}" data-cat="bags">Bags</a><a href="#rackets" data-deals>Deals</a><a href="#faq">FAQ</a></nav><a class="codechip" href="{{HREF_code}}"><span>Discount code</span><strong>PADELPT</strong></a></div></header>
+<header class="top"><div class="tin"><a class="logo" href="{{HREF_home}}">padel<span>coupon</span></a><nav aria-label="Main"><a href="{{HREF_rackets}}" data-cat="rackets">Rackets</a><a href="{{HREF_shoes}}" data-cat="shoes">Shoes</a><a href="{{HREF_bags}}" data-cat="bags">Bags</a><a href="#rackets" data-deals>Deals</a><a href="#faq">FAQ</a></nav><a class="codechip" href="{{HREF_code}}"><span class="cl"><small>PadelPROShop discount code</small><strong>PADELPT</strong></span><em>10% OFF</em></a></div></header>
 <section class="hero"><div class="hin">
   <div>
     <p class="kick" id="kick">Rackets, shoes and bags from the top padel brands</p>
