@@ -19,41 +19,64 @@
    PICTURE: the live racket grid itself, each card with the racket's head shape drawn
    COLOUR and TYPE: court blue #1d4f91, turf #2e7d5b support, ball yellow #e4ef3a accent; Barlow Condensed + Barlow
    LAYOUT: court-blue header band with the code ball; filters column left, results right; compare tray docked at bottom */
-:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0e1620);--card:light-dark(#fff,#16212e);--ink:light-dark(#12202f,#e8eef5);--mute:light-dark(#5b6b7c,#93a4b6);--line:light-dark(#dde3ea,#26364a);--court:#1d4f91;--court2:#163f75;--turf:#2e7d5b;--ball:#e4ef3a;--ballink:#1b2400;--sale:#c8322b}
+:root{color-scheme:light dark;--navy:#0f1b2d;--lime:#d4f24a;--bg:light-dark(#f4f6f9,#0e1620);--card:light-dark(#fff,#16212e);--ink:light-dark(#12202f,#e8eef5);--mute:light-dark(#5b6b7c,#93a4b6);--line:light-dark(#dde3ea,#26364a);--court:#0f1b2d;--court2:#163f75;--turf:#2e7d5b;--ball:#e4ef3a;--ballink:#1b2400;--sale:#c8322b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
-.strip{background:var(--sale);color:#fff;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.strip{background:var(--navy);color:#fff;font-size:13px;padding:9px max(5vw,16px);text-align:center}.strip b{color:var(--lime)}
 .strip button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px;min-height:32px}
-.hero{background:radial-gradient(1200px 500px at 85% 10%,#2a64b0 0,transparent 60%),linear-gradient(160deg,#10284a,#1d4f91);color:#fff;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -10% -1px -10%;height:46px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
-.nav{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{font:800 20px/1 Sora,system-ui,sans-serif;letter-spacing:-.03em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}.logo i{width:22px;height:22px;border-radius:50%;background:var(--ball);display:inline-block;box-shadow:inset -4px -4px 0 #b9c51f}
-.nav nav{display:flex;gap:18px;flex-wrap:wrap}.nav nav a{color:#d6e3f5;text-decoration:none;font-size:14px;font-weight:500;padding:8px 0}.nav nav a:hover{color:#fff}
-.hin{max-width:1240px;margin:auto;padding:clamp(28px,4vw,52px) max(5vw,16px) 76px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
-.hero h1{font-size:clamp(30px,4.2vw,48px);font-weight:800}
-.lede{color:#d6e3f5;font-size:17px;max-width:52ch;margin:16px 0 22px}
-.code{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#ffffff14;border:1px dashed #ffffff66;border-radius:14px;padding:12px 12px 12px 16px;max-width:520px}
-.code small{display:block;color:#c3d4ec;font-size:12px}.code strong{font:800 24px/1.1 Sora,system-ui,sans-serif;letter-spacing:.04em}
-.code .cp{margin-left:auto;background:var(--ball);color:var(--ballink);border:0;border-radius:10px;font-weight:700;min-height:44px;padding:0 18px;cursor:pointer}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}.stats b{display:block;font:700 22px/1.1 Sora,system-ui,sans-serif}.stats span{font-size:13px;color:#c3d4ec}
+.top{background:var(--navy);color:#fff}
+.tin{max-width:1240px;margin:auto;padding:14px max(5vw,16px);display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{font:800 22px/1 Sora,system-ui,sans-serif;letter-spacing:-.035em;color:#fff;text-decoration:none}.logo span{color:var(--lime)}
+.tin nav{display:flex;gap:22px;flex-wrap:wrap}.tin nav a{color:#c9d3e2;text-decoration:none;font-size:14px;font-weight:500;padding:8px 0}.tin nav a:hover{color:#fff}
+.codechip{margin-left:auto;display:inline-flex;align-items:center;gap:10px;border:1.5px dashed #ffffff88;border-radius:10px;padding:7px 12px;color:#fff;text-decoration:none;font-size:13px}.codechip strong{font-size:15px;letter-spacing:.04em;color:var(--lime)}
+.hero{background:var(--card);border-bottom:1px solid var(--line)}
+.hin{max-width:1240px;margin:auto;padding:clamp(28px,4vw,48px) max(5vw,16px) clamp(28px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.kick{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--mute)}
+.hero h1{font-size:clamp(32px,4.6vw,54px);font-weight:800;letter-spacing:-.035em;line-height:1.04}
+.lede{color:var(--mute);font-size:17px;max-width:52ch;margin:16px 0 22px}
+.sbox{display:flex;gap:8px;background:light-dark(#f2f4f7,#1b2636);border:1px solid var(--line);border-radius:14px;padding:6px;max-width:580px}
+.sbox input{flex:1;min-width:0;border:0;background:transparent;font:16px Sora,system-ui,sans-serif;padding:10px 12px;min-height:44px}.sbox input:focus-visible{outline:none}.sbox:focus-within{outline:3px solid var(--lime);outline-offset:2px}
+.sbox button{border:0;border-radius:10px;background:var(--navy);color:#fff;font:600 15px Sora,system-ui,sans-serif;padding:0 20px;min-height:44px;cursor:pointer}
+.vh{position:absolute;left:-9999px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tabs a{text-decoration:none;background:light-dark(#eef1f5,#1f2d3d);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.tabs a[aria-selected=true]{background:var(--lime);color:var(--ballink)}.tabs small{font-weight:500;opacity:.75}
+.code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mute)}
+.code strong{color:var(--ink);letter-spacing:.04em}.code .cp{background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 13px Sora,system-ui,sans-serif;min-height:34px;padding:0 12px;cursor:pointer}
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.fc{background:var(--card);color:var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px #0005}
-.fc .lab{font-size:12px;font-weight:700;padding:10px 14px;display:flex;justify-content:space-between;gap:6px}
-.fc .lab.p{background:var(--ball);color:var(--ballink)}.fc .lab.c{background:var(--sale);color:#fff}
-.fc .im{width:100%;aspect-ratio:1;background:#fff;position:relative;border:0;padding:0;cursor:zoom-in;display:grid;place-items:center}.fc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}.fc .im svg{width:40%;height:80%}
-.fc .fb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fc{background:light-dark(#f6f7f9,#1b2636);color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;padding:12px}
+.fc .lab{font-size:12px;font-weight:700;padding:0 0 10px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.fc .lab span:first-child{padding:4px 8px;border-radius:6px}.fc .lab.p span:first-child{background:var(--lime);color:var(--ballink)}.fc .lab.c span:first-child{background:var(--sale);color:#fff}.fc .lab span:last-child{color:var(--sale)}
+.fc .im{width:100%;aspect-ratio:1;background:#fff;position:relative;border:0;padding:0;cursor:zoom-in;display:grid;place-items:center;border-radius:12px;overflow:hidden}.fc .im img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;background:#fff}.fc .im svg{width:40%;height:80%}
+.fc .fb{padding:10px 2px 2px;display:flex;flex-direction:column;gap:6px;flex:1}
 .fc h3{font-size:15px;font-weight:600;line-height:1.25}
 .fc .price b{font-size:20px}
+.drops{background:#0c0e12;color:#f2f4f7}
+.din{max-width:1240px;margin:auto;padding:26px max(5vw,16px) 30px}
+.dh2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.dh2 h2{font-size:22px;font-weight:700}.dh2 span{font-size:13px;color:#ff6b4a;font-weight:600}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dc{background:#161a21;border:1px solid #232833;border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center;text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%}
+.dc:hover{border-color:#3a4252}.dc .di{width:104px;height:104px;flex:none;background:#fff;border-radius:12px;display:grid;place-items:center;overflow:hidden}.dc .di img{width:90%;height:90%;object-fit:contain}
+.dc .dp{font-size:30px;font-weight:800;color:#ff6b4a;letter-spacing:-.03em;line-height:1}.dc strong{display:block;font-size:14px;font-weight:600;line-height:1.3;margin:6px 0 4px}.dc span{font-size:14px}.dc s{color:#7c8594}
 .seo{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
 .seo h2{font-size:24px;font-weight:700;margin-bottom:10px}.seo h3{font-size:16px;font-weight:600;margin:18px 0 4px}.seo p,.seo li{color:var(--mute);max-width:65ch}
 .seo ol{padding-left:20px}.seo details{border-bottom:1px solid var(--line);padding:12px 0}.seo summary{cursor:pointer;font-weight:600;min-height:28px}
-@media(max-width:900px){.hin{grid-template-columns:minmax(0,1fr)}.seo{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.feat{gap:10px}.fc .fb{padding:10px}.fc h3{font-size:13px}.nav nav{display:none}}
-.wrap{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 120px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px}
-aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
+.wrap{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 120px}
+.tool{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:12px}
+.tool .stockt{background:light-dark(#eef7d2,#25331a);border-radius:10px;padding:4px 12px;font-weight:600;font-size:14px;min-height:40px}
+.tool .sep{width:1px;height:26px;background:var(--line)}
+.tool .qf{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:500 14px Sora,system-ui,sans-serif;min-height:40px;cursor:pointer}.tool .qf.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.tool .allf{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:7px 16px;font:600 14px Sora,system-ui,sans-serif;min-height:40px;cursor:pointer}
+.tool .tr{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tool #count{font-size:15px;font-weight:700;margin:0}.tool select{width:auto;min-height:40px}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,100vw);background:var(--bg);z-index:20;box-shadow:-20px 0 50px #0005;transform:translateX(105%);transition:transform .2s,visibility .2s;display:flex;flex-direction:column}
+aside:not(.open){visibility:hidden;box-shadow:none}aside.open{transform:none}.ahead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.ahead h2{font-size:18px;font-weight:700}
+.abody{overflow:auto;padding:0 18px;flex:1}.afoot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px}.afoot .btn{flex:1}
+.shade{position:fixed;inset:0;background:#0007;z-index:19}
+@media(max-width:900px){.hin{grid-template-columns:minmax(0,1fr)}.seo{grid-template-columns:minmax(0,1fr)}.dgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tin nav{display:none}.feat{gap:10px}.fc h3{font-size:13px}.tool .qf{display:none}.dc .di{width:84px;height:84px}}
 .grp{border-bottom:1px solid var(--line);padding:14px 0}
 .grp h3{font-size:15px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between}
 .grp h3 small{font:500 13px Sora,system-ui,sans-serif;color:var(--mute)}
@@ -66,10 +89,8 @@ input[type=search],select{width:100%;padding:10px 12px;border:1px solid var(--li
 .row{display:flex;gap:8px;align-items:center}
 label.tog{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
 label.tog input{width:20px;height:20px;accent-color:var(--court)}
-.tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--line);overflow-x:auto}.tabs a{text-decoration:none;display:inline-flex;align-items:center;background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;min-height:44px;font:600 15px Sora,system-ui,sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}.tabs a[aria-selected=true]{color:var(--ink);border-bottom-color:var(--court)}.tabs small{font-weight:500;color:var(--mute);margin-left:4px}
 .pic .ph{width:40%;height:60%;opacity:.35}
 .intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}.intro h2{font-size:18px;font-weight:700;margin-bottom:6px}.intro p{margin:0;color:var(--mute);font-size:14px}
-.qbox{margin-bottom:14px;font-size:17px;min-height:50px;border-radius:10px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .bar h2{font-size:24px;font-weight:700}.bar select{width:auto}
 .active{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 14px}.active .chip{background:var(--court);color:#fff;border-color:var(--court);font-size:14px;min-height:32px;padding:4px 10px}.active .clr{background:none;border:0;color:var(--court);font-weight:600;text-decoration:underline;cursor:pointer;min-height:32px;padding:4px 6px}:root[data-theme=dark] .active .clr{color:#9cc2ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .active .clr{color:#9cc2ff}}
@@ -148,52 +169,52 @@ table.ct{border-collapse:collapse;width:100%;min-width:560px}
 .why{list-style:none;margin:0;padding:0 20px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .why li{background:light-dark(#f4f7fb,#1b2838);border-radius:10px;padding:10px 12px;font-size:15px}
 .why b{display:block;font-family:Sora,system-ui,sans-serif;font-size:15px}
-.filtbtn{display:none}
+
 footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:13px}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;display:none}aside.open{display:block}.filtbtn{display:inline-flex}}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
 </style>
 </head>
 <body>
 <div class="strip" id="strip" hidden></div>
-<header class="hero">
-  <div class="nav"><a class="logo" href="/"><i></i>padelcoupon</a><nav aria-label="Main"><a href="/" data-cat="rackets">Rackets</a><a href="/padel-shoes/" data-cat="shoes">Shoes</a><a href="/padel-bags/" data-cat="bags">Bags</a><a href="#rackets" data-deals>Deals</a><a href="/padelproshop-discount-code/">Discount code</a><a href="#faq">FAQ</a></nav></div>
-  <div class="hin">
-    <div>
-      <h1>PadelPROShop discount code: PADELPT, 10% off everything</h1>
-      <p class="lede">The code works on every product, including items already on sale. Use any Buy now button below and it is applied automatically, or type PADELPT at checkout.</p>
-      <div class="code" id="code"><div><small>PadelPROShop discount code</small><strong>PADELPT</strong></div><div><small>10% off everything</small><span style="font-size:14px">sale items included</span></div><button class="cp" id="copy" type="button">Copy code</button></div>
-      <div class="stats" id="stats"></div>
-    </div>
-    <div class="feat" id="feat" aria-label="Today's highlights"></div>
+<header class="top"><div class="tin"><a class="logo" href="/">padel<span>coupon</span></a><nav aria-label="Main"><a href="/" data-cat="rackets">Rackets</a><a href="/padel-shoes/" data-cat="shoes">Shoes</a><a href="/padel-bags/" data-cat="bags">Bags</a><a href="#rackets" data-deals>Deals</a><a href="#faq">FAQ</a></nav><a class="codechip" href="/padelproshop-discount-code/"><span>Discount code</span><strong>PADELPT</strong></a></div></header>
+<section class="hero"><div class="hin">
+  <div>
+    <p class="kick" id="kick">Rackets, shoes and bags from the top padel brands</p>
+    <h1>PadelPROShop discount code: PADELPT</h1>
+    <p class="lede">The code works on every product, including items already on sale. Use any Buy now button below and it is applied automatically, or type PADELPT at checkout.</p>
+    <form class="sbox" role="search" id="sform"><label for="q" class="vh">Search</label><input type="search" id="q" placeholder="Search brand or model, e.g. adidas 2027"><button type="submit">Search</button></form>
+    <div class="tabs" role="tablist" aria-label="Category"><a role="tab" href="/" data-cat="rackets" aria-selected="true">Rackets <small id="n-rackets"></small></a><a role="tab" href="/padel-shoes/" data-cat="shoes" aria-selected="false">Shoes <small id="n-shoes"></small></a><a role="tab" href="/padel-bags/" data-cat="bags" aria-selected="false">Bags <small id="n-bags"></small></a></div>
+    <div class="code" id="code"><span>Code <strong>PADELPT</strong>: extra discount on everything, sale items included</span><button class="cp" id="copy" type="button">Copy code</button></div>
   </div>
-</header>
+  <div class="feat" id="feat" aria-label="Today's highlights"></div>
+</div></section>
+<section class="drops" aria-labelledby="dropsh"><div class="din"><div class="dh2"><h2 id="dropsh">Today's biggest price drops</h2><span id="dropnote"></span></div><div class="dgrid" id="drops"></div></div></section>
 
 <main class="wrap">
-  <aside id="filters" aria-label="Filters">
-        <div class="grp"><h3>Max price <small id="pv"></small></h3><input type="range" id="price" min="30" max="500" step="5" aria-label="Maximum price with code"><div class="row" style="justify-content:space-between;font-size:13px;color:var(--mute)"><span>with code applied</span></div></div>
-    <div class="grp ro"><h3>Level</h3><div class="chips" data-f="level"></div></div>
+  <div class="shade" id="shade" hidden></div>
+  <aside id="filters" aria-label="Filters"><div class="ahead"><h2>Filters</h2><button class="x" id="fclose" type="button" aria-label="Close filters">×</button></div><div class="abody">
+        <div class="grp" id="g-price"><h3>Max price <small id="pv"></small></h3><input type="range" id="price" min="30" max="500" step="5" aria-label="Maximum price with code"><div class="row" style="justify-content:space-between;font-size:13px;color:var(--mute)"><span>with code applied</span></div></div>
+    <div class="grp ro" id="g-level"><h3>Level</h3><div class="chips" data-f="level"></div></div>
     <div class="grp ro"><h3>Play style</h3><div class="chips" data-f="style"></div></div>
-    <div class="grp ro"><h3>Shape</h3><div class="chips" data-f="shape"></div></div>
+    <div class="grp ro" id="g-shape"><h3>Shape</h3><div class="chips" data-f="shape"></div></div>
     <div class="grp ro"><h3>Balance <small>where known</small></h3><div class="chips" data-f="balance"></div></div>
     <div class="grp ro"><h3>Max weight <small id="wv"></small></h3><input type="range" id="weight" min="300" max="385" step="5" aria-label="Maximum weight"></div>
     <div class="grp ro"><h3>Feel</h3><div class="chips" data-f="feel"></div></div>
     <div class="grp ro"><h3>Faces</h3><div class="chips" data-f="faces"></div></div>
     <div class="grp ro"><h3>Core</h3><div class="chips" data-f="core"></div></div>
     <div class="grp ro"><h3>Surface</h3><div class="chips" data-f="surface"></div></div>
-    <div class="grp po" hidden><h3 id="subh">Type</h3><div class="chips" data-f="sub"></div></div>
-    <div class="grp po so" hidden><h3>Size in stock <small>EU</small></h3><div class="chips" data-f="size"></div></div>
-    <div class="grp"><h3>Brand</h3><select id="brand" aria-label="Brand"><option value="">All brands</option></select></div>
-    <div class="grp"><label class="tog"><input type="checkbox" id="stock" checked> In stock only</label><label class="tog"><input type="checkbox" id="sale"> On sale only</label><label class="tog" id="promotog" hidden><input type="checkbox" id="promo"> <span id="promolab">Promotion only</span></label>
-      <button class="more" id="reset" type="button" style="margin:8px 0 0;width:100%">Clear all filters</button></div>
+    <div class="grp po" id="g-sub" hidden><h3 id="subh">Type</h3><div class="chips" data-f="sub"></div></div>
+    <div class="grp po so" id="g-size" hidden><h3>Size in stock <small>EU</small></h3><div class="chips" data-f="size"></div></div>
+    <div class="grp" id="g-brand"><h3>Brand</h3><select id="brand" aria-label="Brand"><option value="">All brands</option></select></div>
+    <div class="grp"><label class="tog"><input type="checkbox" id="sale"> On sale only</label><label class="tog" id="promotog" hidden><input type="checkbox" id="promo"> <span id="promolab">Promotion only</span></label>
+      </div></div><div class="afoot"><button class="btn cmp" id="reset" type="button">Clear all</button><button class="btn buy" id="fshow" type="button">Show results</button></div>
   </aside>
   <section aria-live="polite" id="rackets">
-    <div class="tabs" role="tablist" aria-label="Category"><a role="tab" href="/" data-cat="rackets" aria-selected="true">Rackets</a><a role="tab" href="/padel-shoes/" data-cat="shoes" aria-selected="false">Shoes</a><a role="tab" href="/padel-bags/" data-cat="bags" aria-selected="false">Bags</a></div>
     <div class="intro"><h2>How the PadelPROShop code works</h2><p>Code PADELPT takes 10% off your whole order at padelproshop.com: rackets, shoes, clothing, balls and accessories, sale items included. Below are today's rackets with the code already worked out.</p></div>
-    <input type="search" id="q" class="qbox" placeholder="Search brand, model or year – e.g. adidas 2027" aria-label="Search rackets">
-    <div class="bar"><h2 id="count">Loading rackets…</h2>
-      <div class="row"><button class="btn cmp filtbtn" id="ft" type="button" aria-controls="filters" aria-expanded="false">Filters</button>
-      <select id="sort" aria-label="Sort by"><option value="rel">Best value</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="off">Biggest discount</option><option value="new">Newest</option><option value="light">Lightest</option></select></div></div>
+    <div class="tool" role="group" aria-label="Filters and sorting"><label class="tog stockt"><input type="checkbox" id="stock" checked> In stock only</label><span class="sep" aria-hidden="true"></span>
+      <button type="button" class="qf" data-open="g-price">Price ▾</button><button type="button" class="qf ro" data-open="g-level">Level ▾</button><button type="button" class="qf ro" data-open="g-shape">Shape ▾</button><button type="button" class="qf po" data-open="g-sub" hidden>Type ▾</button><button type="button" class="qf po so" data-open="g-size" hidden>Size ▾</button><button type="button" class="qf" data-open="g-brand">Brand ▾</button>
+      <button type="button" class="allf" id="ft" aria-controls="filters" aria-expanded="false">All filters</button>
+      <div class="tr"><h2 id="count">Loading…</h2><select id="sort" aria-label="Sort by"><option value="rel">Best value</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="off">Biggest discount</option><option value="new">Newest</option><option value="light">Lightest</option></select></div></div>
     <div class="active" id="active" hidden></div>
     <div class="grid" id="grid"></div>
     <button class="more" id="more" type="button" hidden>Show more rackets</button>
@@ -293,7 +314,7 @@ return `<article class="card"><button type="button" class="pic" data-det="${r.id
 
 function render(){const L=sorted(DATA().filter(pass));const nn=NOUN[CAT];$('count').textContent=`${L.length} ${L.length===1?nn[0]:nn[1]}`;
 $('grid').innerHTML=L.length?L.slice(0,page).map(card).join(''):'<div class="empty">Nothing matches all these filters.<br><button type="button" class="more" data-clear>Clear filters</button></div>';
-$('more').hidden=L.length<=page;
+$('more').hidden=L.length<=page;$('fshow').textContent=`Show ${L.length} results`;
 const act=[];if(st.q)act.push(['q','',`“${st.q}”`]);if(st.price<+$('price').max)act.push(['price','',`Up to ${eur(+st.price)}`]);if(st.weight<385)act.push(['weight','',`Up to ${st.weight} g`]);if(st.brand)act.push(['brand','',st.brand]);if(st.sale)act.push(['sale','','On sale']);if(st.promo)act.push(['promo','',(PROMO?PROMO.name:'Promotion')+' deals']);if(!st.stock)act.push(['stock','','Incl. out of stock']);
 for(const k in st.f)for(const v of st.f[k])act.push(['f',k+'|'+v,LABEL[v]||v]);
 $('active').hidden=!act.length;$('active').innerHTML=act.map(([t,v,l])=>`<button type="button" class="chip" data-x="${t}" data-xv="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ×</button>`).join('')+(act.length?'<button type="button" class="clr" data-clear>Clear filters</button>':'');$('pv').textContent=eur(+st.price);$('wv').textContent=st.weight>=385?'any':st.weight+' g';
@@ -339,11 +360,17 @@ function fcard(r,cls,lab,right){if(!r)return'';return `<article class="fc"><div 
 <div class="fb"><span class="brand">${esc(r.brand)}</span><h3>${esc(r.name)}</h3><div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b></div><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></div></article>`}
 function hero(){const [p,d]=picks();const off=r=>r&&r.rrp>r.price?'−'+Math.round((1-r.price/r.rrp)*100)+'%':'';
  $('feat').innerHTML=fcard(p,'p','Pick of the day',off(p))+fcard(d,'c',PROMO?PROMO.name+' deal':'Deal of the day',off(d));
- const D2=DATA(),brands=new Set(D2.map(r=>r.brand)).size,stock=D2.filter(r=>r.available).length,sale=D2.filter(r=>r.available&&(PROMO?r.promo:r.rrp>r.price)).length,nn={rackets:'rackets',shoes:'pairs of shoes',bags:'bags'}[CAT];
- $('stats').innerHTML=`<div><b>${stock}</b><span>${nn} in stock</span></div><div><b>${brands}</b><span>brands</span></div><div><b>${sale}</b><span>${PROMO?'on '+esc(PROMO.name)+' sale':'on sale'}</span></div>`}
+ const all=R.concat(PR),brands=new Set(all.map(r=>r.brand)).size;
+ $('kick').textContent=`Rackets, shoes and bags from ${brands} brands`;
+ for(const c of ['rackets','shoes','bags'])$('n-'+c).textContent='· '+(c==='rackets'?R:PR.filter(p=>p.cat===c)).filter(r=>r.available).length;
+ drops()}
+function drops(){const D=DATA().filter(r=>r.available&&r.rrp>r.price);const off=r=>1-r.price/r.rrp;
+ let L=(PROMO?D.filter(r=>r.promo):D);if(L.length<3)L=D;L=L.slice().sort((a,b)=>off(b)-off(a)).slice(0,3);
+ $('dropnote').textContent=PROMO?`${PROMO.name} · ends ${new Date(PROMO.end+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`:'Updated every morning';
+ $('drops').innerHTML=L.map(r=>`<button type="button" class="dc" data-det="${r.id}"><span class="di"><img src="${esc(imgOf(r))}" alt="" onerror="this.remove()"></span><span><span class="dp">−${Math.round(off(r)*100)}%</span><strong>${esc(r.name)}</strong><span><b>${eur(r.priceCode)}</b> <s>${eur(r.rrp)}</s></span></span></button>`).join('')}
 function promoStrip(){if(!PROMO)return;const end=new Date(PROMO.end+'T23:59:59');if(Date.now()>end)return;const n=R.filter(r=>r.promo&&r.available).length;
  const ed=end.toLocaleDateString('en-GB',{day:'numeric',month:'long'});$('strip').hidden=false;
- $('strip').innerHTML=`<b>${esc(PROMO.name)} is on</b> until ${ed}: ${n} rackets reduced, plus 10% more with PADELPT. <button type="button" data-deals>See the deals</button>`;
+ $('strip').innerHTML=`<b>${esc(PROMO.name)}</b> until ${ed}: ${n} rackets reduced, and code PADELPT takes 10% off on top. <button type="button" data-deals>See the deals</button>`;
  $('promotog').hidden=false;$('promolab').textContent=PROMO.name+' deals only'}
 let AVG=null;
 function avgs(){if(AVG)return AVG;AVG={};for(const lv of ['all',...ORDER.level]){const L=R.filter(r=>lv==='all'||r.level===lv).map(scores);AVG[lv]=AXES.map((_,i)=>{const v=L.map(s=>s[i]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})}return AVG}
@@ -412,7 +439,12 @@ $('sale').addEventListener('change',e=>{st.sale=e.target.checked;render()});$('p
 $('sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
 $('more').addEventListener('click',()=>{page+=40;render()});
 $('go').addEventListener('click',compare);$('dclose').addEventListener('click',()=>$('det').close());$('det').addEventListener('click',e=>{if(e.target===$('det'))$('det').close()});$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});$('close').addEventListener('click',()=>$('dlg').close());
-$('ft').addEventListener('click',()=>{const a=$('filters').classList.toggle('open');$('ft').setAttribute('aria-expanded',a)});
+const openF=(id)=>{$('filters').classList.add('open');$('shade').hidden=false;$('ft').setAttribute('aria-expanded','true');if(id){const g=$(id);if(g)setTimeout(()=>g.scrollIntoView({block:'start',behavior:'smooth'}),150)}};
+const closeF=()=>{$('filters').classList.remove('open');$('shade').hidden=true;$('ft').setAttribute('aria-expanded','false')};
+$('ft').addEventListener('click',()=>openF());$('fclose').addEventListener('click',closeF);$('shade').addEventListener('click',closeF);$('fshow').addEventListener('click',()=>{closeF();$('rackets').scrollIntoView({behavior:'smooth'})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('filters').classList.contains('open'))closeF()});
+document.querySelectorAll('.qf').forEach(b=>b.addEventListener('click',()=>openF(b.dataset.open)));
+$('sform').addEventListener('submit',e=>{e.preventDefault();st.q=$('q').value.trim();page=40;render();$('rackets').scrollIntoView({behavior:'smooth'})});
 window.__resetQuiet=()=>{for(const k in st.f)st.f[k].clear();st.q='';$('q').value='';st.brand='';$('brand').value='';st.weight=385;$('weight').value=385;st.sale=false;$('sale').checked=false;st.promo=false;$('promo').checked=false;st.stock=true;$('stock').checked=true;st.price=1e9};
 const resetAll=()=>{for(const k in st.f)st.f[k].clear();document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));st.q='';$('q').value='';st.brand='';$('brand').value='';st.price=+$('price').max;$('price').value=st.price;st.weight=385;$('weight').value=385;st.sale=false;$('sale').checked=false;st.promo=false;$('promo').checked=false;st.stock=true;$('stock').checked=true;page=40;render()};$('reset').addEventListener('click',resetAll);
 window.__reset=resetAll}
