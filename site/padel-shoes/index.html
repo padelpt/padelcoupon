@@ -323,14 +323,14 @@ function sizeRange(r){const z=(r.sizes||[]).filter(x=>/^\d/.test(x));return z.le
 function pcard(r){const off=r.rrp>r.price?Math.round((1-r.price/r.rrp)*100):0;const tags=[r.sub,r.year,sizeRange(r)].filter(Boolean);
 return `<article class="card"><button type="button" class="pic" data-det="${r.id}" aria-label="See details of ${esc(r.name)}">${off?`<span class="off">−${off}%</span>`:''}${r.available?'':'<span class="oos">Out of stock</span>'}${PH}<img src="${esc(imgOf(r))}" data-alt="${esc(imgOf(r)!==r.img?r.img||'':'')}" alt="${esc(r.name)}" loading="lazy" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()"><span class="zoom">See details</span></button>
 <div class="body"><span class="brand">${esc(r.brand)}</span><h3><button type="button" class="nm" data-det="${r.id}">${esc(r.name)}</button></h3><div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-<div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with code</em></div>
+<div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with code PADELPT</em></div>
 <div class="acts"><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></div></div></article>`}
 function card(r){if(r.cat)return pcard(r);const off=r.rrp>r.price?Math.round((1-r.price/r.rrp)*100):0,on=sel.has(r.id);
 const w=r.weightMin==null?'':r.weightMin===r.weightMax?`${r.weightMin} g`:`${r.weightMin}–${r.weightMax} g`;
 const tags=[r.level,r.shape,r.style&&r.style+(est(r,'style')?' ≈':''),r.balance&&'Balance '+r.balance.toLowerCase(),w].filter(Boolean);
 return `<article class="card"><button type="button" class="pic" data-det="${r.id}" aria-label="See specs of ${esc(r.name)}">${off?`<span class="off">−${off}%</span>`:''}${r.available?'':'<span class="oos">Out of stock</span>'}${racketSVG(r.shape)}${r.imgLocal||r.img?`<img src="${esc(imgOf(r))}" data-alt="${esc(imgOf(r)!==r.img?r.img||'':'')}" alt="${esc(r.name)}" loading="lazy" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()">`:''}<span class="zoom">See specs</span></button>
 <div class="body"><span class="brand">${esc(r.brand)}</span><h3><button type="button" class="nm" data-det="${r.id}">${esc(r.name)}</button></h3><div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-<div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with code</em></div>
+<div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with code PADELPT</em></div>
 <div class="acts"><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a><button type="button" class="btn cmp" data-id="${r.id}" aria-pressed="${on}">${on?'Added':'Compare'}</button></div></div></article>`}
 
 function render(){const L=sorted(DATA().filter(pass));const nn=NOUN[CAT];$('count').textContent=`${L.length} ${L.length===1?nn[0]:nn[1]}`;
@@ -379,7 +379,7 @@ function picks(){const meta=window.__meta||{};const D=DATA();const pool=D.filter
  if(!deal){const alt=pool.filter(r=>r!==pick);deal=alt[(dayN()+7)%Math.max(alt.length,1)]}return [pick,deal]}
 function fcard(r,cls,lab,right){if(!r)return'';const meta=r.cat?[r.sub,sizeRange(r)].filter(Boolean).join(' · '):[r.level,r.shape,r.weightMin?(r.weightMin===r.weightMax?r.weightMin+' g':r.weightMin+'–'+r.weightMax+' g'):''].filter(Boolean).join(' · ');
  return `<article class="fc"><button type="button" class="im" data-det="${r.id}" aria-label="See details of ${esc(r.name)}"><span class="lab ${cls}">${lab}</span>${right?`<span class="off">${right}</span>`:''}${r.cat?PH:racketSVG(r.shape)}<img src="${esc(imgOf(r))}" alt="${esc(r.name)}" onerror="this.remove()"></button>
-<div class="fb"><span class="brand">${esc(r.brand)}</span><h3>${esc(r.name)}</h3><span class="meta">${esc(meta)}</span><div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with code</em></div><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></div></article>`}
+<div class="fb"><span class="brand">${esc(r.brand)}</span><h3>${esc(r.name)}</h3><span class="meta">${esc(meta)}</span><div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with code PADELPT</em></div><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></div></article>`}
 function hero(){const [p,d]=picks();const off=r=>r&&r.rrp>r.price?'−'+Math.round((1-r.price/r.rrp)*100)+'%':'';
  $('feat').innerHTML=fcard(p,'p','Pick of the day',off(p))+fcard(d,'c',PROMO?PROMO.name+' deal':'Deal of the day',off(d));
  const all=R.concat(PR),brands=new Set(all.map(r=>r.brand)).size;
