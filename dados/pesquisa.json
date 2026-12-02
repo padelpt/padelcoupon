@@ -120,7 +120,8 @@
  {
   "match": "Drive Black 202[67]",
   "fields": {
-   "surface": "Smooth"
+   "surface": "Smooth",
+   "balance": "Medium"
   },
   "note": "The Drive Black has a smooth fibreglass face with a Soft Performance EVA core and a medium balance (Decathlon, Tennis Warehouse; figures for the 2026 edition, which the 2027 carries over).",
   "sources": [
