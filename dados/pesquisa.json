@@ -1,41 +1,327 @@
 [
- {"match": "AT10 Genius Attack 12K", "fields": {"balance": "High", "feel": "Hard"},
+ {
+  "match": "AT10 Genius Attack 12K",
+  "fields": {
+   "balance": "High",
+   "feel": "Hard"
+  },
   "note": "PadelPROShop does not list balance or feel. The Attack keeps the diamond head and high balance of the previous year, and PadelShop's lab rates it the firmest racket of the 2027 Genius line (64 on their 75-point hardness scale).",
-  "sources": ["https://padelshop.com/blogs/padel-tips/nox-at10-genius-2027-vs-2026"]},
- {"match": "AT10 Genius 18K", "fields": {"balance": "Medium", "feel": "Medium"},
-  "note": "PadelPROShop does not list balance or feel for this model. Padel.fyi gives an even balance and medium hardness for the 18K Alum with its MLD Black EVA core; PadelShop measured 61–64 on their hardness scale (soft end of firm) and Decathlon lists a medium balance for earlier editions. Special editions share the same mould.",
-  "sources": ["https://www.padel.fyi/rackets/at10-genius-18k-alum-2026/", "https://padelshop.com/en-id/blogs/padel-tips/nox-at10-genius-2027-vs-2026", "https://decathlon.ie/p/356503-283186-adult-padel-racket-nox-at10-genius-18k-2024-agustin-tapia.html"]},
- {"match": "Stima Energy", "fields": {"balance": "Medium", "feel": "Medium"},
+  "sources": [
+   "https://padelshop.com/blogs/padel-tips/nox-at10-genius-2027-vs-2026"
+  ]
+ },
+ {
+  "match": "Genius Attack 18K",
+  "fields": {
+   "balance": "High",
+   "feel": "Medium"
+  },
+  "note": "PadelPROShop does not list balance or feel. The Attack 18K is the diamond, high-balance version of the Genius; PadelShop describes it as firmer than the round 18K but softer than the Attack 12K thanks to the 18K Alum face and MLD Black EVA core, and Decathlon calls it a balanced mix of hardness and comfort.",
+  "sources": [
+   "https://padelshop.com/it-it/collections/rackets-200/products/nox-at10-genius-attack-18k-alum-2026",
+   "https://www.decathlon.ch/en/p/mp/nox-at10-genius-attack-18k-alum-padel-racket-25/0a433231-be57-485d-a67a-338afb295318/c1c4"
+  ]
+ },
+ {
+  "match": "AT10 Genius 18K",
+  "fields": {
+   "balance": "Medium",
+   "feel": "Medium",
+   "frame": "Carbon"
+  },
+  "note": "PadelPROShop does not list balance or feel for this model. Padel.fyi gives an even balance and medium hardness for the 18K Alum with its MLD Black EVA core; PadelShop measured 61–64 on their hardness scale (soft end of firm) and Decathlon lists a medium balance for earlier editions. Special editions share the same mould. The frame is 100% carbon across the Genius line.",
+  "sources": [
+   "https://www.padel.fyi/rackets/at10-genius-18k-alum-2026/",
+   "https://padelshop.com/en-id/blogs/padel-tips/nox-at10-genius-2027-vs-2026",
+   "https://decathlon.ie/p/356503-283186-adult-padel-racket-nox-at10-genius-18k-2024-agustin-tapia.html",
+   "https://padelshop.com/blogs/padel-tips/nox-at10-genius-2027-vs-2026"
+  ]
+ },
+ {
+  "match": "Stima Energy",
+  "fields": {
+   "balance": "Medium",
+   "feel": "Medium"
+  },
   "note": "Babolat lists an even balance, EVA core and 335 g ±10 g. RacketGuide, with data verified by Babolat, rates the core firmness as medium.",
-  "sources": ["https://www.babolat.com/gb/stima-energy/100-150127.html", "https://www.racketguide.com/no-en/padel/babolat/energy-stima-2023/"]},
- {"match": "Metalbone ZZ Team|Metalbone Team.*(ZZ|Zidane)", "fields": {"weightMin": 360, "weightMax": 375},
+  "sources": [
+   "https://www.babolat.com/gb/stima-energy/100-150127.html",
+   "https://www.racketguide.com/no-en/padel/babolat/energy-stima-2023/"
+  ]
+ },
+ {
+  "match": "Metalbone ZZ Team|Metalbone Team.*(ZZ|Zidane)",
+  "fields": {
+   "weightMin": 360,
+   "weightMax": 375
+  },
   "note": "Total Padel and PadelShop both list 360–375 g for the Metalbone Team ZZ 2026, with a soft EVA core and fibreglass faces.",
-  "sources": ["https://www.totalpadel.com/adidas_Metalbone_Team_ZZ_2026_Padel_Racket/descpageRC-APRMCARTMZZ-EN.html", "https://padelshop.com/products/adidas-metalbone-team-2026"]},
- {"match": "Oxdog Ultimate Pro 202[56]$", "fields": {"surface": "Rough"},
+  "sources": [
+   "https://www.totalpadel.com/adidas_Metalbone_Team_ZZ_2026_Padel_Racket/descpageRC-APRMCARTMZZ-EN.html",
+   "https://padelshop.com/products/adidas-metalbone-team-2026"
+  ]
+ },
+ {
+  "match": "Oxdog Ultimate Pro 202[56]$",
+  "fields": {
+   "surface": "Rough"
+  },
   "note": "Oxdog finishes the Ultimate Pro with a rough, sandy face for extra spin; the 2025 model uses an EVA Medium+ core and HES-Carbon.",
-  "sources": ["https://cart.jo/products/oxdog-ultimate-pro-hes-carbon-silentspeed-racket", "https://www.racketguide.com/fi-en/padel/oxdog/ultimate-pro-2.0-2026/"]},
- {"match": "Be Hype Gen 3", "fields": {"feel": "Medium"},
+  "sources": [
+   "https://cart.jo/products/oxdog-ultimate-pro-hes-carbon-silentspeed-racket",
+   "https://www.racketguide.com/fi-en/padel/oxdog/ultimate-pro-2.0-2026/"
+  ]
+ },
+ {
+  "match": "Be Hype Gen 3",
+  "fields": {
+   "feel": "Medium"
+  },
   "note": "LOK has not published the Gen 3 core hardness yet. The Gen 2 uses a Custom EVA core rated medium (data verified by LOK) and Padelful describes the Be Hype as medium-soft, so medium is the best estimate from the brand's data.",
-  "sources": ["https://www.racketguide.com/de-en/padel/lok/be-hype-gen-2-red-2026/", "https://www.padelful.com/en/rackets/lok-be-hype-2025"]},
- {"match": "Coello Team 2026", "fields": {"frame": "Carbon"},
+  "sources": [
+   "https://www.racketguide.com/de-en/padel/lok/be-hype-gen-2-red-2026/",
+   "https://www.padelful.com/en/rackets/lok-be-hype-2025"
+  ]
+ },
+ {
+  "match": "Coello Team 2026",
+  "fields": {
+   "frame": "Carbon"
+  },
   "note": "HEAD and retailers list a carbon-fibre frame with fibreglass faces and a Power Foam core; RacketGuide's data is verified by HEAD.",
-  "sources": ["https://www.merchantoftennis.com/collections/all/products/head-coello-team-2026", "https://www.racketguide.com/de-en/padel/head/coello-team-2026/"]},
- {"match": "Electra Pro Rulo 2\\.0", "fields": {"feel": "Hard", "balance": "Medium"},
+  "sources": [
+   "https://www.merchantoftennis.com/collections/all/products/head-coello-team-2026",
+   "https://www.racketguide.com/de-en/padel/head/coello-team-2026/"
+  ]
+ },
+ {
+  "match": "Electra Pro Rulo 2\\.0",
+  "fields": {
+   "feel": "Hard",
+   "balance": "Medium"
+  },
   "note": "PadelPROShop's own description of this exclusive gives a medium balance and a hardness of 8 out of 10, the same figure retailers give for the Electra Pro 2026 it is based on.",
-  "sources": ["https://padelproshop.com/en/products/siux-test-padel-racket-electra-pro-rulo-2-0", "https://scssports.in/products/siux-electra-pro-2026-padel-racket"]},
- {"match": "Impulse CTRL 2026", "fields": {"balance": "Low"},
+  "sources": [
+   "https://padelproshop.com/en/products/siux-test-padel-racket-electra-pro-rulo-2-0",
+   "https://scssports.in/products/siux-electra-pro-2026-padel-racket"
+  ]
+ },
+ {
+  "match": "Impulse CTRL 2026",
+  "fields": {
+   "balance": "Low"
+  },
   "note": "PadelPROShop's pack description and RacketGuide both list a low balance, with a SoftEVA core and Polyglass fibreglass faces.",
-  "sources": ["https://padelproshop.com/en-fr/products/bullpadel-padel-racket-pack-impulse-pwr-2026-padel-racket-cover-padelproshop-padelproshop-padel-balls-fast", "https://www.racketguide.com/es-en/padel/bullpadel/impulse-ctrl-2026/"]},
- {"match": "Drive Black 202[67]", "fields": {"surface": "Smooth"},
+  "sources": [
+   "https://padelproshop.com/en-fr/products/bullpadel-padel-racket-pack-impulse-pwr-2026-padel-racket-cover-padelproshop-padelproshop-padel-balls-fast",
+   "https://www.racketguide.com/es-en/padel/bullpadel/impulse-ctrl-2026/"
+  ]
+ },
+ {
+  "match": "Drive Black 202[67]",
+  "fields": {
+   "surface": "Smooth"
+  },
   "note": "The Drive Black has a smooth fibreglass face with a Soft Performance EVA core and a medium balance (Decathlon, Tennis Warehouse; figures for the 2026 edition, which the 2027 carries over).",
-  "sources": ["https://www.decathlon.ie/p/1100444379-10443947-adidas-drive-black-2026-padel-racket.html", "https://www.tennis-warehouse.com/adidas_Drive_Black_2026_Padel_Racket/descpage-APRDBLA26.html?img=1"]},
- {"match": "Conqueror Control", "fields": {"balance": "Low", "feel": "Medium"},
+  "sources": [
+   "https://www.decathlon.ie/p/1100444379-10443947-adidas-drive-black-2026-padel-racket.html",
+   "https://www.tennis-warehouse.com/adidas_Drive_Black_2026_Padel_Racket/descpage-APRDBLA26.html?img=1"
+  ]
+ },
+ {
+  "match": "Conqueror Control",
+  "fields": {
+   "balance": "Low",
+   "feel": "Medium"
+  },
   "note": "Padel Nuestro and Time2Padel list a low balance; hardness is given as medium by Padel Nuestro and medium-hard by Padelful, with an EVA Pro High Density core.",
-  "sources": ["https://www.padelnuestro.com/uk/drop-shot-conqueror-control-1-0-2025", "https://www.padelful.com/en/rackets/drop-shot-conqueror-control-2025"]},
- {"match": "Black Mamba evo Pro", "fields": {"balance": "Medium", "feel": "Medium", "surface": "Rough"},
+  "sources": [
+   "https://www.padelnuestro.com/uk/drop-shot-conqueror-control-1-0-2025",
+   "https://www.padelful.com/en/rackets/drop-shot-conqueror-control-2025"
+  ]
+ },
+ {
+  "match": "Black Mamba evo Pro",
+  "fields": {
+   "balance": "Medium",
+   "feel": "Medium",
+   "surface": "Rough"
+  },
   "note": "RacketGuide (data verified by Vibor-A) lists a medium balance, medium core firmness and a rough carbon jacquard face. PadelPROShop describes the Black version as medium-low balance.",
-  "sources": ["https://www.racketguide.com/de-en/padel/vibor-a/black-mamba-evo-pro-black-2026/", "https://www.time2padel.com/en/padel-rackets/29492-vibor-a-black-mamba-evo-pro-white-vibor-a.html"]},
- {"match": "Veron 3\\.0", "fields": {"balance": "High", "feel": "Medium"},
+  "sources": [
+   "https://www.racketguide.com/de-en/padel/vibor-a/black-mamba-evo-pro-black-2026/",
+   "https://www.time2padel.com/en/padel-rackets/29492-vibor-a-black-mamba-evo-pro-white-vibor-a.html"
+  ]
+ },
+ {
+  "match": "Veron 3\\.0",
+  "fields": {
+   "balance": "High",
+   "feel": "Medium"
+  },
   "note": "Babolat gives a 270 mm (head-heavy) balance; RacketGuide, with data verified by Babolat, rates the Black EVA core medium.",
-  "sources": ["https://www.merchantoftennis.com/collections/racquets/products/babolat-juan-lebron-veron-3-0", "https://www.racketguide.com/gb-en/padel/babolat/veron-juan-lebron-3.0-2026/"]}
+  "sources": [
+   "https://www.merchantoftennis.com/collections/racquets/products/babolat-juan-lebron-veron-3-0",
+   "https://www.racketguide.com/gb-en/padel/babolat/veron-juan-lebron-3.0-2026/"
+  ]
+ },
+ {
+  "match": "Metalbone.*HRD|HRD\\+",
+  "fields": {
+   "balance": "High",
+   "feel": "Hard"
+  },
+  "note": "The HRD+ is the hard-core version of the Metalbone: Padel Nuestro lists a high balance and hard feel, and RacketGuide (data verified by adidas) gives a hard EVA High Memory core. Padel.fyi rates the 3.3 HRD medium-hard.",
+  "sources": [
+   "https://www.padelnuestro.com/uk/pala-adidas-metalbone-hrd-3-4-ar1aa1u22",
+   "https://www.racketguide.com/no-en/padel/adidas/metalbone-hrd-3.4-2025/",
+   "https://www.padel.fyi/rackets/metalbone-3-3-hrd/"
+  ]
+ },
+ {
+  "match": "Metalbone (Carbon )?CTRL",
+  "fields": {
+   "balance": "Low",
+   "feel": "Medium"
+  },
+  "note": "The round Metalbone CTRL has a low, 265 mm balance (Decathlon); Padel.fyi measured it head-light with medium hardness and a medium-soft EVA core.",
+  "sources": [
+   "https://decathlon.ie/p/359244-286784-adult-padel-racket-metalbone-ctrl-33-2024.html",
+   "https://www.padel.fyi/rackets/metalbone-3-3-ctrl/"
+  ]
+ },
+ {
+  "match": "Metalbone Carbon 3\\.3",
+  "fields": {
+   "balance": "High",
+   "feel": "Soft"
+  },
+  "note": "Padel.fyi lists a head-heavy balance and a medium-soft core for the Metalbone Carbon 3.3, the softer, non-adjustable member of the line.",
+  "sources": [
+   "https://www.padel.fyi/rackets/metalbone-carbon-3-3/"
+  ]
+ },
+ {
+  "match": "Metalbone 3\\.[345]",
+  "fields": {
+   "balance": "High",
+   "feel": "Medium"
+  },
+  "note": "Ale Galán's Metalbone is a high-balance diamond (Padel Nuestro, Padel Reference). Hardness is given as soft (3.3) and medium (3.4) by Padel Nuestro and medium by Padel.fyi; the Soft Performance EVA core sits under hard carbon faces, so medium is the consensus.",
+  "sources": [
+   "https://www.padelnuestro.com/uk/adidas-metalbone-p-23338.html",
+   "https://www.padelnuestro.com/uk/adidas-metalbone-3-4-2025",
+   "https://www.padel.fyi/rackets/metalbone-3-3/"
+  ]
+ },
+ {
+  "match": "ST4 Rulo",
+  "fields": {
+   "balance": "Medium"
+  },
+  "note": "PadelPROShop's own description of this exclusive gives a hybrid shape and medium balance.",
+  "sources": [
+   "https://padelproshop.com/en/products/siux-test-padel-racket-electra-st4-rulo"
+  ]
+ },
+ {
+  "match": "Electra (Pro )?ST4|Electra Stupa Pro ST4",
+  "fields": {
+   "balance": "Medium-high"
+  },
+  "note": "Decathlon, PadelShop and Padel Point list a medium-high balance for the Electra ST4 Pro; some UK retailers call it even.",
+  "sources": [
+   "https://www.decathlon.pl/p/mp/siux-electra-stupa-pro-st4-2025/dff12a42-2531-4069-b253-281e869ee61b/c22c14",
+   "https://padelshop.com/en-se/blogs/padel-tips/siux-electra-st4-pro-2025-review"
+  ]
+ },
+ {
+  "match": "Electra ST3 Stupa|Electra Pro ST3",
+  "fields": {
+   "balance": "Medium"
+  },
+  "note": "Padel.fyi lists an even balance (test racket balanced at 26.7 cm) and a medium-hard EVA Hard core.",
+  "sources": [
+   "https://www.padel.fyi/rackets/siux-electra-pro-st3/"
+  ]
+ },
+ {
+  "match": "Electra ST5",
+  "fields": {
+   "feel": "Hard"
+  },
+  "note": "Padelful describes the 2026 Electra Pro ST5 as firm, with an EVA Hard core and 15K carbon faces giving a medium-hard hit.",
+  "sources": [
+   "https://www.padelful.com/en/rackets/siux-electra-pro-fire-red-2026-franco-stupaczuk"
+  ]
+ },
+ {
+  "match": "Fenix Pro 5",
+  "fields": {
+   "feel": "Hard"
+  },
+  "note": "PadelShop and Padel Nuestro both list a hard feel: high-density Black/Hard EVA core with 24K carbon faces.",
+  "sources": [
+   "https://padelshop.com/sv-se/blogs/padel-tips/siux-fenix-pro-5-black-2025-review",
+   "https://www.padelnuestro.com/uk/siux-fenix-pro-5-black"
+  ]
+ },
+ {
+  "match": "Granite CTRL",
+  "fields": {
+   "balance": "Medium",
+   "feel": "Soft"
+  },
+  "note": "RacketGuide (data verified by adidas) lists a medium balance and a soft EVA Soft Performance core; other shops describe the balance as low to medium-low.",
+  "sources": [
+   "https://www.racketguide.com/de-en/padel/adidas/granite-ctrl-2.0-2024/",
+   "https://pala-pro-finder.pages.dev/en/rackets/adidas-granite-ctrl-20-2024"
+  ]
+ },
+ {
+  "match": "X-Zero",
+  "fields": {
+   "feel": "Soft"
+  },
+  "note": "The X-Zero uses NOX's low-density HR3 White EVA core with fibreglass faces; PadelShop lists a soft feel.",
+  "sources": [
+   "https://padelshop.com/en-fr/products/nox-x-zero-red-2026",
+   "https://www.tennisnuts.com/nox-x-zero-padel-racket-2026-red-1749046.html"
+  ]
+ },
+ {
+  "match": "VERTEX 03 CTR",
+  "fields": {
+   "balance": "Low",
+   "feel": "Medium"
+  },
+  "note": "Bullpadel gives the Vertex 03 CTR a low balance; Padel.fyi rates it head-light with medium hardness, and RacketGuide (verified by Bullpadel) lists a medium MultiEVA core.",
+  "sources": [
+   "https://www.bullpadel.com/gb/blog/vertex-03-limitless-singularity-n485",
+   "https://www.padel.fyi/rackets/vertex-03-ctr/"
+  ]
+ },
+ {
+  "match": "Cross I[Tt] Light",
+  "fields": {
+   "balance": "Medium-low",
+   "feel": "Medium"
+  },
+  "note": "Retailers split between low (Tennis Warehouse) and even (PadelShop, Tennis Nuts) balance, so medium-low is the middle reading. The Soft Energy EVA core sits under stiff 24K aluminised carbon faces, which gives a medium overall feel.",
+  "sources": [
+   "https://www.tennis-warehouse.com/adidas_Cross_It_Light_34_Padel_Racket/descpage-APRCR0LGT34.html?img=1",
+   "https://padelshop.com/it-it/blogs/padel-tips/adidas-cross-it-light-3-4-2025-review",
+   "https://www.tennisnuts.com/adidas-cross-it-light-3-4-padel-racket-2025-1687312.html"
+  ]
+ },
+ {
+  "match": "Impulse PWR",
+  "fields": {
+   "feel": "Soft"
+  },
+  "note": "PadelPROShop's guide to the Impulse range gives both models a SoftEVA core with Polyglass fibreglass faces.",
+  "sources": [
+   "https://padelproshop.com/en-sa/blogs/blog/bullpadel-impulse-2026-impulse-ctrl-vs-impulse-pwr-two-padel-rackets-of-beginner-exclusive"
+  ]
+ }
 ]
