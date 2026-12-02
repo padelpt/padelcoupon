@@ -57,14 +57,18 @@ button,input,select{font:inherit;color:inherit}
 .tabs a[aria-selected=true]{background:var(--lime);color:var(--ballink)}.tabs small{font-weight:500;opacity:.75}
 .code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mute)}
 .code strong{color:var(--ink);letter-spacing:.04em}.code .cp{background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 13px Sora,system-ui,sans-serif;min-height:34px;padding:0 12px;cursor:pointer}
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.fc{background:light-dark(#f6f7f9,#182b45);color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;padding:12px}
-.fc .lab{font-size:12px;font-weight:700;padding:0 0 10px;display:flex;justify-content:space-between;gap:6px;align-items:center}
-.fc .lab span:first-child{padding:4px 8px;border-radius:6px}.fc .lab.p span:first-child{background:var(--lime);color:var(--ballink)}.fc .lab.c span:first-child{background:var(--sale);color:#fff}.fc .lab span:last-child{color:var(--sale)}
-.fc .im{width:100%;aspect-ratio:1;background:#fff;position:relative;border:0;padding:0;cursor:zoom-in;display:grid;place-items:center;border-radius:12px;overflow:hidden}.fc .im img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;background:#fff}.fc .im svg{width:40%;height:80%}
-.fc .fb{padding:10px 2px 2px;display:flex;flex-direction:column;gap:6px;flex:1}
-.fc h3{font-size:15px;font-weight:600;line-height:1.25}
-.fc .price b{font-size:20px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.fc{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px light-dark(#0f1b2d14,#0006)}
+.fc .im{width:100%;aspect-ratio:5/4;grid-template:100%/100%;background:#fff;position:relative;border:0;border-bottom:1px solid var(--line);padding:0;cursor:zoom-in;display:grid;place-items:center}
+.fc .im img{grid-area:1/1;width:84%;height:78%;margin-bottom:5%;object-fit:contain;background:#fff;align-self:end;justify-self:center}.fc .im svg{grid-area:1/1;width:36%;height:76%;align-self:center;justify-self:center}
+.fc .lab{position:absolute;top:10px;left:10px;z-index:1;font-size:12px;font-weight:700;padding:5px 9px;border-radius:7px}.fc .lab.p{background:var(--lime);color:var(--navy)}.fc .lab.c{background:var(--sale);color:#fff}
+.fc .off{position:absolute;bottom:10px;top:auto;right:10px;left:auto;z-index:1;background:var(--navy);color:#fff;font-size:12px;font-weight:800;padding:5px 8px;border-radius:7px}
+.fc .fb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.fc .brand{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.fc h3{font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.fc .meta{font-size:12px;color:var(--mute);min-height:1.5em}
+.fc .price{margin:6px 0 10px;gap:6px}.fc .price b{font-size:21px}.fc .price em{font-size:12px}
+.fc .btn{margin-top:auto;min-height:44px;flex:none}
 .drops{background:var(--navy);color:#f2f4f7}
 .din{max-width:1240px;margin:auto;padding:26px max(5vw,16px) 30px}
 .dh2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.dh2 h2{font-size:22px;font-weight:700}.dh2 span{font-size:13px;color:#ff6b4a;font-weight:600}
@@ -373,8 +377,9 @@ function picks(){const meta=window.__meta||{};const D=DATA();const pool=D.filter
  const man=(meta.picks||{})[today()];let pick=(CAT==='rackets'&&R.find(r=>r.id===man))||pool[dayN()%Math.max(pool.length,1)];
  let deal=null;if(PROMO){const tp=(CAT==='rackets'?PROMO.top.map(i=>R.find(r=>r.id===i)):D.filter(r=>r.promo).sort((a,b)=>a.id-b.id)).filter(r=>r&&r.available&&r!==pick);deal=tp.length?tp[dayN()%tp.length]:null}
  if(!deal){const alt=pool.filter(r=>r!==pick);deal=alt[(dayN()+7)%Math.max(alt.length,1)]}return [pick,deal]}
-function fcard(r,cls,lab,right){if(!r)return'';return `<article class="fc"><div class="lab ${cls}"><span>${lab}</span><span>${right}</span></div><button type="button" class="im" data-det="${r.id}" aria-label="See details of ${esc(r.name)}">${r.cat?PH:racketSVG(r.shape)}<img src="${esc(imgOf(r))}" alt="${esc(r.name)}" onerror="this.remove()"></button>
-<div class="fb"><span class="brand">${esc(r.brand)}</span><h3>${esc(r.name)}</h3><div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b></div><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></div></article>`}
+function fcard(r,cls,lab,right){if(!r)return'';const meta=r.cat?[r.sub,sizeRange(r)].filter(Boolean).join(' · '):[r.level,r.shape,r.weightMin?(r.weightMin===r.weightMax?r.weightMin+' g':r.weightMin+'–'+r.weightMax+' g'):''].filter(Boolean).join(' · ');
+ return `<article class="fc"><button type="button" class="im" data-det="${r.id}" aria-label="See details of ${esc(r.name)}"><span class="lab ${cls}">${lab}</span>${right?`<span class="off">${right}</span>`:''}${r.cat?PH:racketSVG(r.shape)}<img src="${esc(imgOf(r))}" alt="${esc(r.name)}" onerror="this.remove()"></button>
+<div class="fb"><span class="brand">${esc(r.brand)}</span><h3>${esc(r.name)}</h3><span class="meta">${esc(meta)}</span><div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with code</em></div><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></div></article>`}
 function hero(){const [p,d]=picks();const off=r=>r&&r.rrp>r.price?'−'+Math.round((1-r.price/r.rrp)*100)+'%':'';
  $('feat').innerHTML=fcard(p,'p','Pick of the day',off(p))+fcard(d,'c',PROMO?PROMO.name+' deal':'Deal of the day',off(d));
  const all=R.concat(PR),brands=new Set(all.map(r=>r.brand)).size;
