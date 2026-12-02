@@ -25,8 +25,14 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
 button,input,select{font:inherit;color:inherit}
-.strip{background:var(--navy);color:#fff;font-size:13px;padding:9px max(5vw,16px);text-align:center}.strip b{color:var(--lime)}
-.strip button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px;min-height:32px}
+.strip{background:var(--lime);color:var(--navy);font-size:14px;overflow:hidden;white-space:nowrap;position:relative}
+.strip .mq{display:inline-flex;gap:0;animation:mq var(--dur,60s) linear infinite;padding:10px 0}
+.strip:hover .mq,.strip:focus-within .mq{animation-play-state:paused}
+.strip .it{display:inline-block;padding:0 22px;border-right:1px solid #0f1b2d33}
+.strip b{font-weight:800}.strip .it.hl{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip .mq{animation:none}.strip{overflow-x:auto}}
+.strip button{background:none;border:0;color:var(--navy);font:inherit;cursor:pointer;padding:0;min-height:28px;display:inline-flex;align-items:center;gap:8px}.strip button:hover span{text-decoration:underline}.strip s{opacity:.6}
 .top{background:var(--navy);color:#fff}
 .tin{max-width:1240px;margin:auto;padding:14px max(5vw,16px);display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .logo{font:800 22px/1 Sora,system-ui,sans-serif;letter-spacing:-.035em;color:#fff;text-decoration:none}.logo span{color:var(--lime)}
@@ -54,23 +60,23 @@ button,input,select{font:inherit;color:inherit}
 .fc .fb{padding:10px 2px 2px;display:flex;flex-direction:column;gap:6px;flex:1}
 .fc h3{font-size:15px;font-weight:600;line-height:1.25}
 .fc .price b{font-size:20px}
-.drops{background:#0c0e12;color:#f2f4f7}
+.drops{background:var(--navy);color:#f2f4f7}
 .din{max-width:1240px;margin:auto;padding:26px max(5vw,16px) 30px}
 .dh2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.dh2 h2{font-size:22px;font-weight:700}.dh2 span{font-size:13px;color:#ff6b4a;font-weight:600}
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.dc{background:#161a21;border:1px solid #232833;border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center;text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%}
-.dc:hover{border-color:#3a4252}.dc .di{width:104px;height:104px;flex:none;background:#fff;border-radius:12px;display:grid;place-items:center;overflow:hidden}.dc .di img{width:90%;height:90%;object-fit:contain}
+.dc{background:#18283f;border:1px solid #26385a;border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center;text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%}
+.dc:hover{border-color:#3d5580}.dc .di{width:104px;height:104px;flex:none;background:#fff;border-radius:12px;display:grid;place-items:center;overflow:hidden}.dc .di img{width:90%;height:90%;object-fit:contain}
 .dc .dp{font-size:30px;font-weight:800;color:#ff6b4a;letter-spacing:-.03em;line-height:1}.dc strong{display:block;font-size:14px;font-weight:600;line-height:1.3;margin:6px 0 4px}.dc span{font-size:14px}.dc s{color:#7c8594}
 .seo{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
 .seo h2{font-size:24px;font-weight:700;margin-bottom:10px}.seo h3{font-size:16px;font-weight:600;margin:18px 0 4px}.seo p,.seo li{color:var(--mute);max-width:65ch}
 .seo ol{padding-left:20px}.seo details{border-bottom:1px solid var(--line);padding:12px 0}.seo summary{cursor:pointer;font-weight:600;min-height:28px}
 .wrap{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 120px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px}
 .tool{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:12px}
-.tool .tg{border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-weight:600;font-size:14px;min-height:40px}.tool .tg:has(input:checked){background:light-dark(#eef7d2,#25331a);border-color:transparent}.tool .tg.cw{color:var(--sale)}
+.tool .tg{border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:600;font-size:13px;min-height:40px;gap:8px}.tool .tg:has(input:checked){background:light-dark(#eef7d2,#25331a);border-color:transparent}.tool .tg.cw{color:var(--sale)}
 .tool .sep{width:1px;height:26px;background:var(--line)}
 /*qf*/.tool .qf{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:500 14px Sora,system-ui,sans-serif;min-height:40px;cursor:pointer}.tool .qf.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .tool .allf{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:7px 16px;font:600 14px Sora,system-ui,sans-serif;min-height:40px;cursor:pointer}
-.tool .tr{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tool #count{font-size:15px;font-weight:700;margin:0}.tool select{width:auto;min-height:40px}
+.tool .tr{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tool #count{font-size:15px;font-weight:700;margin:0}.tool select{width:auto;min-height:40px;font-size:14px;padding:6px 10px}
 aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
 .ahead,.afoot,.shade,.tool .allf{display:none}
 @media(max-width:900px){.dclear{display:none}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:fixed;top:0;right:0;bottom:0;height:100vh;height:100dvh;max-height:none;width:min(380px,100vw);background:var(--bg);z-index:20;box-shadow:-20px 0 50px #0005;transform:translateX(105%);transition:transform .2s,visibility .2s;display:flex;flex-direction:column;padding:0;overflow:hidden}aside:not(.open){visibility:hidden;box-shadow:none}aside.open{transform:none}.ahead{display:flex}.afoot{display:flex}.shade:not([hidden]){display:block}.tool .allf{display:inline-flex;align-items:center}.abody{padding:0 18px}}
@@ -376,7 +382,10 @@ function drops(){const D=DATA().filter(r=>r.available&&r.rrp>r.price);const off=
  $('drops').innerHTML=L.map(r=>`<button type="button" class="dc" data-det="${r.id}"><span class="di"><img src="${esc(imgOf(r))}" alt="" onerror="this.remove()"></span><span><span class="dp">−${Math.round(off(r)*100)}%</span><strong>${esc(r.name)}</strong><span><b>${eur(r.priceCode)}</b> <s>${eur(r.rrp)}</s></span></span></button>`).join('')}
 function promoStrip(){if(!PROMO)return;const end=new Date(PROMO.end+'T23:59:59');if(Date.now()>end)return;const n=R.filter(r=>r.promo&&r.available).length;
  const ed=end.toLocaleDateString('en-GB',{day:'numeric',month:'long'});$('strip').hidden=false;
- $('strip').innerHTML=`<b>${esc(PROMO.name)}</b> until ${ed}: ${n} rackets reduced, and code PADELPT takes 10% off on top. <button type="button" data-deals>See the deals</button>`;
+ const top=PROMO.top.map(i=>R.find(r=>r.id===i)).filter(r=>r&&r.available).slice(0,8);
+ const items=[`<span class="it hl">${esc(PROMO.name)} · until ${ed}</span>`,`<span class="it"><button type="button" data-deals><b>${n} rackets reduced</b> <span>See the deals →</span></button></span>`,`<span class="it">Code <b>PADELPT</b>: 10% off on top</span>`]
+  .concat(top.map(r=>`<span class="it"><button type="button" data-det="${r.id}"><span>${esc(r.name)}</span> <b>${eur(r.priceCode)}</b>${r.rrp>r.priceCode?` <s>${eur(r.rrp)}</s>`:''}</button></span>`)).join('');
+ $('strip').innerHTML=`<div class="mq" style="--dur:${Math.max(30,(3+top.length)*7)}s">${items}${items.replace(/<button/g,'<button tabindex="-1"')}</div>`;
  $('promotog').hidden=false;$('promolab').textContent=PROMO.name+' only'}
 let AVG=null;
 function avgs(){if(AVG)return AVG;AVG={};for(const lv of ['all',...ORDER.level]){const L=R.filter(r=>lv==='all'||r.level===lv).map(scores);AVG[lv]=AXES.map((_,i)=>{const v=L.map(s=>s[i]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})}return AVG}
