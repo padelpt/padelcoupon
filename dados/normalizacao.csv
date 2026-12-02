@@ -37,6 +37,7 @@ Face material;Carbono C18;Carbon;4
 Face material;Carbono C6;Carbon;2
 Face material;Dual Weave (carbon + fibreglass);Hybrid;2
 Face material;Fiberglass;Fibreglass;2
+Face material;Fibra de vidrio;Fibreglass;5
 Face material;Fibreglass;Fibreglass;152
 Face material;Fibrix;Fibreglass;1
 Face material;Flex Fiber;Fibreglass;5
@@ -51,12 +52,13 @@ Frame;Carbon fibre;Carbon;300
 Frame;Composición híbrida;Hybrid;5
 Frame;Fiberglass;Fibreglass;4
 Frame;Fibra de carbono;Carbon;6
+Frame;Fibra de vidrio;(sem valor);5
 Frame;Fibreglass;Fibreglass;131
 Frame;Hybrid composition;(sem valor);35
 Game level;Advanced;Advanced;328
 Game level;Avanzado;Advanced;6
 Game level;Beginner;Beginner;92
-Game level;Iniciación;Beginner;3
+Game level;Iniciación;Beginner;8
 Game level;Intermediate;Intermediate;139
 Game level;Intermedio;Intermediate;2
 Game level;Introduction;Beginner;2
@@ -84,6 +86,7 @@ Rubber;EVA Pro;EVA;2
 Rubber;EVA Pro High;EVA;1
 Rubber;EVA Pro High Density;Hard EVA;3
 Rubber;EVA SOFT;Soft EVA;1
+Rubber;EVA Soft;Soft EVA;5
 Rubber;EVA Soft Energy;Soft EVA;1
 Rubber;EVA Soft Low Density;Soft EVA;1
 Rubber;EVA Soft Performance;Soft EVA;29
@@ -111,7 +114,7 @@ Rubber;H-EVA POWER;Hard EVA;1
 Rubber;H-EVA Power;Hard EVA;1
 Rubber;H-Eva Power;Hard EVA;1
 Rubber;HR2;EVA;2
-Rubber;HR3;EVA;16
+Rubber;HR3;EVA;17
 Rubber;HR3 BLACK EVA;EVA;2
 Rubber;HR3 Black EVA;EVA;1
 Rubber;HR3 Black Eva;EVA;2
@@ -172,14 +175,15 @@ Rubber;powerfoam;Foam;14
 Shape;Diamante (Potencia);Diamond;6
 Shape;Diamond (Power);Diamond;201
 Shape;Geometric;Geometric;5
-Shape;Redonda (Control);Round;5
+Shape;Lagrima (Polivalente);Teardrop;2
+Shape;Redonda (Control);Round;8
 Shape;Round (Control);Round;177
 Shape;Tear (Multipurpose);Teardrop;26
 Shape;Teardrop (Versatile);Teardrop;133
 Surface;3D Grain;Rough 3D;11
 Surface;Dual Spin;Rough;13
 Surface;Exclusive Spin;Rough;3
-Surface;Lisa;Smooth;9
+Surface;Lisa;Smooth;14
 Surface;Rough;Rough;228
 Surface;Rough 3D;Rough 3D;80
 Surface;Rugosa;Rough;6
@@ -195,7 +199,7 @@ Weight;12.7 oz;[360, 360];17
 Weight;13.2 oz;[374, 374];2
 Weight;300 - 325g;[300, 325];2
 Weight;300-325g;[300, 325];1
-Weight;300-330g;[300, 330];1
+Weight;300-330g;[300, 330];3
 Weight;300g;[300, 300];2
 Weight;310 - 325g;[310, 325];1
 Weight;310-330G;[310, 330];1
@@ -215,7 +219,7 @@ Weight;340-345g;[340, 345];1
 Weight;340-355g;[340, 355];2
 Weight;340-360;[340, 360];1
 Weight;340-360 g;[340, 360];1
-Weight;340-360g;[340, 360];5
+Weight;340-360g;[340, 360];6
 Weight;340g;[340, 340];1
 Weight;345;[345, 345];1
 Weight;345 grams;[345, 345];1
@@ -252,7 +256,7 @@ Weight;355-370 g;[355, 370];1
 Weight;355-370g;[355, 370];2
 Weight;355-375;[355, 375];4
 Weight;355-375G;[355, 375];1
-Weight;355-375g;[355, 375];43
+Weight;355-375g;[355, 375];46
 Weight;355g;[355, 355];14
 Weight;355–375g;[355, 375];1
 Weight;360;[360, 360];1
