@@ -64,19 +64,21 @@ button,input,select{font:inherit;color:inherit}
 .seo{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
 .seo h2{font-size:24px;font-weight:700;margin-bottom:10px}.seo h3{font-size:16px;font-weight:600;margin:18px 0 4px}.seo p,.seo li{color:var(--mute);max-width:65ch}
 .seo ol{padding-left:20px}.seo details{border-bottom:1px solid var(--line);padding:12px 0}.seo summary{cursor:pointer;font-weight:600;min-height:28px}
-.wrap{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 120px}
+.wrap{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 120px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
 .tool{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:12px}
-.tool .stockt{background:light-dark(#eef7d2,#25331a);border-radius:10px;padding:4px 12px;font-weight:600;font-size:14px;min-height:40px}
+.tool .tg{border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-weight:600;font-size:14px;min-height:40px}.tool .tg:has(input:checked){background:light-dark(#eef7d2,#25331a);border-color:transparent}.tool .tg.cw{color:var(--sale)}
 .tool .sep{width:1px;height:26px;background:var(--line)}
-.tool .qf{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:500 14px Sora,system-ui,sans-serif;min-height:40px;cursor:pointer}.tool .qf.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+/*qf*/.tool .qf{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:500 14px Sora,system-ui,sans-serif;min-height:40px;cursor:pointer}.tool .qf.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .tool .allf{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:7px 16px;font:600 14px Sora,system-ui,sans-serif;min-height:40px;cursor:pointer}
 .tool .tr{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tool #count{font-size:15px;font-weight:700;margin:0}.tool select{width:auto;min-height:40px}
-aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,100vw);background:var(--bg);z-index:20;box-shadow:-20px 0 50px #0005;transform:translateX(105%);transition:transform .2s,visibility .2s;display:flex;flex-direction:column}
-aside:not(.open){visibility:hidden;box-shadow:none}aside.open{transform:none}.ahead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.ahead h2{font-size:18px;font-weight:700}
-.abody{overflow:auto;padding:0 18px;flex:1}.afoot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px}.afoot .btn{flex:1}
+aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
+.ahead,.afoot,.shade,.tool .allf{display:none}
+@media(max-width:900px){.dclear{display:none}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:fixed;top:0;right:0;bottom:0;height:100vh;height:100dvh;max-height:none;width:min(380px,100vw);background:var(--bg);z-index:20;box-shadow:-20px 0 50px #0005;transform:translateX(105%);transition:transform .2s,visibility .2s;display:flex;flex-direction:column;padding:0;overflow:hidden}aside:not(.open){visibility:hidden;box-shadow:none}aside.open{transform:none}.ahead{display:flex}.afoot{display:flex}.shade:not([hidden]){display:block}.tool .allf{display:inline-flex;align-items:center}.abody{padding:0 18px}}
+.ahead{justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.ahead h2{font-size:18px;font-weight:700}
+.abody{overflow:auto;flex:1;min-height:0}.afoot{padding:12px 18px;border-top:1px solid var(--line);gap:8px}.afoot .btn{flex:1}
 .shade{position:fixed;inset:0;background:#0007;z-index:19}
 @media(max-width:900px){.hin{grid-template-columns:minmax(0,1fr)}.seo{grid-template-columns:minmax(0,1fr)}.dgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.tin nav{display:none}.feat{gap:10px}.fc h3{font-size:13px}.tool .qf{display:none}.dc .di{width:84px;height:84px}}
+@media(max-width:600px){.tin nav{display:none}.feat{gap:10px}.fc h3{font-size:13px}.dc .di{width:84px;height:84px}}
 .grp{border-bottom:1px solid var(--line);padding:14px 0}
 .grp h3{font-size:15px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between}
 .grp h3 small{font:500 13px Sora,system-ui,sans-serif;color:var(--mute)}
@@ -198,7 +200,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
     <div class="grp ro"><h3>Play style</h3><div class="chips" data-f="style"></div></div>
     <div class="grp ro" id="g-shape"><h3>Shape</h3><div class="chips" data-f="shape"></div></div>
     <div class="grp ro"><h3>Balance <small>where known</small></h3><div class="chips" data-f="balance"></div></div>
-    <div class="grp ro"><h3>Max weight <small id="wv"></small></h3><input type="range" id="weight" min="300" max="385" step="5" aria-label="Maximum weight"></div>
+    <div class="grp ro"><h3>Max weight <small id="wv"></small></h3><input type="range" id="weight" min="300" max="385" step="5" value="385" aria-label="Maximum weight"></div>
     <div class="grp ro"><h3>Feel</h3><div class="chips" data-f="feel"></div></div>
     <div class="grp ro"><h3>Faces</h3><div class="chips" data-f="faces"></div></div>
     <div class="grp ro"><h3>Core</h3><div class="chips" data-f="core"></div></div>
@@ -206,13 +208,12 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
     <div class="grp po" id="g-sub" hidden><h3 id="subh">Type</h3><div class="chips" data-f="sub"></div></div>
     <div class="grp po so" id="g-size" hidden><h3>Size in stock <small>EU</small></h3><div class="chips" data-f="size"></div></div>
     <div class="grp" id="g-brand"><h3>Brand</h3><select id="brand" aria-label="Brand"><option value="">All brands</option></select></div>
-    <div class="grp"><label class="tog"><input type="checkbox" id="sale"> On sale only</label><label class="tog" id="promotog" hidden><input type="checkbox" id="promo"> <span id="promolab">Promotion only</span></label>
-      </div></div><div class="afoot"><button class="btn cmp" id="reset" type="button">Clear all</button><button class="btn buy" id="fshow" type="button">Show results</button></div>
+    <div class="grp dclear"><button class="more" type="button" data-clear style="width:100%;margin:0">Clear all filters</button></div>
+    </div><div class="afoot"><button class="btn cmp" id="reset" type="button">Clear all</button><button class="btn buy" id="fshow" type="button">Show results</button></div>
   </aside>
   <section aria-live="polite" id="rackets">
     {{INTRO}}
-    <div class="tool" role="group" aria-label="Filters and sorting"><label class="tog stockt"><input type="checkbox" id="stock" checked> In stock only</label><span class="sep" aria-hidden="true"></span>
-      <button type="button" class="qf" data-open="g-price">Price ▾</button><button type="button" class="qf ro" data-open="g-level">Level ▾</button><button type="button" class="qf ro" data-open="g-shape">Shape ▾</button><button type="button" class="qf po" data-open="g-sub" hidden>Type ▾</button><button type="button" class="qf po so" data-open="g-size" hidden>Size ▾</button><button type="button" class="qf" data-open="g-brand">Brand ▾</button>
+    <div class="tool" role="group" aria-label="Quick filters and sorting"><label class="tog tg"><input type="checkbox" id="stock" checked> In stock only</label><label class="tog tg"><input type="checkbox" id="sale"> On sale only</label><label class="tog tg cw" id="promotog" hidden><input type="checkbox" id="promo"> <span id="promolab">Promotion only</span></label>
       <button type="button" class="allf" id="ft" aria-controls="filters" aria-expanded="false">All filters</button>
       <div class="tr"><h2 id="count">Loading…</h2><select id="sort" aria-label="Sort by"><option value="rel">Best value</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="off">Biggest discount</option><option value="new">Newest</option><option value="light">Lightest</option></select></div></div>
     <div class="active" id="active" hidden></div>
@@ -371,7 +372,7 @@ function drops(){const D=DATA().filter(r=>r.available&&r.rrp>r.price);const off=
 function promoStrip(){if(!PROMO)return;const end=new Date(PROMO.end+'T23:59:59');if(Date.now()>end)return;const n=R.filter(r=>r.promo&&r.available).length;
  const ed=end.toLocaleDateString('en-GB',{day:'numeric',month:'long'});$('strip').hidden=false;
  $('strip').innerHTML=`<b>${esc(PROMO.name)}</b> until ${ed}: ${n} rackets reduced, and code PADELPT takes 10% off on top. <button type="button" data-deals>See the deals</button>`;
- $('promotog').hidden=false;$('promolab').textContent=PROMO.name+' deals only'}
+ $('promotog').hidden=false;$('promolab').textContent=PROMO.name+' only'}
 let AVG=null;
 function avgs(){if(AVG)return AVG;AVG={};for(const lv of ['all',...ORDER.level]){const L=R.filter(r=>lv==='all'||r.level===lv).map(scores);AVG[lv]=AXES.map((_,i)=>{const v=L.map(s=>s[i]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})}return AVG}
 function details(id){const r=R.find(x=>x.id===id);if(!r){const p=PR.find(x=>x.id===id);if(p)pdetails(p);return}const sc=scores(r),lv=r.level||'all',av=avgs()[lv]||avgs().all;
@@ -443,7 +444,7 @@ const openF=(id)=>{$('filters').classList.add('open');$('shade').hidden=false;$(
 const closeF=()=>{$('filters').classList.remove('open');$('shade').hidden=true;$('ft').setAttribute('aria-expanded','false')};
 $('ft').addEventListener('click',()=>openF());$('fclose').addEventListener('click',closeF);$('shade').addEventListener('click',closeF);$('fshow').addEventListener('click',()=>{closeF();$('rackets').scrollIntoView({behavior:'smooth'})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('filters').classList.contains('open'))closeF()});
-document.querySelectorAll('.qf').forEach(b=>b.addEventListener('click',()=>openF(b.dataset.open)));
+
 $('sform').addEventListener('submit',e=>{e.preventDefault();st.q=$('q').value.trim();page=40;render();$('rackets').scrollIntoView({behavior:'smooth'})});
 window.__resetQuiet=()=>{for(const k in st.f)st.f[k].clear();st.q='';$('q').value='';st.brand='';$('brand').value='';st.weight=385;$('weight').value=385;st.sale=false;$('sale').checked=false;st.promo=false;$('promo').checked=false;st.stock=true;$('stock').checked=true;st.price=1e9};
 const resetAll=()=>{for(const k in st.f)st.f[k].clear();document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));st.q='';$('q').value='';st.brand='';$('brand').value='';st.price=+$('price').max;$('price').value=st.price;st.weight=385;$('weight').value=385;st.sale=false;$('sale').checked=false;st.promo=false;$('promo').checked=false;st.stock=true;$('stock').checked=true;page=40;render()};$('reset').addEventListener('click',resetAll);
