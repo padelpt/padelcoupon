@@ -1,0 +1,4 @@
+{
+ "_info": "Para escolher à mão o produto do dia, põe aqui a data e o id da raquete (está em site/catalog.json). Sem entrada para o dia, o site escolhe sozinho.",
+ "2026-12-02": null
+}
