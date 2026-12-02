@@ -180,10 +180,13 @@ dialog::backdrop{background:#0009}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
 .dh h2{font-size:28px}.x{width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}
 .scroll{overflow-x:auto}
-table.ct{border-collapse:collapse;width:100%;min-width:560px}
+table.ct{border-collapse:collapse;width:100%;min-width:560px;table-layout:fixed}
 .ct th,.ct td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
 .ct th{color:var(--mute);font-weight:500;width:130px;position:sticky;left:0;background:var(--card)}
-.ct thead td{font-family:Sora,system-ui,sans-serif;font-size:16px;font-weight:700}
+.ct thead td{font-family:Sora,system-ui,sans-serif;font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.ct thead td .cn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ct td{overflow-wrap:anywhere}
+@media(max-width:600px){.ct th{width:84px;font-size:13px}.ct th,.ct td{padding:9px 8px;font-size:14px}.ct thead td{font-size:13px}}
 .cimg{display:block;width:96px;height:96px;object-fit:contain;background:#fff;border-radius:8px;margin-bottom:6px}
 .hh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:16px 20px 8px}
 .hh h3{font-size:24px}.sub{margin:4px 0 8px;color:var(--mute);font-size:14px}
@@ -211,7 +214,7 @@ table.ct{border-collapse:collapse;width:100%;min-width:560px}
 .hl{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}.hl li{font-size:15px}
 @media(max-width:700px){.dt{grid-template-columns:minmax(0,1fr)}.dimg{max-width:300px;margin:auto;width:100%}.pr{grid-template-columns:96px minmax(0,1fr) 80px}}
 .ct .best{background:light-dark(#eaf6ef,#163326);font-weight:600}
-.ct .num{white-space:nowrap}
+.ct .num{white-space:normal}
 .est{color:var(--mute);font-size:12px;margin-left:4px;cursor:help;border-bottom:1px dotted}
 .note{font-size:13px;color:var(--mute);padding:12px 20px}
 .why{list-style:none;margin:0;padding:0 20px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
@@ -463,10 +466,10 @@ $('det').showModal()}
 function compare(){const P=picked;const rows=[['Price with code',r=>eur(r.priceCode),r=>r.priceCode,'min'],['Shop price',r=>eur(r.price)],['Discount',r=>r.rrp>r.price?Math.round((1-r.price/r.rrp)*100)+'%':'—',r=>(r.rrp-r.price)/r.rrp,'max'],
 ['Level',r=>esc(r.level)+est(r,'level')],['Play style',r=>esc(r.style||'—')+est(r,'style')],['Shape',r=>esc(r.shape)+est(r,'shape')],['Balance',r=>esc(r.balance)+est(r,'balance')],['Weight',r=>wt(r)+est(r,'weight'),r=>r.weightMin,'min'],
 ['Feel',r=>esc(r.feel||'—')+est(r,'feel')],['Faces',r=>esc(r.src.faces?r.faces:r.facesRaw||r.faces)+est(r,'faces')],['Core',r=>esc(r.src.core?r.core:r.coreRaw||r.core)+est(r,'core')],['Surface',r=>esc(r.src.surface?r.surface:r.surfaceRaw||r.surface)+est(r,'surface')],['Frame',r=>esc(r.frame)+est(r,'frame')],['Collection',r=>r.year||'—',r=>+r.year||0,'max'],['In stock',r=>r.available?'Yes':'No']];
-let h=`<thead><tr><th></th>${P.map(r=>`<td><img class="cimg" src="${esc(imgOf(r))}" alt="${esc(r.name)}">${esc(r.name)}<div class="brand">${esc(r.brand)}</div></td>`).join('')}</tr></thead><tbody>`;
+let h=`<thead><tr><th></th>${P.map(r=>`<td><img class="cimg" src="${esc(imgOf(r))}" alt="${esc(r.name)}"><span class="cn" title="${esc(r.name)}">${esc(r.name)}</span><div class="brand">${esc(r.brand)}</div></td>`).join('')}</tr></thead><tbody>`;
 for(const [lab,f,val,best] of rows){let b=null;if(val){const vs=P.map(val).filter(v=>v!=null&&!isNaN(v));if(vs.length){const t=best==='min'?Math.min(...vs):Math.max(...vs);if(vs.some(v=>v!==t))b=t}}
 h+=`<tr><th scope="row">${lab}</th>${P.map(r=>`<td class="num${b!=null&&val(r)===b?' best':''}">${f(r)}</td>`).join('')}</tr>`}
-h+=`<tr><th></th>${P.map(r=>`<td><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></td>`).join('')}</tr></tbody>`;$('ct').innerHTML=h;
+h+=`<tr><th></th>${P.map(r=>`<td><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></td>`).join('')}</tr></tbody>`;$('ct').innerHTML=h;$('ct').style.minWidth=(innerWidth<=600?84+P.length*110:130+P.length*160)+'px';
 const why=[],cheap=P.reduce((a,b)=>a.priceCode<=b.priceCode?a:b),light=P.filter(r=>r.weightMin!=null).sort((a,b)=>a.weightMin-b.weightMin)[0];
 why.push(`<li><b>Cheapest: ${esc(cheap.name)}</b>${eur(cheap.priceCode)} with the code${P.length>1?`, ${eur(Math.max(...P.map(r=>r.priceCode))-cheap.priceCode)} less than the dearest here`:''}.</li>`);
 if(light)why.push(`<li><b>Lightest: ${esc(light.name)}</b>From ${light.weightMin} g: easier on the arm and quicker at the net.</li>`);
