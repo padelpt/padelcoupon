@@ -220,7 +220,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
     {{INTRO}}
     <div class="tool" role="group" aria-label="Quick filters and sorting"><label class="tog tg"><input type="checkbox" id="stock" checked> In stock only</label><label class="tog tg"><input type="checkbox" id="sale"> On sale only</label><label class="tog tg cw" id="promotog" hidden><input type="checkbox" id="promo"> <span id="promolab">Promotion only</span></label>
       <button type="button" class="allf" id="ft" aria-controls="filters" aria-expanded="false">All filters</button>
-      <div class="tr"><h2 id="count">Loading…</h2><select id="sort" aria-label="Sort by"><option value="rel">Best value</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="off">Biggest discount</option><option value="new">Newest</option><option value="light">Lightest</option></select></div></div>
+      <div class="tr"><h2 id="count">Loading…</h2><select id="sort" aria-label="Sort by"><option value="rel">Best sellers</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="off">Biggest discount</option><option value="new">Newest</option><option value="light">Lightest</option></select></div></div>
     <div class="active" id="active" hidden></div>
     <div class="grid" id="grid"></div>
     <button class="more" id="more" type="button" hidden>Show more rackets</button>
@@ -297,7 +297,7 @@ if(st.q){const hay=norm([r.name,r.brand,r.year,r.shape,r.level,r.style,r.faces,r
 for(const k in st.f){const s=st.f[k];if(!s.size)continue;if(k==='size'){if(!(r.sizes||[]).some(z=>szB(z).some(b=>s.has(String(b)))))return false}else if(!s.has(r[k]))return false}return true}
 
 function score(r){return (r.available?0:1000)+r.priceCode/(1+(r.rrp-r.price)/r.rrp)}
-function sorted(L){const s=st.sort,c={pa:(a,b)=>a.priceCode-b.priceCode,pd:(a,b)=>b.priceCode-a.priceCode,off:(a,b)=>(b.rrp-b.price)/b.rrp-(a.rrp-a.price)/a.rrp,new:(a,b)=>(b.year||0)-(a.year||0)||a.priceCode-b.priceCode,light:(a,b)=>(a.weightMin??999)-(b.weightMin??999),rel:(a,b)=>score(a)-score(b)};return L.sort(c[s])}
+function sorted(L){const s=st.sort,c={pa:(a,b)=>a.priceCode-b.priceCode,pd:(a,b)=>b.priceCode-a.priceCode,off:(a,b)=>(b.rrp-b.price)/b.rrp-(a.rrp-a.price)/a.rrp,new:(a,b)=>(b.year||0)-(a.year||0)||a.priceCode-b.priceCode,light:(a,b)=>(a.weightMin??999)-(b.weightMin??999),rel:(a,b)=>(a.available?0:1)-(b.available?0:1)||(a.rank??1e6)-(b.rank??1e6)||score(a)-score(b)};return L.sort(c[s])}
 
 const est=(r,k)=>(r.src[k]||'').startsWith('deduced')?`<span class="est" title="${esc(r.src[k])}">≈</span>`:'';
 const PH='<svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M3 7h18v12H3zM8 7V5h8v2"/></svg>';

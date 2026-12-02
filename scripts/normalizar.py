@@ -193,6 +193,7 @@ def year(r):
 
 def main():
     R = [r for r in json.load(open(P('dados', 'raquetes_raw.json'), encoding='utf-8')) if r.get('title_en')]
+    rank = json.load(open(P('dados', 'mais_vendidos.json'), encoding='utf-8')) if os.path.exists(P('dados', 'mais_vendidos.json')) else {}
     norm = collections.defaultdict(collections.Counter)
     review, out = [], []
     for r in R:
@@ -218,7 +219,7 @@ def main():
         v = r['variants'][0]
         price = float(v['price']); rrp = max(price, float(v['compare_at_price'] or 0))
         rec = {
-            'id': r['id'], 'brand': r['vendor'], 'name': r['title_en'].replace(' Padel Racket', ''),
+            'id': r['id'], 'rank': rank.get(r['handle_en']), 'brand': r['vendor'], 'name': r['title_en'].replace(' Padel Racket', ''),
             'url': 'https://padelproshop.com/en/products/' + r['handle_en'],
             'buy': f'https://padelproshop.com/discount/{CODE}?redirect=/en/products/' + r['handle_en'],
             'img': (r['images'] or [None])[0], 'imgLocal': f"img/{r['id']}.webp" if os.path.exists(P('site', 'img', f"{r['id']}.webp")) else None, 'available': any(x['available'] for x in r['variants']),

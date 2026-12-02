@@ -63,6 +63,33 @@ def en_handles_from_sitemap():
 
 SITEMAP = {}
 
+# coleções da loja usadas para a ordem de "mais vendidos" (handles em espanhol; a loja redireciona para o inglês)
+BEST_COLLECTIONS = {'rackets': ['palas-padel'], 'shoes': ['zapatillas-padel'], 'bags': ['paleteros-padel', 'bolsas-padel']}
+GRID_SECTION = 'template--26596133339441__main'   # secção da grelha de produtos na página de coleção
+
+
+def bestsellers():
+    """Posição de cada produto (endereço em inglês) na ordem 'best-selling' da loja. 0 = mais vendido."""
+    rank = {}
+    for cat, cols in BEST_COLLECTIONS.items():
+        for col in cols:
+            pos = 0
+            for page in range(1, 80):
+                try:
+                    r = get(f'{SHOP}/en/collections/{col}?sort_by=best-selling&page={page}&section_id={GRID_SECTION}')
+                except Exception as ex:
+                    print('mais vendidos: falhou', col, page, ex, file=sys.stderr, flush=True); break
+                if r.status_code != 200: break
+                handles = list(dict.fromkeys(re.findall(r'href="/en/products/([^"?#]+)', r.text)))
+                if not handles: break
+                for h in handles:
+                    if h not in rank or pos < rank[h]: rank[h] = pos
+                    pos += 1
+                time.sleep(0.3)
+            print(f'  mais vendidos {col}: {pos}', flush=True)
+    return rank
+
+
 
 def clean(t):
     return html.unescape(re.sub('<[^>]+>', '', t)).strip()
@@ -180,7 +207,10 @@ def main():
                 json.dump(pr, open(pp, 'w', encoding='utf-8'), indent=1)
             except Exception as ex:
                 print('promoção: não atualizada', ex, file=sys.stderr)
-    print(f'raquetes {len(R)}  outros {len(O)}  em {time.time() - t0:.0f}s')
+    rank = bestsellers()
+    if rank:
+        json.dump(rank, open(P('dados', 'mais_vendidos.json'), 'w', encoding='utf-8'))
+    print(f'raquetes {len(R)}  outros {len(O)}  mais vendidos {len(rank)}  em {time.time() - t0:.0f}s')
 
 
 if __name__ == '__main__':

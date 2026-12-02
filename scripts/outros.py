@@ -29,6 +29,7 @@ def main():
     pr = json.load(open(P('dados', 'promocao.json'), encoding='utf-8'))
     on = pr['start'] <= datetime.date.today().isoformat() <= pr['end']
     pids = set(pr.get('products_ids', [])) if on else set()
+    rank = json.load(open(P('dados', 'mais_vendidos.json'), encoding='utf-8')) if os.path.exists(P('dados', 'mais_vendidos.json')) else {}
     out = []
     for r in raw:
         shoe = r['type'] == 'Zapatillas'
@@ -36,7 +37,7 @@ def main():
         year = re.search(r'(20\d\d)', r['title_es'])
         sizes = sorted(set(r['sizes']), key=size_key) if shoe else []
         out.append({
-            'id': r['id'], 'cat': 'shoes' if shoe else 'bags', 'sub': gender(r) if shoe else SUB.get(r['type'], 'Bag'),
+            'id': r['id'], 'rank': rank.get(r['handle']), 'cat': 'shoes' if shoe else 'bags', 'sub': gender(r) if shoe else SUB.get(r['type'], 'Bag'),
             'brand': r['brand'], 'name': name, 'year': year.group(1) if year else None,
             'url': 'https://padelproshop.com/en/products/' + r['handle'],
             'buy': f'https://padelproshop.com/discount/{CODE}?redirect=/en/products/' + r['handle'],
