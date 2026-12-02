@@ -10,6 +10,8 @@ Uso: python scripts/paginas.py            (site final, domínio em DOMAIN)
      python scripts/paginas.py --preview  (uma só página, links por #, para pré-visualizar)
 """
 import json, os, sys, datetime, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import codigo
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(BASE, *a)
@@ -129,6 +131,7 @@ def main():
             'HREF_home': '#' if preview else '/', 'HREF_rackets': '#rackets' if preview else '/',
             'HREF_shoes': '#shoes' if preview else '/padel-shoes/', 'HREF_bags': '#bags' if preview else '/padel-bags/',
             'HREF_code': '#code' if preview else '/padelproshop-discount-code/',
+            'HEADEXTRA': codigo.hreflangs() if pg['path'] == codigo.EN_PATH and not preview else '',
             'PRESET': html.escape(json.dumps(pg.get('preset') or {})), 'RANKLINKS': ranklinks(pg.get('slug', '')),
         }
         out = tpl
@@ -137,8 +140,9 @@ def main():
         d = P('site', pg['path']); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(out)
     if not preview:
+        extra = codigo.build(cat)
         today = datetime.date.today().isoformat()
-        urls = ''.join(f'<url><loc>{URL}/{pg["path"]}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>' for pg in pages(cat))
+        urls = ''.join(f'<url><loc>{URL}/{p}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>' for p in [pg['path'] for pg in pages(cat)] + extra)
         open(P('site', 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
         open(P('site', 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n')
         open(P('site', 'CNAME'), 'w').write(DOMAIN + '\n')
