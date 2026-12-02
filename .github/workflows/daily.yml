@@ -6,7 +6,7 @@ on:
   workflow_dispatch:        # permite correr à mão em Actions > Atualização diária > Run workflow
   push:
     branches: [main]
-    paths: ['templates/**', 'scripts/**', 'dados/promocao.json', 'dados/destaques.json']
+    paths: ['templates/**', 'scripts/**', 'dados/promocao.json', 'dados/destaques.json', 'dados/pesquisa.json']
 
 permissions:
   contents: write
