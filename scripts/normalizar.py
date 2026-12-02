@@ -183,6 +183,54 @@ def n_style(es_block, shape):
         return SHAPE_STYLE[shape], 'deduced from shape', None
     return None, None, ('forma geométrica: tipo de jogo por definir' if shape == 'Geometric' else None)
 
+
+# ---------------------------------------------------------------- pesquisa e estimativas
+# dados/pesquisa.json: [{"match": "regex sobre o nome", "fields": {...}, "note": "...", "sources": ["url", ...]}]
+# a primeira entrada que corresponde ao nome é aplicada (variantes de cor/edição do mesmo modelo apanham a mesma pesquisa)
+FIELDS = ['shape', 'level', 'weightMin', 'weightMax', 'faces', 'core', 'surface', 'frame', 'balance', 'style', 'feel']
+
+
+def apply_research(rec, res):
+    if not res:
+        return
+    changed = False
+    for f, v in res.get('fields', {}).items():
+        if f not in FIELDS or v in (None, ''):
+            continue
+        key = 'weight' if f.startswith('weight') else f
+        if rec.get(f) is None or str(rec['src'].get(key, '')).startswith('deduced'):
+            rec[f] = v
+            rec['src'][key] = 'research'
+            changed = True
+    if changed and res.get('note'):
+        rec['note'] = res['note']
+        rec['noteSrc'] = res.get('sources', [])
+
+
+BAL_SHAPE = {'Round': 'Low', 'Teardrop': 'Medium', 'Diamond': 'High'}
+FRAME_FACE = {'Carbon': 'Carbon', 'Aluminised carbon': 'Carbon', 'Hybrid': 'Carbon', 'Fibreglass': 'Fibreglass'}
+
+
+def fill_gaps(rec):
+    """Nenhum campo fica vazio: o que falta é estimado e marcado como tal."""
+    def put(f, v, why, key=None):
+        if rec.get(f) is None:
+            rec[f] = v
+            rec['src'][key or f] = 'deduced ' + why
+    put('shape', 'Teardrop', '(most common all-round shape)')
+    put('level', 'Intermediate', '(level not published)')
+    if rec.get('weightMin') is None:
+        rec['weightMin'], rec['weightMax'] = 355, 370
+        rec['src']['weight'] = 'deduced (typical adult racket weight)'
+    put('faces', 'Fibreglass' if rec['price'] < 100 else 'Carbon', 'from the price range')
+    put('core', 'EVA', '(most common core)')
+    put('balance', BAL_SHAPE.get(rec['shape'], 'Medium'), 'from shape')
+    put('feel', CORE_FEEL.get(rec['core'], 'Medium'), 'from core')
+    put('style', SHAPE_STYLE.get(rec['shape'], 'All-round'), 'from shape')
+    put('surface', 'Smooth', '(rough faces are normally advertised)')
+    put('frame', FRAME_FACE.get(rec['faces'], 'Carbon'), 'from faces')
+
+
 def year(r):
     pt = dict(r.get('detalhes_pt') or [])
     if pt.get('Coleção'): return pt['Coleção']
@@ -192,6 +240,7 @@ def year(r):
 # ---------------------------------------------------------------- main
 
 def main():
+    research = json.load(open(P('dados', 'pesquisa.json'), encoding='utf-8')) if os.path.exists(P('dados', 'pesquisa.json')) else []
     R = [r for r in json.load(open(P('dados', 'raquetes_raw.json'), encoding='utf-8')) if r.get('title_en')]
     rank = json.load(open(P('dados', 'mais_vendidos.json'), encoding='utf-8')) if os.path.exists(P('dados', 'mais_vendidos.json')) else {}
     norm = collections.defaultdict(collections.Counter)
@@ -231,6 +280,7 @@ def main():
             'balance': balance, 'style': style, 'feel': feel,
             'src': {**src, **({'balance': bsrc} if bsrc else {}), **({'style': ssrc} if ssrc else {}), **({'feel': fsrc} if fsrc else {})},
         }
+        apply_research(rec, next((e for e in research if re.search(e['match'], rec['name'], re.I)), None))
         out.append(rec)
         link = rec['url']
         for campo, d in [('balance', bd), ('feel', fd), ('style', sd)]:
@@ -240,6 +290,8 @@ def main():
                 raw = {'shape': tb.get('Shape'), 'level': tb.get('Game level'), 'weightMin': tb.get('Weight'), 'faces': tb.get('Face material'),
                        'core': tb.get('Rubber'), 'surface': tb.get('Surface')}[campo]
                 review.append([rec['name'], campo, f'sem valor (original: {raw!r})', link])
+    for x in out:
+        fill_gaps(x)
     promo = None
     if os.path.exists(P('dados', 'promocao.json')):
         pr = json.load(open(P('dados', 'promocao.json'), encoding='utf-8'))
