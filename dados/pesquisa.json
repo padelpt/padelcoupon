@@ -1,5 +1,142 @@
 [
  {
+  "match": "ML10 Pro Cup",
+  "fields": {
+   "feel": "Soft",
+   "frame": "Carbon"
+  },
+  "note": "Published specs give the ML10 Pro Cup a medium-soft feel from its HR3 EVA core, with fibreglass faces and a carbon-fibre frame; special editions share the same mould.",
+  "sources": [
+   "https://padelzoom.es/nox-ml10-pro-cup-2025/"
+  ]
+ },
+ {
+  "match": "Equation(?!.*Hard)",
+  "fields": {
+   "feel": "Soft",
+   "balance": "Medium",
+   "frame": "Carbon"
+  },
+  "note": "The Equation is NOX's progression racket: round, medium balance, fibreglass faces on a carbon-fibre frame and an HR3 core with a medium-soft feel.",
+  "sources": [
+   "https://padelzoom.es/nox-equation-advanced-2025/",
+   "https://padelzoom.es/palas/nox/"
+  ]
+ },
+ {
+  "match": "Extreme Pro",
+  "fields": {
+   "feel": "Hard",
+   "balance": "High",
+   "frame": "Carbon"
+  },
+  "note": "A diamond with a high balance, Power Foam core and carbon/fibreglass faces on a 100% carbon frame; reviews describe a hard feel built for power.",
+  "sources": [
+   "https://padelzoom.es/head-extreme-pro-2024/",
+   "https://padelzoom.es/palas/head/"
+  ]
+ },
+ {
+  "match": "Coello Pro 202[567]",
+  "fields": {
+   "feel": "Hard",
+   "frame": "Carbon"
+  },
+  "note": "Published specs list a hard feel, carbon-fibre faces, Power Foam core and a 100% carbon frame.",
+  "sources": [
+   "https://padelzoom.es/head-coello-pro-2025/"
+  ]
+ },
+ {
+  "match": "Coello Motion",
+  "fields": {
+   "feel": "Hard",
+   "frame": "Carbon"
+  },
+  "note": "Published specs list a medium-hard feel, carbon-fibre faces, Power Foam core and a 100% carbon frame.",
+  "sources": [
+   "https://padelzoom.es/head-coello-motion-2025/"
+  ]
+ },
+ {
+  "match": "Speed Pro X",
+  "fields": {
+   "feel": "Hard",
+   "frame": "Carbon"
+  },
+  "note": "Published specs list a medium-hard feel with 12K carbon faces, Power Foam core and a carbon-fibre frame.",
+  "sources": [
+   "https://padelzoom.es/head-speed-pro-x-2025/"
+  ]
+ },
+ {
+  "match": "Speed Pro 2025",
+  "fields": {
+   "feel": "Medium",
+   "frame": "Carbon"
+  },
+  "note": "Published specs list a medium feel with carbon/fibreglass faces, Power Foam core and a carbon-fibre frame.",
+  "sources": [
+   "https://padelzoom.es/head-speed-pro-2025/"
+  ]
+ },
+ {
+  "match": "Vertex 05 202[67]",
+  "fields": {
+   "feel": "Medium",
+   "frame": "Carbon"
+  },
+  "note": "Published specs list a medium feel: Xtend Carbon 12K faces, a dual-density MultiEVA core and a carbon frame, friendlier than most power diamonds.",
+  "sources": [
+   "https://padelzoom.es/bullpadel-vertex-05-2026-juan-tello/"
+  ]
+ },
+ {
+  "match": "Metalbone Team( Light)? 202[67]",
+  "fields": {
+   "feel": "Soft",
+   "frame": "Carbon"
+  },
+  "note": "Published specs list a medium-soft feel from the EVA Soft Performance core, with fibreglass faces on a carbon-fibre frame.",
+  "sources": [
+   "https://padelzoom.es/adidas-metalbone-team-2026/"
+  ]
+ },
+ {
+  "match": "Drive Light",
+  "fields": {
+   "feel": "Soft",
+   "frame": "Fibreglass"
+  },
+  "note": "Published specs list a medium-soft feel from the EVA Soft Performance core, with fibreglass faces and frame (figures for the previous edition).",
+  "sources": [
+   "https://padelzoom.es/adidas-drive-light-3-4-2025/"
+  ]
+ },
+ {
+  "match": "Defy Pro V1",
+  "fields": {
+   "feel": "Hard",
+   "frame": "Carbon"
+  },
+  "note": "Published specs list a medium-hard feel: 15K carbon faces, Power Foam core and a carbon-fibre frame.",
+  "sources": [
+   "https://padelzoom.es/wilson-defy-pro-v1-2025-javi-garrido/"
+  ]
+ },
+ {
+  "match": "Fenix Pro (Glow|Black|Purple)",
+  "fields": {
+   "feel": "Hard",
+   "frame": "Carbon"
+  },
+  "note": "Published specs list a hard feel: high-balance diamond with 12K carbon faces, a hard EVA core and a carbon-fibre frame.",
+  "sources": [
+   "https://padelzoom.es/siux-fenix-pro-glow-purple-2026-leo-ausburger",
+   "https://padelzoom.es/palas/siux/"
+  ]
+ },
+ {
   "match": "AT10 Genius Attack 12K",
   "fields": {
    "balance": "High",
@@ -109,7 +246,8 @@
  {
   "match": "Impulse CTRL 2026",
   "fields": {
-   "balance": "Low"
+   "balance": "Low",
+   "feel": "Soft"
   },
   "note": "Published specs list a low balance, with a SoftEVA core and Polyglass fibreglass faces.",
   "sources": [
@@ -121,7 +259,8 @@
   "match": "Drive Black 202[67]",
   "fields": {
    "surface": "Smooth",
-   "balance": "Medium"
+   "balance": "Medium",
+   "feel": "Soft"
   },
   "note": "The Drive Black has a smooth fibreglass face with a Soft Performance EVA core and a medium balance (figures for the 2026 edition, which the 2027 carries over).",
   "sources": [
