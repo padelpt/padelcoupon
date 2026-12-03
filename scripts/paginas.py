@@ -16,6 +16,7 @@ import codigo
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(BASE, *a)
 DOMAIN = 'padelcoupon.com'
+INDEXNOW = '3a1d568c802b0b41fc17816a018fefee'
 URL = f'https://{DOMAIN}'
 
 
@@ -147,6 +148,7 @@ def main():
         open(P('site', 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n')
         open(P('site', 'CNAME'), 'w').write(DOMAIN + '\n')
         open(P('site', '.nojekyll'), 'w').write('')
+        open(P('site', INDEXNOW + '.txt'), 'w').write(INDEXNOW)  # chave IndexNow (Bing, Yandex, Seznam, Naver)
     print('páginas geradas', 'pré-visualização' if preview else 'site')
 
 

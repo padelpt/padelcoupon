@@ -5,6 +5,7 @@
   site/de/padelproshop-gutscheincode/
   site/fr/code-promo-padelproshop/
   site/it/codice-sconto-padelproshop/
+  + nl, sv, da, no, fi, pl, ar (NEW)
 
 Chamado por paginas.py (build(cat) devolve os caminhos, para o sitemap). Os textos estão em LANGS.
 """
@@ -118,10 +119,182 @@ LANGS = {
 }
 
 
+NEW_MONTHS = {
+ 'nl':'januari februari maart april mei juni juli augustus september oktober november december',
+ 'sv':'januari februari mars april maj juni juli augusti september oktober november december',
+ 'da':'januar februar marts april maj juni juli august september oktober november december',
+ 'no':'januar februar mars april mai juni juli august september oktober november desember',
+ 'fi':'tammikuu helmikuu maaliskuu huhtikuu toukokuu kesäkuu heinäkuu elokuu syyskuu lokakuu marraskuu joulukuu',
+ 'pl':'styczeń luty marzec kwiecień maj czerwiec lipiec sierpień wrzesień październik listopad grudzień',
+ 'ar':'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر',
+}
+NEW = {
+ 'nl': dict(path='nl/padelproshop-kortingscode/', shop='/nl-nl',
+  title='PadelPROShop kortingscode: PADELPT – 10% op alles ({month})',
+  desc='Geldige PadelPROShop kortingscode: met PADELPT krijg je 10% korting op de hele winkel, ook op artikelen in de sale. Zo gebruik je hem, plus de beste deals van vandaag.',
+  h1='PadelPROShop kortingscode: PADELPT',
+  lede='10% korting op alles, ook op artikelen die al in de sale zijn. Bijgewerkt in {month}.',
+  promo='{name} tot {day} {month_end}: de code komt ook bovenop de {name}-prijzen.',
+  cta='Naar PadelPROShop met de code', copy='Code kopiëren', copied='Gekopieerd!', off='10% op alles',
+  how='Zo gebruik je de code', steps=['Klik op „Naar PadelPROShop met de code”: de korting wordt automatisch in je winkelmandje toegepast.',
+   'Koop je direct in de winkel? Kopieer PADELPT en plak hem bij het afrekenen in het veld „Kortingscode”.',
+   'Controleer vóór het betalen of de 10% in het besteloverzicht staat.'],
+  deals='De beste deals van vandaag met de code', withcode='met de code', buy='Kopen',
+  compare='Vergelijk meer dan 350 padelrackets op prijs, niveau, vorm en gewicht →',
+  faq='Veelgestelde vragen', qa=[
+   ('Is er een kortingscode voor PadelPROShop?', 'Ja. Met PADELPT krijg je 10% korting op alles bij padelproshop.com.'),
+   ('Werkt de code ook op artikelen in de sale?', 'Ja. Hij geldt voor alle producten, ook voor artikelen die al afgeprijsd zijn en acties zoals Cyber Week.'),
+   ('Hoe gebruik ik de code?', 'Gebruik een willekeurige knop op deze pagina en hij wordt automatisch toegepast, of typ PADELPT bij het afrekenen.'),
+   ('Is dit de website van PadelPROShop?', 'Nee. padelcoupon is een onafhankelijke vergelijkingssite; je koopt op padelproshop.com.')],
+  foot='padelcoupon is een onafhankelijke vergelijkingssite en wordt niet beheerd door PadelPROShop. Prijzen en voorraad van padelproshop.com, elke dag bijgewerkt.',
+  upd='Pagina bijgewerkt op {date} · prijzen en deals worden elke dag vernieuwd'),
+ 'sv': dict(path='sv/padelproshop-rabattkod/', shop='/en-eu',
+  title='PadelPROShop rabattkod: PADELPT – 10 % på allt ({month})',
+  desc='Giltig rabattkod för PadelPROShop: PADELPT ger 10 % rabatt på hela butiken, även på reavaror. Så använder du den, plus dagens bästa erbjudanden.',
+  h1='PadelPROShop rabattkod: PADELPT',
+  lede='10 % rabatt på allt, även på varor som redan är på rea. Uppdaterad i {month}.',
+  promo='{name} till {day} {month_end}: koden gäller även ovanpå {name}-priserna.',
+  cta='Till PadelPROShop med koden', copy='Kopiera koden', copied='Kopierad!', off='10 % på allt',
+  how='Så använder du koden', steps=['Klicka på ”Till PadelPROShop med koden”: rabatten läggs automatiskt till i din varukorg.',
+   'Handlar du direkt i butiken? Kopiera PADELPT och klistra in den i fältet ”Rabattkod” i kassan.',
+   'Kontrollera att de 10 % syns i ordersammanfattningen innan du betalar.'],
+  deals='Dagens bästa erbjudanden med koden', withcode='med koden', buy='Köp',
+  compare='Jämför över 350 padelracketar efter pris, nivå, form och vikt →',
+  faq='Vanliga frågor', qa=[
+   ('Finns det en rabattkod för PadelPROShop?', 'Ja. PADELPT ger 10 % rabatt på allt på padelproshop.com.'),
+   ('Gäller koden även på reavaror?', 'Ja. Den gäller alla produkter, även varor som redan är nedsatta och kampanjer som Cyber Week.'),
+   ('Hur använder jag koden?', 'Använd valfri knapp på den här sidan så läggs den till automatiskt, eller skriv PADELPT i kassan.'),
+   ('Är det här PadelPROShops webbplats?', 'Nej. padelcoupon är en oberoende jämförelsesajt; köpet görs på padelproshop.com.')],
+  foot='padelcoupon är en oberoende jämförelsesajt och drivs inte av PadelPROShop. Priser och lagerstatus från padelproshop.com, uppdaterade varje dag.',
+  upd='Sidan uppdaterad {date} · priser och erbjudanden uppdateras varje dag'),
+ 'da': dict(path='da/padelproshop-rabatkode/', shop='/da-dk',
+  title='PadelPROShop rabatkode: PADELPT – 10 % på alt ({month})',
+  desc='Gyldig rabatkode til PadelPROShop: PADELPT giver 10 % rabat på hele butikken, også på udsalgsvarer. Sådan bruger du den, plus dagens bedste tilbud.',
+  h1='PadelPROShop rabatkode: PADELPT',
+  lede='10 % rabat på alt, også på varer, der allerede er på udsalg. Opdateret i {month}.',
+  promo='{name} til {day}. {month_end}: koden gælder også oven i {name}-priserne.',
+  cta='Til PadelPROShop med koden', copy='Kopiér koden', copied='Kopieret!', off='10 % på alt',
+  how='Sådan bruger du koden', steps=['Klik på “Til PadelPROShop med koden”: rabatten bliver automatisk lagt i din kurv.',
+   'Køber du direkte i butikken? Kopiér PADELPT og indsæt den i feltet “Rabatkode” ved kassen.',
+   'Tjek, at de 10 % står i ordreoversigten, før du betaler.'],
+  deals='Dagens bedste tilbud med koden', withcode='med koden', buy='Køb',
+  compare='Sammenlign over 350 padelketsjere på pris, niveau, form og vægt →',
+  faq='Ofte stillede spørgsmål', qa=[
+   ('Findes der en rabatkode til PadelPROShop?', 'Ja. PADELPT giver 10 % rabat på alt på padelproshop.com.'),
+   ('Virker koden også på udsalgsvarer?', 'Ja. Den gælder alle produkter, også varer, der allerede er nedsat, og kampagner som Cyber Week.'),
+   ('Hvordan bruger jeg koden?', 'Brug en hvilken som helst knap på denne side, så bliver den lagt på automatisk, eller skriv PADELPT ved kassen.'),
+   ('Er dette PadelPROShops hjemmeside?', 'Nej. padelcoupon er en uafhængig sammenligningsside; købet sker på padelproshop.com.')],
+  foot='padelcoupon er en uafhængig sammenligningsside og drives ikke af PadelPROShop. Priser og lager fra padelproshop.com, opdateret hver dag.',
+  upd='Siden opdateret {date} · priser og tilbud opdateres hver dag'),
+ 'no': dict(path='no/padelproshop-rabattkode/', shop='/en-int',
+  title='PadelPROShop rabattkode: PADELPT – 10 % på alt ({month})',
+  desc='Gyldig rabattkode for PadelPROShop: PADELPT gir 10 % rabatt på hele butikken, også på salgsvarer. Slik bruker du den, pluss dagens beste tilbud.',
+  h1='PadelPROShop rabattkode: PADELPT',
+  lede='10 % rabatt på alt, også på varer som allerede er på salg. Oppdatert i {month}.',
+  promo='{name} til {day}. {month_end}: koden gjelder også på toppen av {name}-prisene.',
+  cta='Til PadelPROShop med koden', copy='Kopier koden', copied='Kopiert!', off='10 % på alt',
+  how='Slik bruker du koden', steps=['Klikk på «Til PadelPROShop med koden»: rabatten legges automatisk til i handlekurven.',
+   'Handler du direkte i butikken? Kopier PADELPT og lim den inn i feltet «Rabattkode» i kassen.',
+   'Sjekk at de 10 % vises i ordreoversikten før du betaler.'],
+  deals='Dagens beste tilbud med koden', withcode='med koden', buy='Kjøp',
+  compare='Sammenlign over 350 padelracketer etter pris, nivå, form og vekt →',
+  faq='Ofte stilte spørsmål', qa=[
+   ('Finnes det en rabattkode for PadelPROShop?', 'Ja. PADELPT gir 10 % rabatt på alt på padelproshop.com.'),
+   ('Gjelder koden også på salgsvarer?', 'Ja. Den gjelder alle produkter, også varer som allerede er nedsatt, og kampanjer som Cyber Week.'),
+   ('Hvordan bruker jeg koden?', 'Bruk hvilken som helst knapp på denne siden, så legges den til automatisk, eller skriv PADELPT i kassen.'),
+   ('Er dette nettsiden til PadelPROShop?', 'Nei. padelcoupon er en uavhengig sammenligningsside; kjøpet skjer på padelproshop.com.')],
+  foot='padelcoupon er en uavhengig sammenligningsside og drives ikke av PadelPROShop. Priser og lager fra padelproshop.com, oppdatert hver dag.',
+  upd='Siden oppdatert {date} · priser og tilbud oppdateres hver dag'),
+ 'fi': dict(path='fi/padelproshop-alennuskoodi/', shop='/en-eu',
+  title='PadelPROShop alennuskoodi: PADELPT – 10 % kaikesta ({month})',
+  desc='Voimassa oleva PadelPROShop-alennuskoodi: PADELPT antaa 10 % alennuksen koko kaupasta, myös alennustuotteista. Näin käytät sitä, sekä päivän parhaat tarjoukset.',
+  h1='PadelPROShop alennuskoodi: PADELPT',
+  lede='10 % alennus kaikesta, myös jo alennetuista tuotteista. Päivitetty: {month}.',
+  promo='{name} {day}.{month_num}. asti: koodi toimii myös {name}-hintojen päälle.',
+  cta='PadelPROShopiin koodin kanssa', copy='Kopioi koodi', copied='Kopioitu!', off='10 % kaikesta',
+  how='Näin käytät koodia', steps=['Klikkaa ”PadelPROShopiin koodin kanssa”: alennus lisätään ostoskoriin automaattisesti.',
+   'Ostatko suoraan kaupasta? Kopioi PADELPT ja liitä se kassalla kenttään ”Alennuskoodi”.',
+   'Tarkista ennen maksamista, että 10 % näkyy tilauksen yhteenvedossa.'],
+  deals='Päivän parhaat tarjoukset koodilla', withcode='koodilla', buy='Osta',
+  compare='Vertaa yli 350 padelmailaa hinnan, tason, muodon ja painon mukaan →',
+  faq='Usein kysytyt kysymykset', qa=[
+   ('Onko PadelPROShopiin alennuskoodia?', 'On. PADELPT antaa 10 % alennuksen kaikesta osoitteessa padelproshop.com.'),
+   ('Toimiiko koodi alennustuotteisiin?', 'Toimii. Se koskee kaikkia tuotteita, myös jo alennettuja ja kampanjoita kuten Cyber Weekiä.'),
+   ('Miten käytän koodia?', 'Käytä mitä tahansa tämän sivun painiketta, niin koodi lisätään automaattisesti, tai kirjoita PADELPT kassalla.'),
+   ('Onko tämä PadelPROShopin sivusto?', 'Ei. padelcoupon on riippumaton vertailusivusto; ostokset tehdään osoitteessa padelproshop.com.')],
+  foot='padelcoupon on riippumaton vertailusivusto, eikä sitä ylläpidä PadelPROShop. Hinnat ja saatavuus padelproshop.comista, päivitetään joka päivä.',
+  upd='Sivu päivitetty {date} · hinnat ja tarjoukset päivittyvät joka päivä'),
+ 'pl': dict(path='pl/kod-rabatowy-padelproshop/', shop='/pl',
+  title='Kod rabatowy PadelPROShop: PADELPT – 10% na wszystko ({month})',
+  desc='Aktualny kod rabatowy PadelPROShop: PADELPT daje 10% zniżki na cały sklep, także na produkty w promocji. Jak go użyć i najlepsze oferty dnia.',
+  h1='Kod rabatowy PadelPROShop: PADELPT',
+  lede='10% zniżki na wszystko, także na produkty już przecenione. Aktualizacja: {month}.',
+  promo='{name} do {day} {month_end_gen}: kod działa również na ceny z {name}.',
+  cta='Przejdź do PadelPROShop z kodem', copy='Kopiuj kod', copied='Skopiowano!', off='10% na wszystko',
+  how='Jak użyć kodu', steps=['Kliknij „Przejdź do PadelPROShop z kodem”: zniżka zostanie automatycznie dodana do koszyka.',
+   'Kupujesz bezpośrednio w sklepie? Skopiuj PADELPT i wklej go w polu „Kod rabatowy” przy kasie.',
+   'Przed zapłatą sprawdź, czy 10% widać w podsumowaniu zamówienia.'],
+  deals='Najlepsze oferty dnia z kodem', withcode='z kodem', buy='Kup',
+  compare='Porównaj ponad 350 rakiet do padla według ceny, poziomu, kształtu i wagi →',
+  faq='Najczęstsze pytania', qa=[
+   ('Czy jest kod rabatowy do PadelPROShop?', 'Tak. PADELPT daje 10% zniżki na wszystko w padelproshop.com.'),
+   ('Czy kod działa na produkty w promocji?', 'Tak. Obejmuje wszystkie produkty, także już przecenione i akcje takie jak Cyber Week.'),
+   ('Jak użyć kodu?', 'Użyj dowolnego przycisku na tej stronie, a kod zostanie dodany automatycznie, albo wpisz PADELPT przy kasie.'),
+   ('Czy to strona PadelPROShop?', 'Nie. padelcoupon to niezależna porównywarka; zakupy robisz na padelproshop.com.')],
+  foot='padelcoupon to niezależna porównywarka, niezarządzana przez PadelPROShop. Ceny i dostępność z padelproshop.com, aktualizowane codziennie.',
+  upd='Strona zaktualizowana {date} · ceny i oferty odświeżane codziennie'),
+ 'ar': dict(path='ar/padelproshop-discount-code/', shop='/en-sa',
+  title='كود خصم PadelPROShop: ‏PADELPT – خصم 10% على كل شيء ({month})',
+  desc='كود خصم PadelPROShop فعّال: يمنحك PADELPT خصمًا بنسبة 10% على المتجر بالكامل، حتى على المنتجات المخفّضة. طريقة الاستخدام وأفضل عروض اليوم.',
+  h1='كود خصم PadelPROShop: ‏PADELPT',
+  lede='خصم 10% على كل شيء، حتى على المنتجات المخفّضة مسبقًا. آخر تحديث: {month}.',
+  promo='{name} حتى {day} {month_end}: يُضاف الكود أيضًا إلى أسعار {name}.',
+  cta='اذهب إلى PadelPROShop مع الكود', copy='انسخ الكود', copied='تم النسخ!', off='خصم 10% على كل شيء',
+  how='طريقة استخدام الكود', steps=['اضغط على «اذهب إلى PadelPROShop مع الكود»: يُطبَّق الخصم تلقائيًا في سلة التسوق.',
+   'إذا كنت تشتري من المتجر مباشرة، انسخ PADELPT والصقه في خانة «كود الخصم» عند الدفع.',
+   'تأكّد من ظهور خصم 10% في ملخص الطلب قبل الدفع.'],
+  deals='أفضل عروض اليوم مع الكود', withcode='مع الكود', buy='اشترِ الآن',
+  compare='قارن أكثر من 350 مضرب بادل حسب السعر والمستوى والشكل والوزن ←',
+  faq='الأسئلة الشائعة', qa=[
+   ('هل يوجد كود خصم لمتجر PadelPROShop؟', 'نعم. يمنحك PADELPT خصمًا بنسبة 10% على كل المنتجات في padelproshop.com.'),
+   ('هل يعمل الكود على المنتجات المخفّضة؟', 'نعم. يسري على جميع المنتجات، بما فيها المخفّضة مسبقًا والعروض مثل Cyber Week.'),
+   ('كيف أستخدم الكود؟', 'استخدم أي زر في هذه الصفحة وسيُطبَّق تلقائيًا، أو اكتب PADELPT في خانة الكود عند الدفع.'),
+   ('هل هذا موقع PadelPROShop؟', 'لا. padelcoupon موقع مقارنة مستقل؛ وتتم عمليات الشراء على padelproshop.com.')],
+  foot='padelcoupon موقع مقارنة مستقل ولا تديره PadelPROShop. الأسعار والتوفر من padelproshop.com، وتُحدَّث يوميًا. المتجر متوفر باللغة الإنجليزية.',
+  upd='آخر تحديث للصفحة: {date} · تُحدَّث الأسعار والعروض يوميًا'),
+}
+UPD_OLD = {'es':'Página actualizada el {date} · precios y ofertas actualizados cada día',
+ 'pt':'Página atualizada a {date} · preços e ofertas atualizados todos os dias',
+ 'de':'Seite aktualisiert am {date} · Preise und Angebote werden täglich aktualisiert',
+ 'fr':'Page mise à jour le {date} · prix et offres actualisés chaque jour',
+ 'it':'Pagina aggiornata il {date} · prezzi e offerte aggiornati ogni giorno'}
+
+MONTHS.update(NEW_MONTHS)
+LANGS.update(NEW)
+for _l, _t in UPD_OLD.items():
+    LANGS[_l]['upd'] = _t
+PL_GEN = 'stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia'.split()
+
+
+def fmt_date(lang, d):
+    m = MONTHS[lang].split()
+    if lang == 'pl':
+        return f'{d.day} {PL_GEN[d.month - 1]} {d.year}'
+    if lang == 'fi':
+        return f'{d.day}.{d.month}.{d.year}'
+    if lang in ('de', 'da', 'no'):
+        return f'{d.day}. {m[d.month - 1]} {d.year}'
+    if lang == 'pt' or lang == 'es':
+        return f'{d.day} de {m[d.month - 1]} de {d.year}'
+    return f'{d.day} {m[d.month - 1]} {d.year}'
+
+
 def eur(x, lang):
     s = f'{x:,.2f}'
-    if lang in ('es', 'pt', 'de', 'fr', 'it'):
+    if lang in ('es', 'pt', 'de', 'it', 'nl'):
         s = s.replace(',', 'X').replace('.', ',').replace('X', '.')
+    elif lang in ('fr', 'sv', 'da', 'no', 'fi', 'pl'):
+        s = s.replace(',', '\u00a0').replace('.', ',')
     return f'{s} €'
 
 
@@ -160,8 +333,10 @@ ol.steps{padding-left:22px;margin:0}ol.steps li{margin:6px 0}
 .card .btn{margin-top:auto;min-height:44px}
 .cmp{display:inline-block;margin-top:18px;font-weight:700}
 details{border-bottom:1px solid #dde3ea;padding:12px 0}summary{cursor:pointer;font-weight:600}details p{color:#5b6b7c;margin:8px 0 0}
+[dir=rtl] .coupon .c2{border-left:0;border-right:2px dashed #ffffff40}[dir=rtl] ol.steps{padding-left:0;padding-right:22px}[dir=rtl] .langs{margin-left:0;margin-right:auto}
+.upd{font-size:13px;color:#2e7d5b;font-weight:600;margin:10px 0 0}.upd::before{content:'● ';color:#2ea36b}
 footer{max-width:1000px;margin:auto;padding:0 20px 40px;color:#5b6b7c;font-size:13px}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.langs{margin:0 auto}.tin{justify-content:center}.coupon strong{font-size:34px}.coupon .c2{border-left:0;border-top:2px dashed #ffffff40}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.langs{margin:0 auto}.tin{justify-content:center}.coupon strong{font-size:34px}.coupon .c2{border-left:0;border-top:2px dashed #ffffff40}[dir=rtl] .coupon .c2{border-right:0}}
 '''
 
 
@@ -172,7 +347,7 @@ def page(lang, d, cat, promo):
     promo_html = ''
     if promo:
         end = datetime.date.fromisoformat(promo['end'])
-        promo_html = '<div class="promo">' + html.escape(d['promo'].format(name=promo['name'], day=end.day, month_end=months[end.month - 1])) + '</div>'
+        promo_html = '<div class="promo">' + html.escape(d['promo'].format(name=promo['name'], day=end.day, month_end=months[end.month - 1], month_num=end.month, month_end_gen=PL_GEN[end.month - 1])) + '</div>'
     shop_link = f'https://padelproshop.com/discount/{CODE}?redirect={d["shop"] or "/"}'
     cards = []
     for x in deals(cat):
@@ -190,7 +365,7 @@ def page(lang, d, cat, promo):
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in d['qa']]}, ensure_ascii=False)
     title = d['title'].format(month=month)
     return f'''<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}"{' dir="rtl"' if lang == 'ar' else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -211,13 +386,14 @@ def page(lang, d, cat, promo):
   <h1>{html.escape(d['h1'])}</h1>
   <p class="lede">{html.escape(d['lede'].format(month=month))}</p>
   {promo_html}
+  <p class="upd">{html.escape(d['upd'].format(date=fmt_date(lang, today)))}</p>
   <div class="coupon"><div class="c1"><small>PadelPROShop</small><strong>{CODE}</strong><small>{d['off']}</small></div>
   <div class="c2"><a class="btn b1" href="{html.escape(shop_link)}" target="_blank" rel="noopener">{d['cta']}</a><button class="btn b2" type="button" id="cp">{d['copy']}</button></div></div>
   <h2>{d['how']}</h2>
   <ol class="steps">{''.join(f'<li>{html.escape(s)}</li>' for s in d['steps'])}</ol>
   <h2>{d['deals']}</h2>
   <div class="grid">{''.join(cards)}</div>
-  <a class="cmp" href="/">{d['compare']}</a>
+  <a class="cmp" href="/" dir="auto">{d['compare']}</a>
   <h2>{d['faq']}</h2>
   {faq_html}
 </main>
