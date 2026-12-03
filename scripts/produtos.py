@@ -184,8 +184,7 @@ def specs_racket(r):
             ('Frame', label(r, 'frame', r['frame']))]
     out = '<dl class="sp">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows if v) + '</dl>'
     if r.get('note'):
-        src = ', '.join(f'<a href="{E(u)}" rel="nofollow noopener" target="_blank">{E(u.split("//")[-1].split("/")[0].replace("www.", ""))}</a>' for u in r.get('noteSrc', []))
-        out += f'<div class="note"><b>Research note</b><p>{E(r["note"])}</p>{f"<p>Sources: {src}</p>" if src else ""}</div>'
+        out += f'<div class="note"><b>Research note</b><p>{E(r["note"])}</p><p style="color:#5b6b7c;font-size:13px">Based on several publicly available sources online.</p></div>'
     elif any(str(v).startswith('deduced') for v in r['src'].values()):
         out += '<p class="lg" style="margin-top:10px">Values marked (estimated) are not published by the shop yet and are worked out from the other specs.</p>'
     return out

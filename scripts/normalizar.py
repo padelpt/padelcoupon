@@ -204,7 +204,6 @@ def apply_research(rec, res):
             changed = True
     if changed and res.get('note'):
         rec['note'] = res['note']
-        rec['noteSrc'] = res.get('sources', [])
 
 
 BAL_SHAPE = {'Round': 'Low', 'Teardrop': 'Medium', 'Diamond': 'High'}
