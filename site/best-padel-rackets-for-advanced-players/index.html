@@ -277,61 +277,43 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
  .card .acts{flex-direction:column;gap:6px}.card .btn{min-height:38px;font-size:14px;flex:none;width:100%}
 }
 
-/* ---- comparação ---- */
-#dlg{width:min(1060px,96vw)}
-.cdh{flex-wrap:wrap;row-gap:0}.cdh h2{font-size:24px}
-.cleg{flex-basis:100%;display:none;grid-template-columns:150px repeat(var(--n),minmax(0,1fr));gap:12px;padding:8px 0 2px}
-.cleg.on{display:grid}
-.cleg span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;min-width:0}.cleg span b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.cleg i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-#cmp{padding:16px 20px 4px}
-.cgrid{display:grid;grid-template-columns:150px repeat(var(--n),minmax(0,1fr));gap:12px}
-.cgrid>.sp0{display:block}
-.cpl{align-items:stretch}
-.cp1{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--card);min-width:0}
-.cpi{all:unset;cursor:pointer;position:relative;background:#fff;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
-.cpi img{width:86%;height:86%;object-fit:contain}.cpi:focus-visible{outline:3px solid var(--lime)}
-.cpo{position:absolute;top:6px;left:6px;background:var(--sale);color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px}
-.cpb{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.cp1 h3{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
-.cpp{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto}.cpp b{font:700 20px/1 Sora,system-ui,sans-serif}.cpp s{color:var(--mute);font-size:13px}
-.cp1 .btn{min-height:40px;font-size:14px;flex:none}
-.csec{margin:22px 0 0}.csec>h3{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.csec>h3 small{font:500 13px Sora,system-ui,sans-serif;color:var(--mute)}
-.vds{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
-.vd{border-radius:12px;padding:10px 12px;background:light-dark(#f4f6f9,#182b45);border-left:5px solid var(--c);min-width:0}
-.vd small{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-.vd b{display:block;font-size:14px;line-height:1.3;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vd span{font-size:12px;color:var(--mute)}
-.vd.tie{border-left-color:var(--line)}
-.vd.lead{grid-column:1/-1;background:light-dark(#eef7d2,#25331a)}.vd.lead b{font-size:16px;white-space:normal}
-.scw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}
-#radar{min-height:0}#radar text{font:600 12px Sora,sans-serif;fill:var(--ink)}
-.sax{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
-.sa h4{font:600 13px Sora,system-ui,sans-serif;margin:0 0 4px;display:flex;justify-content:space-between}
-.sa .b{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:6px;align-items:center;margin:3px 0}
-.sa .t{height:9px;background:light-dark(#eef2f7,#1b2f4b);border-radius:5px;overflow:hidden}.sa .t i{display:block;height:100%;border-radius:5px;background:var(--c)}
-.sa .b span{font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}.sa .b.lead span{font-weight:700;color:var(--ink)}
-.srow{padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
-.sl{font-size:14px;color:var(--mute)}
-.sv{font-size:14px;border-left:3px solid var(--c);padding:3px 0 3px 9px;min-width:0;overflow-wrap:anywhere}
-.sv.win{background:color-mix(in srgb,var(--c) 13%,transparent);border-radius:0 8px 8px 0;font-weight:700}
-.sv.win::after{content:" ✓";color:var(--c)}
+/* ---- comparação (separadores) ---- */
+#dlg{width:min(760px,96vw);max-height:92vh;overflow:hidden}
+.cbox{display:flex;flex-direction:column;max-height:92vh}
+.ctop{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 6px 20px}.ctop h2{font-size:20px}
+.crk{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;padding:0 20px}
+.crc{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:8px;display:flex;gap:8px;align-items:center;min-width:0;background:var(--card);cursor:pointer;font:inherit;color:inherit;text-align:left}
+.crc .ci{width:48px;height:48px;flex:none;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}.crc .ci img{width:90%;height:90%;object-fit:contain}
+.crc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.2}.crc span{font:800 16px/1.2 Sora,system-ui,sans-serif}
+.ctabs{margin:12px 20px 0;background:light-dark(#f0f3f7,#182b45);border-radius:12px;padding:4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.ctabs button{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:700 14px Sora,system-ui,sans-serif;cursor:pointer}
+.ctabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px #0f1b2d1f}
+.cbody{flex:1;min-height:0;overflow-y:auto;padding:14px 20px 16px}
+.cvd{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.cvd small{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--lime)}.cvd b{font-size:17px;line-height:1.3}.cvd p{margin:0;font-size:14px;color:#c9d3e2;line-height:1.45}
+.cbf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.cbf div{background:light-dark(#f4f6f9,#182b45);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:5px;font-size:13px;border-top:4px solid var(--c)}
+.cbf b{color:var(--c);font-size:13px}.cbf em{font-style:normal;color:var(--turf);font-weight:700}
+.csc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.csc>b{font-size:13px;grid-row:span var(--n)}
+.csc .cb{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:8px;align-items:center}
+.csc .t{height:10px;border-radius:5px;background:light-dark(#eef2f7,#1b2f4b);overflow:hidden}.csc .t i{display:block;height:100%;border-radius:5px;background:var(--c)}
+.csc .cb span{font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}.csc .cb.win span{font-weight:800;color:var(--ink)}
+.cnote{font-size:12px;color:var(--mute);margin:10px 0 0}
+.csp{display:grid;grid-template-columns:84px repeat(var(--n),minmax(0,1fr));gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:start}
+.csp>span:first-child{color:var(--mute)}.csp .d{font-weight:600}.csp .w{font-weight:700}.csp .w::after{content:" ✓";color:var(--turf)}
+.cbuy{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;padding:12px 20px 16px;border-top:1px solid var(--line);background:var(--card)}
+.cbuy a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:var(--lime);color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;line-height:1.2;border-top:4px solid var(--c);text-align:center;padding:4px 6px}
+.cbuy a small{font-size:11px;font-weight:600;opacity:.8;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:700px){
- dialog#dlg{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:20px 20px 0 0}
- .cdh{padding:10px 8px 8px 16px}.cdh h2{font-size:18px}
- #cmp{padding:12px 12px 4px}
- .cgrid{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
- .cgrid>.sp0,.cleg .sp0{display:none}.cleg{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
- .cpi{aspect-ratio:4/3}
- .srow{padding:6px 0}
- .cp1{padding:7px;border-radius:12px;gap:4px}.cp1 h3{font-size:12.5px}.cpb{font-size:10px}
- .cpp b{font-size:16px}.cpp s{font-size:11px}.cp1 .btn{min-height:36px;font-size:13px;padding:0 6px}
- .cpo{font-size:10px;top:4px;left:4px}
- .csec{margin-top:18px}.csec>h3{font-size:16px}
- .vds{grid-template-columns:repeat(2,minmax(0,1fr))}.vd{padding:8px 10px}.vd b{font-size:13px}
- .scw{grid-template-columns:minmax(0,1fr)}#radar{display:none}
- .sax{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px}
- .srow{padding:8px 0;row-gap:4px}.sl{grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
- .sv{font-size:13px;padding-left:7px}
+ dialog#dlg{width:100%;max-width:100%;margin:auto 0 0;max-height:94dvh;border-radius:20px 20px 0 0}
+ .cbox{max-height:94dvh;height:94dvh}
+ .ctop{padding:10px 8px 4px 16px}.ctop h2{font-size:18px}
+ .crk,.cbody{padding-left:16px;padding-right:16px}.crk{gap:8px}.ctabs{margin:10px 16px 0}
+ .crc{padding:6px;gap:6px}.crc .ci{width:40px;height:40px}.crc b{font-size:12px}.crc span{font-size:14px}
+ .crk[style*="--n:3"] .ci,.crk[style*="--n:4"] .ci{display:none}
+ .cbuy{padding:10px 16px 16px;gap:8px}.cbuy a{font-size:13px;min-height:46px}
+ .csc{grid-template-columns:78px minmax(0,1fr)}.csp{grid-template-columns:70px repeat(var(--n),minmax(0,1fr));gap:6px;font-size:12.5px}
 }
 </style>
 </head>
@@ -372,7 +354,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
   </aside>
   <section aria-live="polite" id="rackets">
     <nav class="ranks" aria-label="Best padel rackets"><span>Best rackets:</span><a href="/best-padel-rackets-under-100/">Under €100</a><a href="/best-padel-rackets-under-150/">Under €150</a><a href="/best-padel-rackets-under-200/">Under €200</a><a href="/best-padel-rackets-for-beginners/">Beginners</a><a href="/best-padel-rackets-for-intermediate-players/">Intermediate</a><a href="/best-padel-rackets-for-advanced-players/" aria-current="page">Advanced</a><a href="/best-control-padel-rackets/">Control</a><a href="/best-power-padel-rackets/">Power</a><a href="/best-lightweight-padel-rackets/">Lightweight</a></nav>
-    <div class="intro rank"><h2>Top 10 padel rackets for advanced players – December 2026</h2><p>Stiffer, more demanding rackets for advanced and competition players. Ordered by what sells most at PadelPROShop right now; 237 rackets in stock match. Prices include our discount code and are checked every day.</p><ol class="toplist"><li><button type="button" class="tn" data-det="9808156950833"><span class="tr-n">1</span><span class="tr-t"><b>NOX AT10 Genius 18K Limited Edition Agustín Tapia (PadelPROShop Exclusive)</b><small>Nox · Advanced · Round · Control (est.) · 360–380 g</small></span><span class="tr-p"><s>€329.00</s> <b>€134.10</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/nox-padel-racket-at10-genius-18k-limited-edition-agustin-tapia" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="9227626381617"><span class="tr-n">2</span><span class="tr-t"><b>Adidas Metalbone 3.3 Ale Galán</b><small>Adidas · Advanced · Diamond · Power (est.) · 345–360 g</small></span><span class="tr-p"><s>€379.90</s> <b>€143.95</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/adidas-padel-racket-metalbone-3-3-ale-galan" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="10164740686129"><span class="tr-n">3</span><span class="tr-t"><b>Siux Electra Pro ST4 2025 F. Stupaczuk</b><small>Siux · Advanced · Teardrop · All-round (est.) · 355–375 g</small></span><span class="tr-p"><s>€325.00</s> <b>€121.41</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/siux-padel-racket-electra-pro-st4-2025-f-stupaczuk" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="9883703476529"><span class="tr-n">4</span><span class="tr-t"><b>NOX AT10 Genius Attack 18K Limited Edition (PadelPROShop Exclusive)</b><small>Nox · Advanced · Diamond · Power (est.) · 360–375 g</small></span><span class="tr-p"><s>€350.00</s> <b>€139.50</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/nox-padel-racket-at10-genius-attack-18k-limited-edition" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="10424061493553"><span class="tr-n">5</span><span class="tr-t"><b>NOX AT10 Genius 18K by Agustin Tapia 2026</b><small>Nox · Advanced · Teardrop · All-round (est.) · 360–375 g</small></span><span class="tr-p"><s>€390.00</s> <b>€183.60</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/nox-padel-racket-at10-genius-18k-by-agustin-tapia-2026" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="9227648926001"><span class="tr-n">6</span><span class="tr-t"><b>Adidas Metalbone 3.3 HRD+ Ale Galán</b><small>Adidas · Advanced · Diamond · Power (est.) · 345–360 g</small></span><span class="tr-p"><s>€389.90</s> <b>€167.35</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/adidas-padel-racket-metalbone-3-3-hrd-ale-galan" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="10230339141937"><span class="tr-n">7</span><span class="tr-t"><b>Siux Fenix Pro 5 Black 2025 Leo Augsburger</b><small>Siux · Advanced · Diamond · Power (est.) · 365–375 g</small></span><span class="tr-p"><s>€325.00</s> <b>€107.91</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/siux-padel-racket-fenix-pro-5-black-2025-leo-augsburger" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="9217067483441"><span class="tr-n">8</span><span class="tr-t"><b>Siux Electra ST3 Stupa</b><small>Siux · Advanced · Teardrop · All-round (est.) · 355–375 g</small></span><span class="tr-p"><s>€279.95</s> <b>€97.11</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/siux-padel-racket-electra-st3-stupa" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="10591020319025"><span class="tr-n">9</span><span class="tr-t"><b>NOX AT10 Genius 18K Black/Gold (PadelPROShop Exclusive)</b><small>Nox · Advanced · Teardrop · All-round (est.) · 360–375 g</small></span><span class="tr-p"><s>€359.00</s> <b>€145.80</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/nox-padel-racket-at10-genius-18k-black-gold-exclusive-padelproshop" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="10105612599601"><span class="tr-n">10</span><span class="tr-t"><b>adidas Metalbone 3.4 2025 Ale Galán</b><small>Adidas · Advanced · Diamond · Power (est.) · 360–380 g</small></span><span class="tr-p"><s>€389.95</s> <b>€172.80</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/adidas-padel-racket-metalbone-3-4-2025-ale-galan" target="_blank" rel="noopener">Buy now</a></li></ol></div>
+    <div class="intro rank"><h2>Top 10 padel rackets for advanced players – December 2026</h2><p>Stiffer, more demanding rackets for advanced and competition players. Ordered by what sells most at PadelPROShop right now; 237 rackets in stock match. Prices include our discount code and are checked every day.</p><ol class="toplist"><li><button type="button" class="tn" data-det="9808156950833"><span class="tr-n">1</span><span class="tr-t"><b>NOX AT10 Genius 18K Limited Edition Agustín Tapia (PadelPROShop Exclusive)</b><small>Nox · Advanced · Round · Control (est.) · 360–380 g</small></span><span class="tr-p"><s>€329.00</s> <b>€134.10</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/nox-padel-racket-at10-genius-18k-limited-edition-agustin-tapia" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="9227626381617"><span class="tr-n">2</span><span class="tr-t"><b>Adidas Metalbone 3.3 Ale Galán</b><small>Adidas · Advanced · Diamond · Power (est.) · 345–360 g</small></span><span class="tr-p"><s>€379.90</s> <b>€143.95</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/adidas-padel-racket-metalbone-3-3-ale-galan" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="10164740686129"><span class="tr-n">3</span><span class="tr-t"><b>Siux Electra Pro ST4 2025 F. Stupaczuk</b><small>Siux · Advanced · Teardrop · All-round (est.) · 355–375 g</small></span><span class="tr-p"><s>€325.00</s> <b>€121.41</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/siux-padel-racket-electra-pro-st4-2025-f-stupaczuk" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="9883703476529"><span class="tr-n">4</span><span class="tr-t"><b>NOX AT10 Genius Attack 18K Limited Edition (PadelPROShop Exclusive)</b><small>Nox · Advanced · Diamond · Power (est.) · 360–375 g</small></span><span class="tr-p"><s>€350.00</s> <b>€139.50</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/nox-padel-racket-at10-genius-attack-18k-limited-edition" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="10424061493553"><span class="tr-n">5</span><span class="tr-t"><b>NOX AT10 Genius 18K by Agustin Tapia 2026</b><small>Nox · Advanced · Teardrop · All-round (est.) · 360–375 g</small></span><span class="tr-p"><s>€390.00</s> <b>€183.60</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/nox-padel-racket-at10-genius-18k-by-agustin-tapia-2026" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="9227648926001"><span class="tr-n">6</span><span class="tr-t"><b>Adidas Metalbone 3.3 HRD+ Ale Galán</b><small>Adidas · Advanced · Diamond · Power (est.) · 345–360 g</small></span><span class="tr-p"><s>€389.90</s> <b>€167.35</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/adidas-padel-racket-metalbone-3-3-hrd-ale-galan" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="10230339141937"><span class="tr-n">7</span><span class="tr-t"><b>Siux Fenix Pro 5 Black 2025 Leo Augsburger</b><small>Siux · Advanced · Diamond · Power (est.) · 365–375 g</small></span><span class="tr-p"><s>€325.00</s> <b>€107.91</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/siux-padel-racket-fenix-pro-5-black-2025-leo-augsburger" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="10591020319025"><span class="tr-n">8</span><span class="tr-t"><b>NOX AT10 Genius 18K Black/Gold (PadelPROShop Exclusive)</b><small>Nox · Advanced · Teardrop · All-round (est.) · 360–375 g</small></span><span class="tr-p"><s>€359.00</s> <b>€145.80</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/nox-padel-racket-at10-genius-18k-black-gold-exclusive-padelproshop" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="9217067483441"><span class="tr-n">9</span><span class="tr-t"><b>Siux Electra ST3 Stupa</b><small>Siux · Advanced · Teardrop · All-round (est.) · 355–375 g</small></span><span class="tr-p"><s>€279.95</s> <b>€97.11</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/siux-padel-racket-electra-st3-stupa" target="_blank" rel="noopener">Buy now</a></li><li><button type="button" class="tn" data-det="10105612599601"><span class="tr-n">10</span><span class="tr-t"><b>adidas Metalbone 3.4 2025 Ale Galán</b><small>Adidas · Advanced · Diamond · Power (est.) · 360–380 g</small></span><span class="tr-p"><s>€389.95</s> <b>€172.80</b></span></button><a class="btn buy" href="https://padelproshop.com/discount/PADELPT?redirect=/en/products/adidas-padel-racket-metalbone-3-4-2025-ale-galan" target="_blank" rel="noopener">Buy now</a></li></ol></div>
     <div class="tool" role="group" aria-label="Quick filters and sorting"><label class="tog tg"><input type="checkbox" id="stock" checked> In stock only</label><label class="tog tg"><input type="checkbox" id="sale"> On sale only</label><label class="tog tg cw" id="promotog" hidden><input type="checkbox" id="promo"> <span id="promolab">Promotion only</span></label>
       <button type="button" class="allf" id="ft" aria-controls="filters" aria-expanded="false">All filters</button>
       <div class="tr"><h2 id="count">Loading…</h2><select id="sort" aria-label="Sort by"><option value="rel">Best sellers</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="off">Biggest discount</option><option value="new">Newest</option><option value="light">Lightest</option></select></div></div>
@@ -412,9 +394,11 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
 
 <div class="tray" id="tray"><div class="in"><strong>Compare</strong><div id="pills" class="row" style="flex-wrap:wrap"></div><button class="btn go" id="go" type="button">Compare side by side</button></div></div>
 
-<dialog id="dlg" aria-labelledby="dt"><div class="dh cdh"><h2 id="dt">Side by side</h2><button class="x" id="close" type="button" aria-label="Close">×</button><div class="cleg" id="cleg" aria-hidden="true"></div></div>
-<div id="cmp"></div>
-<p class="note">Prices include the extra 10% from code PADELPT. ≈ = estimated from the other specs. Scores from 1 to 10 are worked out from each racket's specs.</p></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="cbox"><div class="ctop"><h2 id="dt">Compare</h2><button class="x" id="close" type="button" aria-label="Close">×</button></div>
+<div class="crk" id="crk"></div>
+<div class="ctabs" role="tablist" aria-label="Comparison view"><button type="button" role="tab" data-ct="over" aria-selected="true">Overview</button><button type="button" role="tab" data-ct="score" aria-selected="false">Scores</button><button type="button" role="tab" data-ct="spec" aria-selected="false">Specs</button></div>
+<div class="cbody" id="cbody"></div>
+<div class="cbuy" id="cbuy"></div></div></dialog>
 
 <dialog id="det" aria-labelledby="dn"><div class="dh"><h2 id="dn"></h2><button class="x" id="dclose" type="button" aria-label="Close">×</button></div><div class="dt" id="dbody"></div></dialog>
 
@@ -500,14 +484,7 @@ const AXES=[
  ['Spin','Rough and 3D surfaces grip the ball more',r=>{const b={'Rough 3D':9,Rough:7.5,Smooth:4}[r.surface];return b==null?null:b}],
  ['Price','Lower price with the code scores higher',r=>clamp(10-Math.log(r.priceCode/40)/Math.log(450/40)*9)]];
 function scores(r){return AXES.map(a=>a[2](r))}
-function drawRadar(P){const el=$('radar');const S=P.map(scores);
- const draw=()=>{const W=el.clientWidth;if(!W)return;const H=Math.min(W,320);el.style.height=H+'px';const cx=W/2,cy=H/2,R=Math.min(W*0.32,H/2-34),n=AXES.length;
-  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*v/10,cy+Math.sin(a)*R*v/10]};
-  let g='';for(const lv of [2.5,5,7.5,10])g+=`<polygon points="${AXES.map((_,i)=>pt(i,lv).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`;
-  AXES.forEach((a,i)=>{const [x,y]=pt(i,10),[lx,ly]=pt(i,11.6);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${ly}" text-anchor="${Math.abs(lx-cx)<5?'middle':lx>cx?'start':'end'}" dominant-baseline="middle">${W<420?a[0].slice(0,5)+(a[0].length>5?'.':''):a[0]}</text>`});
-  S.forEach((sc,k)=>{const pts=sc.map((v,i)=>v==null?null:pt(i,v).join(',')).filter(Boolean).join(' ');g+=`<polygon points="${pts}" fill="${CCOL[k]}" fill-opacity=".12" stroke="${CCOL[k]}" stroke-width="2.5" stroke-linejoin="round"/>`+sc.map((v,i)=>v==null?'':`<circle cx="${pt(i,v)[0]}" cy="${pt(i,v)[1]}" r="3.5" fill="${CCOL[k]}"/>`).join('')});
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar chart comparing ${P.length} rackets">${g}</svg>`};
- window.__ro&&window.__ro.disconnect();window.__ro=new ResizeObserver(draw);window.__ro.observe(el);draw();}
+
 let PROMO=null;
 const today=()=>new Date().toISOString().slice(0,10);
 const dayN=()=>Math.floor(Date.now()/864e5);
@@ -571,35 +548,41 @@ ${r.cat==='shoes'?`<div class="prof"><h3>Sizes in stock</h3><div class="chips" s
 $('det').showModal()}
 const CCOL=['#2f6fde','#e0453a','#16a06a','#e39a12'];
 const sn=r=>r.name.replace(/\s*\(.*?\)\s*/g,' ').trim();
-function compare(){const P=picked,n=P.length,S=P.map(scores),G=`style="--n:${n}"`,sp='<div class="sp0"></div>';
- const col=i=>`style="--c:${CCOL[i]}"`;
- // cartões das raquetes
- let h=`<div class="cgrid cpl" id="cpl" ${G}>${sp}${P.map((r,i)=>{const off=r.rrp>r.price?Math.round((1-r.price/r.rrp)*100):0;
-  return `<article class="cp1" ${col(i)}><button type="button" class="cpi" data-det="${r.id}" aria-label="See details of ${esc(r.name)}"><img src="${esc(imgOf(r))}" alt="" onerror="this.remove()">${off?`<span class="cpo">−${off}%</span>`:''}</button><span class="cpb">${esc(r.brand)}</span><h3 title="${esc(r.name)}">${esc(sn(r))}</h3><div class="cpp"><b>${eur(r.priceCode)}</b>${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}</div><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></article>`}).join('')}</div>`;
- // veredicto
- const tally=P.map(()=>0),VD=[];const WN={Power:'Most power',Control:'Most control',Comfort:'Most comfortable',Manoeuvrability:'Easiest to handle',Spin:'Most spin',Price:'Best value'};
- const card=(lab,i,extra)=>i==null?`<div class="vd tie"><small>${lab}</small><b>Tie</b></div>`:`<div class="vd" ${col(i)}><small>${lab}</small><b title="${esc(P[i].name)}">${esc(sn(P[i]))}</b>${extra?`<span>${extra}</span>`:''}</div>`;
+function compare(){const P=picked,n=P.length,S=P.map(scores),col=i=>`style="--c:${CCOL[i]}"`;
+ const s4=r=>sn(r).split(' ').slice(0,4).join(' ');const NN={Power:'power',Control:'control',Comfort:'comfort',Manoeuvrability:'handling',Spin:'spin',Price:'value for money'};
+ const L=(a)=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+ // vencedores por critério
+ const wins=P.map(()=>[]);AXES.forEach((a,k)=>{const vs=S.map(s=>s[k]),kn=vs.filter(v=>v!=null);if(!kn.length)return;const t=Math.max(...kn),W=vs.map((v,j)=>v===t?j:-1).filter(j=>j>=0);if(W.length===1)wins[W[0]].push(NN[a[0]]||a[0].toLowerCase())});
+ const top=Math.max(...wins.map(w=>w.length)),lead=wins.map((w,i)=>w.length===top?i:-1).filter(i=>i>=0);
  const ci=P.reduce((a,r,i)=>r.priceCode<P[a].priceCode?i:a,0),dear=Math.max(...P.map(r=>r.priceCode));
- VD.push(card('Cheapest',ci,dear>P[ci].priceCode?`${eur(dear-P[ci].priceCode)} less`:''));
- const lw=P.map((r,i)=>[r.weightMin,i]).filter(x=>x[0]!=null).sort((a,b)=>a[0]-b[0]);if(lw.length)VD.push(card('Lightest',lw.length>1&&lw[0][0]===lw[1][0]?null:lw[0][1],`from ${lw[0][0]} g`));
- AXES.forEach((a,k)=>{const vs=S.map(s=>s[k]),kn=vs.filter(v=>v!=null);if(!kn.length)return;const t=Math.max(...kn),L=vs.map((v,j)=>v===t?j:-1).filter(j=>j>=0);if(L.length===1)tally[L[0]]++;if(WN[a[0]])VD.push(card(WN[a[0]],L.length===1?L[0]:null))});
- const top=Math.max(...tally),tl=tally.map((v,i)=>v===top?i:-1).filter(i=>i>=0);
- const lead=top>0&&tl.length===1?`<div class="vd lead" ${col(tl[0])}><small>Overall</small><b>${esc(sn(P[tl[0]]))} leads on ${top} of ${AXES.length} points</b></div>`:'';
- h+=`<section class="csec"><h3>Quick verdict</h3><div class="vds">${lead}${VD.join('')}</div></section>`;
- // pontuações
- h+=`<section class="csec"><h3>Scores <small>1–10, from the specs</small></h3><div class="scw"><div id="radar" class="fig"></div><div class="sax">${AXES.map((a,k)=>{const vs=S.map(s=>s[k]),kn=vs.filter(v=>v!=null),t=kn.length?Math.max(...kn):null;
-  return `<div class="sa" title="${esc(a[1])}"><h4>${a[0]}</h4>${P.map((r,i)=>`<div class="b${vs[i]!=null&&vs[i]===t?' lead':''}" ${col(i)}><div class="t"><i style="width:${(vs[i]??0)*10}%"></i></div><span>${vs[i]==null?'–':vs[i].toFixed(1)}</span></div>`).join('')}</div>`}).join('')}</div></div></section>`;
- // especificações
+ $('crk').style.setProperty('--n',n);$('cbuy').style.setProperty('--n',n);
+ $('crk').innerHTML=P.map((r,i)=>`<button type="button" class="crc" ${col(i)} data-det="${r.id}" aria-label="See details of ${esc(r.name)}"><span class="ci"><img src="${esc(imgOf(r))}" alt="" onerror="this.remove()"></span><span style="display:flex;flex-direction:column;min-width:0;font:inherit"><b>${esc(sn(r))}</b><span>${eur(r.priceCode)}</span></span></button>`).join('');
+ $('cbuy').innerHTML=P.map((r,i)=>`<a ${col(i)} href="${esc(r.buy)}" target="_blank" rel="noopener">Buy${n<=2?' '+esc(sn(r).split(' ').slice(n===1?0:1,3).join(' ')):''}<small>${eur(r.priceCode)}</small></a>`).join('');
+ // Overview
+ let head,sub;
+ if(top>0&&lead.length===1){const w=lead[0];head=`${esc(s4(P[w]))} wins ${top} of ${AXES.length} points`;
+  const others=P.map((r,i)=>i!==w&&wins[i].length?`Pick ${esc(s4(r))} if you want more ${L(wins[i].slice(0,2))}.`:'').filter(Boolean);
+  sub=`Better for ${L(wins[w].slice(0,3))}${w===ci&&dear>P[w].priceCode?`, and ${eur(dear-P[w].priceCode)} cheaper`:''}.${others.length?' '+others.join(' '):''}`}
+ else{head='Close call: no clear winner';sub=P.map((r,i)=>wins[i].length?`${esc(s4(r))}: best for ${L(wins[i].slice(0,2))}.`:'').filter(Boolean).join(' ')||'They score very similarly. Let price and feel decide.'}
+ const bf=P.map((r,i)=>{const best=wins[i].length?wins[i]:AXES.map((a,k)=>[S[i][k],NN[a[0]]]).filter(x=>x[0]!=null).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1]);
+  const meta=[r.shape,r.feel&&r.feel.toLowerCase()+' feel',wt(r)].filter(Boolean).join(' · ');
+  const price=i===ci&&dear>r.priceCode?`${eur(dear-r.priceCode)} cheaper`:r.rrp>r.price?`${Math.round((1-r.price/r.rrp)*100)}% off today`:'';
+  return `<div ${col(i)}><b>${esc(s4(r))}</b><span>${esc(r.level||'')} players · ${esc(L(best.slice(0,2)))}</span><span>${esc(meta)}</span>${price?`<em>${price}</em>`:''}</div>`}).join('');
+ const over=`<div class="cvd"><small>QUICK VERDICT</small><b>${head}</b><p>${sub}</p></div><div class="cbf">${bf}</div>`;
+ // Scores
+ const score=AXES.map((a,k)=>{const vs=S.map(s=>s[k]),kn=vs.filter(v=>v!=null),t=kn.length?Math.max(...kn):null;
+  return `<div class="csc" style="--n:${n}" title="${esc(a[1])}"><b>${a[0]==='Manoeuvrability'?'Handling':a[0]==='Price'?'Value':a[0]}</b>${P.map((r,i)=>`<div class="cb${vs[i]!=null&&vs[i]===t&&kn.length>1?' win':''}" ${col(i)}><div class="t"><i style="width:${(vs[i]??0)*10}%"></i></div><span>${vs[i]==null?'–':vs[i].toFixed(1)}</span></div>`).join('')}</div>`}).join('')+`<p class="cnote">Scores from 1 to 10, worked out from each racket's specs. Bold = best.</p>`;
+ // Specs
  const rows=[['Level',r=>esc(r.level)+est(r,'level')],['Play style',r=>esc(r.style||'—')+est(r,'style')],['Shape',r=>esc(r.shape)+est(r,'shape')],['Balance',r=>esc(r.balance)+est(r,'balance')],['Weight',r=>wt(r)+est(r,'weight'),r=>r.weightMin,'min'],
  ['Feel',r=>esc(r.feel||'—')+est(r,'feel')],['Faces',r=>esc(r.src.faces?r.faces:r.facesRaw||r.faces)+est(r,'faces')],['Core',r=>esc(r.src.core?r.core:r.coreRaw||r.core)+est(r,'core')],['Surface',r=>esc(r.src.surface?r.surface:r.surfaceRaw||r.surface)+est(r,'surface')],['Frame',r=>esc(r.frame)+est(r,'frame')],
  ['Discount',r=>r.rrp>r.price?Math.round((1-r.price/r.rrp)*100)+'%':'—',r=>(r.rrp-r.price)/r.rrp,'max'],['Collection',r=>r.year||'—',r=>+r.year||0,'max'],['Stock',r=>r.available?'In stock':'Out of stock']];
- h+=`<section class="csec"><h3>Specs <small>✓ = best in the row</small></h3>${rows.map(([lab,f,val,best])=>{let b=null;if(val){const vs=P.map(val).filter(v=>v!=null&&!isNaN(v));if(vs.length){const t=best==='min'?Math.min(...vs):Math.max(...vs);if(vs.some(v=>v!==t))b=t}}
-  return `<div class="cgrid srow" ${G}><div class="sl">${lab}</div>${P.map((r,i)=>`<div class="sv${b!=null&&val(r)===b?' win':''}" ${col(i)}>${f(r)}</div>`).join('')}</div>`}).join('')}</section>`;
- $('cmp').innerHTML=h;
- $('cleg').style.setProperty('--n',n);$('cleg').innerHTML='<em class="sp0"></em>'+P.map((r,i)=>`<span ${col(i)}><i></i><b>${esc(sn(r))}</b></span>`).join('');$('cleg').classList.remove('on');
- $('dlg').showModal();$('dlg').scrollTop=0;
- window.__io&&window.__io.disconnect();window.__io=new IntersectionObserver(([e])=>$('cleg').classList.toggle('on',!e.isIntersecting),{root:$('dlg'),threshold:0});window.__io.observe($('cpl'));
- drawRadar(P)}
+ const spec=rows.map(([lab,f,val,best])=>{let b=null;if(val){const vs=P.map(val).filter(v=>v!=null&&!isNaN(v));if(vs.length){const t=best==='min'?Math.min(...vs):Math.max(...vs);if(vs.some(v=>v!==t))b=t}}
+  const txt=P.map(f),same=txt.every(x=>x===txt[0]);
+  return `<div class="csp" style="--n:${n}"><span>${lab}</span>${P.map((r,i)=>`<span class="${b!=null&&val(r)===b?'w':same?'':'d'}">${txt[i]}</span>`).join('')}</div>`}).join('')+`<p class="cnote">✓ = best in the row · bold = different · ≈ = estimated. Prices include the extra 10% from code PADELPT.</p>`;
+ const V={over,score,spec};
+ const show=t=>{document.querySelectorAll('.ctabs [data-ct]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ct===t));$('cbody').innerHTML=V[t];$('cbody').scrollTop=0};
+ document.querySelectorAll('.ctabs [data-ct]').forEach(b=>b.onclick=()=>show(b.dataset.ct));
+ show('over');$('dlg').showModal()}
 
 const IMGFILE={rackets:'/images.js',shoes:'/images-shoes.js',bags:'/images-bags.js'},LOADED={};
 function loadImgs(c){if(LOADED[c]||(window.__meta&&window.__meta.localImages))return;LOADED[c]=1;const sc=document.createElement('script');sc.src=IMGFILE[c];sc.onload=()=>{render();if(c==='rackets')hero()};sc.onerror=()=>sc.remove();document.body.appendChild(sc)}
