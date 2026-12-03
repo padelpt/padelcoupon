@@ -204,6 +204,7 @@ table.ct{border-collapse:collapse;width:100%;min-width:560px;table-layout:fixed}
 .dt{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding:20px}
 .dimg{background:#fff;border-radius:12px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;position:relative}.dimg img{width:100%;height:100%;object-fit:contain}
 .dprice{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:14px 0 10px}.dprice s{color:var(--mute)}.dprice b{font:700 30px/1 Sora,system-ui,sans-serif}.dprice em{font-style:normal;color:var(--turf);font-weight:600;font-size:14px}
+.sp{display:contents}
 .specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:0;border-top:1px solid var(--line)}
 .specs dt,.specs dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.specs dt{color:var(--mute);padding-right:18px}
 .prof{margin-top:18px}.prof h3{font-size:22px}
@@ -225,6 +226,56 @@ table.ct{border-collapse:collapse;width:100%;min-width:560px;table-layout:fixed}
 
 footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:13px}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+
+/* ---- telemóvel ---- */
+@media(max-width:600px){
+ .hin{padding:18px 16px 22px;gap:18px}
+ .kick{display:none}
+ .hero h1{font-size:clamp(22px,6.3vw,27px);letter-spacing:-.03em;line-height:1.12}
+ .lede{font-size:15px;margin:8px 0 14px}.lede .lx{display:none}
+ .coupon{border-radius:14px;margin-bottom:12px;box-shadow:0 6px 16px light-dark(#0f1b2d1f,#0005)}
+ .coupon,.coupon .cc{flex-direction:row}
+ .coupon .cc{border-right:2px dashed #ffffff40;border-bottom:0;padding:10px 12px;align-items:center}
+ .coupon .cl{display:none}.coupon .cv{font-size:21px;letter-spacing:.06em}
+ .coupon .cd{padding:8px 10px 8px 12px;gap:8px;flex-wrap:nowrap}
+ .coupon .cd p{font-size:12px;line-height:1.25}.coupon .cd b{font-size:14px}
+ .coupon .cp{min-height:38px;padding:0 12px;font-size:13px}
+ .ranks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px 2px}.ranks::-webkit-scrollbar{display:none}
+ .ranks a{flex:none}
+ .ranks span{flex:none;white-space:nowrap}
+ .tool{background:none;border:0;padding:0;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+ .tool .allf{order:1;min-height:40px;padding:0 12px;font-size:14px}
+ .tool .tr{order:2;flex:1 1 200px;margin:0;flex-wrap:nowrap;justify-content:flex-end;gap:8px;min-width:0}
+ .tool .tr #count{font-size:14px;white-space:nowrap}.tool select{flex:0 1 150px;min-width:0}
+ .tool .tg{order:3;position:relative;min-height:34px;padding:0 11px;font-size:12px;border-radius:999px;background:var(--card);flex:0 0 auto}
+ .tool .tg input{position:absolute;opacity:0;pointer-events:none}
+ .tool .tg:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+ .tool .tg.cw:has(input:checked){background:var(--sale);border-color:var(--sale);color:#fff}
+ .tool .tg:has(input:focus-visible){outline:3px solid var(--lime);outline-offset:2px}
+ dialog#det{width:100%;max-width:100%;margin:auto 0 0;max-height:90dvh;border-radius:20px 20px 0 0}
+ #det .dh{padding:10px 8px 10px 16px}
+ #det .dh h2{font-size:17px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #det .dt{padding:14px 16px 24px;gap:16px}
+ .dtop{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;row-gap:8px;align-items:center}
+ .dtop .dimg{grid-row:1/4;width:112px;max-width:none;margin:0}
+ .dtop .dprice{margin:0;gap:2px 8px}.dtop .dprice b{font-size:24px}.dtop .dprice em{font-size:12px;flex-basis:100%}
+ .dtop .btn{min-height:42px;margin:0!important}
+ .specs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0}
+ .sp{display:block;background:light-dark(#f4f6f9,#182b45);border-radius:10px;padding:8px 10px}
+ .specs dt,.specs dd{border:0;padding:0}.specs dt{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}.specs dd{font-size:14px;font-weight:600;margin-top:2px}
+ .dtop .dprice em .aa{display:none}
+ .prof h3{font-size:18px}.legend{font-size:12px}
+ .pr{grid-template-columns:104px minmax(0,1fr) 74px;gap:8px;margin:6px 0}.pr .lab{font-size:13px}.pr .t{height:10px}
+ .rnote{font-size:13px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{border-radius:12px}.pic{aspect-ratio:1}
+ .off{font-size:12px;top:6px;left:6px;padding:1px 6px}.oos{font-size:11px;top:6px;right:6px}
+ .body{padding:9px 10px 10px;gap:6px}.brand{font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+ .card h3{font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .card .tags{gap:3px}.card .tag{font-size:11px;padding:1px 5px}
+ .card .price{gap:2px 6px}.card .price b{font-size:17px}.card .price s{font-size:12px}.card .price em{font-size:10.5px;flex-basis:100%;white-space:normal}
+ .card .acts{flex-direction:column;gap:6px}.card .btn{min-height:38px;font-size:14px;flex:none;width:100%}
+}
 </style>
 </head>
 <body>
@@ -234,7 +285,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
   <div>
     <p class="kick" id="kick">Rackets, shoes and bags from the top padel brands</p>
     <h1>Find your perfect padel shoes and save money!</h1>
-    <p class="lede">Find padel shoes in your size from the top brands, see which ones are on sale today and get an extra 10% off at checkout with code PADELPT.</p>
+    <p class="lede">Padel shoes in your size from the top brands, with an extra 10% off.<span class="lx"> See which ones are on sale today and get the discount at checkout with code PADELPT.</span></p>
     <div class="coupon" id="code"><div class="cc"><span class="cl">PadelPROShop code</span><span class="cv">PADELPT</span></div><div class="cd"><p><b>10% off everything</b>sale items included</p><button class="cp" id="copy" type="button">Copy code</button></div></div>
     <form class="sbox" role="search" id="sform"><label for="q" class="vh">Search</label><input type="search" id="q" placeholder="Search brand or model, e.g. adidas 2027"><button type="submit">Search</button></form>
     <div class="tabs" role="tablist" aria-label="Category"><a role="tab" href="/" data-cat="rackets" aria-selected="true">Rackets <small id="n-rackets"></small></a><a role="tab" href="/padel-shoes/" data-cat="shoes" aria-selected="false">Shoes <small id="n-shoes"></small></a><a role="tab" href="/padel-bags/" data-cat="bags" aria-selected="false">Bags <small id="n-bags"></small></a></div>
@@ -451,20 +502,20 @@ const best=diffs.filter(x=>x[1]>=.5).slice(0,2),worst=diffs.filter(x=>x[1]<=-.5)
 const grp=r.level?r.level.toLowerCase()+' rackets':'all rackets';
 const hl=[best.length?`<li><b class="up">Stands out for:</b> ${best.map(x=>x[0].toLowerCase()).join(' and ')}</li>`:'',worst.length?`<li><b class="dn">Weaker on:</b> ${worst.map(x=>x[0].toLowerCase()).join(' and ')}</li>`:'',!best.length&&!worst.length?`<li>Close to the average ${esc(grp)} on every point.</li>`:''].join('');
 $('dn').textContent=r.name;
-$('dbody').innerHTML=`<div><div class="dimg">${racketSVG(r.shape)}<img src="${esc(imgOf(r))}" alt="${esc(r.name)}" onerror="this.remove()" style="position:absolute;inset:0;background:#fff"></div>
-<div class="dprice">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with our discount code, applied automatically</em></div>
+$('dbody').innerHTML=`<div class="dtop"><div class="dimg">${racketSVG(r.shape)}<img src="${esc(imgOf(r))}" alt="${esc(r.name)}" onerror="this.remove()" style="position:absolute;inset:0;background:#fff"></div>
+<div class="dprice">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with our discount code<span class="aa">, applied automatically</span></em></div>
 <a class="btn buy" style="width:100%" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a>
 <button type="button" class="btn cmp" style="width:100%;margin-top:8px" data-id="${r.id}" aria-pressed="${sel.has(r.id)}">${sel.has(r.id)?'Added':'Compare'}</button></div>
-<div><dl class="specs">${spec.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${rn}
+<div><dl class="specs">${spec.map(([k,v])=>`<div class="sp"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${rn}
 <div class="prof"><h3>Where it stands out</h3><div class="keyl"><span><i></i>this racket</span><span><u></u>average of ${esc(grp)}</span></div>${rows}<ul class="hl">${hl}</ul>
 <p class="sub">Scores 1–10 worked out from the specs (same method as the comparison).</p></div></div>`;
 $('det').showModal()}
 function pdetails(r){const z=(r.sizes||[]);const spec=[['Brand',r.brand],[r.cat==='shoes'?'Gender':'Type',r.sub],['Collection',r.year],['Availability',r.available?'In stock':'Out of stock']].filter(x=>x[1]);
 $('dn').textContent=r.name;
-$('dbody').innerHTML=`<div><div class="dimg">${PH}<img src="${esc(imgOf(r))}" alt="${esc(r.name)}" onerror="this.remove()" style="position:absolute;inset:0;background:#fff"></div>
-<div class="dprice">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with our discount code, applied automatically</em></div>
+$('dbody').innerHTML=`<div class="dtop"><div class="dimg">${PH}<img src="${esc(imgOf(r))}" alt="${esc(r.name)}" onerror="this.remove()" style="position:absolute;inset:0;background:#fff"></div>
+<div class="dprice">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with our discount code<span class="aa">, applied automatically</span></em></div>
 <a class="btn buy" style="width:100%" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></div>
-<div><dl class="specs">${spec.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+<div><dl class="specs">${spec.map(([k,v])=>`<div class="sp"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${r.cat==='shoes'?`<div class="prof"><h3>Sizes in stock</h3><div class="chips" style="margin-top:10px">${z.length?z.map(v=>`<span class="tag" style="font-size:14px;padding:6px 10px">${esc(v)}</span>`).join(''):'<span class="sub">No sizes in stock right now.</span>'}</div><p class="sub">EU sizes. Check the size guide on the product page before ordering.</p></div>`:''}</div>`;
 $('det').showModal()}
 function compare(){const P=picked;const rows=[['Price with code',r=>eur(r.priceCode),r=>r.priceCode,'min'],['Shop price',r=>eur(r.price)],['Discount',r=>r.rrp>r.price?Math.round((1-r.price/r.rrp)*100)+'%':'—',r=>(r.rrp-r.price)/r.rrp,'max'],

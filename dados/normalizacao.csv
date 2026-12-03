@@ -42,7 +42,7 @@ Face material;Fiberglass;Fibreglass;2
 Face material;Fibra de vidrio;Fibreglass;5
 Face material;Fibreglass;Fibreglass;152
 Face material;Fibrix;Fibreglass;1
-Face material;Flex Fiber;Fibreglass;5
+Face material;Flex Fiber;Fibreglass;6
 Face material;HES Carbon 8K;Carbon;1
 Face material;Hybrid Woven (carbon and fiberglass);Hybrid;1
 Face material;Hybrid carbon;Hybrid;2
@@ -51,7 +51,7 @@ Face material;Soft Carbon;Carbon;1
 Frame;Carbon Fiber;Carbon;45
 Frame;Carbon fiber;Carbon;10
 Frame;Carbon fibre;Carbon;300
-Frame;Composición híbrida;Hybrid;5
+Frame;Composición híbrida;Hybrid;6
 Frame;Fiberglass;Fibreglass;4
 Frame;Fibra de carbono;Carbon;6
 Frame;Fibra de vidrio;(sem valor);5
@@ -62,7 +62,7 @@ Game level;Avanzado;Advanced;6
 Game level;Beginner;Beginner;92
 Game level;Iniciación;Beginner;8
 Game level;Intermediate;Intermediate;140
-Game level;Intermedio;Intermediate;2
+Game level;Intermedio;Intermediate;3
 Game level;Introduction;Beginner;2
 Rubber;Average;Medium EVA;6
 Rubber;Bio EVA;EVA;1
@@ -77,7 +77,7 @@ Rubber;Control Foam;Foam;3
 Rubber;Custom EVA;EVA;1
 Rubber;Custom Eva;EVA;3
 Rubber;EV50;EVA;3
-Rubber;EVA;EVA;17
+Rubber;EVA;EVA;18
 Rubber;EVA Cloud;Soft EVA;1
 Rubber;EVA HR3;EVA;1
 Rubber;EVA Hard;Hard EVA;11
@@ -175,7 +175,7 @@ Rubber;X EVA;EVA;1
 Rubber;X-EVA;EVA;2
 Rubber;foam;Foam;5
 Rubber;powerfoam;Foam;14
-Shape;Diamante (Potencia);Diamond;6
+Shape;Diamante (Potencia);Diamond;7
 Shape;Diamond (Power);Diamond;204
 Shape;Geometric;Geometric;5
 Shape;Lagrima (Polivalente);Teardrop;2
@@ -189,7 +189,7 @@ Surface;Exclusive Spin;Rough;3
 Surface;Lisa;Smooth;14
 Surface;Rough;Rough;228
 Surface;Rough 3D;Rough 3D;80
-Surface;Rugosa;Rough;6
+Surface;Rugosa;Rough;7
 Surface;Rugosa 3D;Rough 3D;7
 Surface;Smart Holes Curve;(sem valor);6
 Surface;Smart Holes Lineal;(sem valor);12
@@ -274,7 +274,7 @@ Weight;360-370g;[360, 370];28
 Weight;360-375;[360, 375];6
 Weight;360-375 g;[360, 375];2
 Weight;360-375G;[360, 375];1
-Weight;360-375g;[360, 375];125
+Weight;360-375g;[360, 375];126
 Weight;360-380 g;[360, 380];1
 Weight;360-380g;[360, 380];2
 Weight;360g;[360, 360];2
