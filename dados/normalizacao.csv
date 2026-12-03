@@ -2,6 +2,7 @@
 Face material;12K Carbon;Carbon;11
 Face material;12K Carbon Xtrem Aluminum;Aluminised carbon;3
 Face material;12K Xtrem Carbon Fiber;Carbon;2
+Face material;15K Carbon;Carbon;1
 Face material;16K Carbon;Carbon;2
 Face material;16k aluminized carbon;Aluminised carbon;1
 Face material;18K Carbon;Carbon;1
@@ -9,7 +10,7 @@ Face material;18K Carbon Alum;Aluminised carbon;1
 Face material;18K Carbon Aluminum;Aluminised carbon;1
 Face material;18K Tricarbon;Carbon;1
 Face material;24K Carbon;Carbon;1
-Face material;3K Carbon;Carbon;3
+Face material;3K Carbon;Carbon;4
 Face material;3K SC Carbon Balance;Carbon;2
 Face material;3K SC Comfort Carbon;Carbon;6
 Face material;3K SC Power Carbon;Carbon;4
@@ -35,6 +36,7 @@ Face material;Carbon 8K;Carbon;6
 Face material;Carbon Flex;Carbon;1
 Face material;Carbono C18;Carbon;4
 Face material;Carbono C6;Carbon;2
+Face material;ComfortFlex;(sem valor);1
 Face material;Dual Weave (carbon + fibreglass);Hybrid;2
 Face material;Fiberglass;Fibreglass;2
 Face material;Fibra de vidrio;Fibreglass;5
@@ -47,7 +49,7 @@ Face material;Hybrid carbon;Hybrid;2
 Face material;Hybrid composite;Hybrid;26
 Face material;Soft Carbon;Carbon;1
 Frame;Carbon Fiber;Carbon;45
-Frame;Carbon fiber;Carbon;7
+Frame;Carbon fiber;Carbon;10
 Frame;Carbon fibre;Carbon;300
 Frame;Composición híbrida;Hybrid;5
 Frame;Fiberglass;Fibreglass;4
@@ -55,11 +57,11 @@ Frame;Fibra de carbono;Carbon;6
 Frame;Fibra de vidrio;(sem valor);5
 Frame;Fibreglass;Fibreglass;131
 Frame;Hybrid composition;(sem valor);35
-Game level;Advanced;Advanced;328
+Game level;Advanced;Advanced;330
 Game level;Avanzado;Advanced;6
 Game level;Beginner;Beginner;92
 Game level;Iniciación;Beginner;8
-Game level;Intermediate;Intermediate;139
+Game level;Intermediate;Intermediate;140
 Game level;Intermedio;Intermediate;2
 Game level;Introduction;Beginner;2
 Rubber;Average;Medium EVA;6
@@ -69,6 +71,7 @@ Rubber;Black EVA HRD;Hard EVA;1
 Rubber;Black EVA Hard;Hard EVA;3
 Rubber;Black EVA Soft;Soft EVA;4
 Rubber;Black Hard EVA;Hard EVA;1
+Rubber;COILCORE;EVA;3
 Rubber;Comfort Foam;Foam;3
 Rubber;Control Foam;Foam;3
 Rubber;Custom EVA;EVA;1
@@ -173,7 +176,7 @@ Rubber;X-EVA;EVA;2
 Rubber;foam;Foam;5
 Rubber;powerfoam;Foam;14
 Shape;Diamante (Potencia);Diamond;6
-Shape;Diamond (Power);Diamond;201
+Shape;Diamond (Power);Diamond;204
 Shape;Geometric;Geometric;5
 Shape;Lagrima (Polivalente);Teardrop;2
 Shape;Redonda (Control);Round;8
@@ -187,7 +190,7 @@ Surface;Lisa;Smooth;14
 Surface;Rough;Rough;228
 Surface;Rough 3D;Rough 3D;80
 Surface;Rugosa;Rough;6
-Surface;Rugosa 3D;Rough 3D;4
+Surface;Rugosa 3D;Rough 3D;7
 Surface;Smart Holes Curve;(sem valor);6
 Surface;Smart Holes Lineal;(sem valor);12
 Surface;Smooth;Smooth;99
@@ -257,7 +260,7 @@ Weight;355-370g;[355, 370];2
 Weight;355-375;[355, 375];4
 Weight;355-375G;[355, 375];1
 Weight;355-375g;[355, 375];46
-Weight;355g;[355, 355];14
+Weight;355g;[355, 355];15
 Weight;355–375g;[355, 375];1
 Weight;360;[360, 360];1
 Weight;360 - 370g;[360, 370];1
@@ -285,10 +288,10 @@ Weight;365-375g;[365, 375];22
 Weight;365-380 gr;[365, 380];1
 Weight;365-380g;[365, 380];3
 Weight;365G;[365, 365];2
-Weight;365g;[365, 365];25
+Weight;365g;[365, 365];26
 Weight;365–375 g;[365, 375];1
 Weight;370;[370, 370];1
 Weight;370 grams;[370, 370];1
 Weight;370-375g;[370, 375];1
-Weight;370g;[370, 370];19
+Weight;370g;[370, 370];20
 Weight;9.9oz;[281, 281];2
