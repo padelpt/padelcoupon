@@ -231,15 +231,15 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
 @media(max-width:600px){
  .hin{padding:18px 16px 22px;gap:18px}
  .kick{display:none}
- .hero h1{font-size:clamp(22px,6.3vw,27px);letter-spacing:-.03em;line-height:1.12}
+ .hero h1{font-size:clamp(26px,8vw,32px);letter-spacing:-.03em;line-height:1.08}
  .lede{font-size:15px;margin:8px 0 14px}.lede .lx{display:none}
- .coupon{border-radius:14px;margin-bottom:12px;box-shadow:0 6px 16px light-dark(#0f1b2d1f,#0005)}
- .coupon,.coupon .cc{flex-direction:row}
- .coupon .cc{border-right:2px dashed #ffffff40;border-bottom:0;padding:10px 12px;align-items:center}
- .coupon .cl{display:none}.coupon .cv{font-size:21px;letter-spacing:.06em}
- .coupon .cd{padding:8px 10px 8px 12px;gap:8px;flex-wrap:nowrap}
- .coupon .cd p{font-size:12px;line-height:1.25}.coupon .cd b{font-size:14px}
- .coupon .cp{min-height:38px;padding:0 12px;font-size:13px}
+ .coupon{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-radius:14px;margin-bottom:12px;box-shadow:0 6px 16px light-dark(#0f1b2d1f,#0005)}
+ .coupon .cc,.coupon .cd{display:contents}
+ .coupon .cl{display:none}
+ .coupon .cv{grid-column:1;grid-row:1;padding:12px 14px;font-size:24px;letter-spacing:.07em}
+ .coupon .cp{grid-column:2;grid-row:1;margin-right:12px;min-height:40px;padding:0 16px;font-size:14px}
+ .coupon .cd p{grid-column:1/-1;grid-row:2;border-top:2px dashed #ffffff40;padding:8px 14px 9px;font-size:13px;line-height:1.3;color:#ffffffcc}
+ .coupon .cd b{display:inline;font-size:13px;color:#fff}.coupon .cd b::after{content:" · ";font-weight:400;color:#ffffff99}
  .ranks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px 2px}.ranks::-webkit-scrollbar{display:none}
  .ranks a{flex:none}
  .ranks span{flex:none;white-space:nowrap}
@@ -284,7 +284,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
 <section class="hero"><div class="hin">
   <div>
     <p class="kick" id="kick">Rackets, shoes and bags from the top padel brands</p>
-    <h1>Find your perfect padel bag and save money!</h1>
+    <h1>Find your padel bag<br>and save money</h1>
     <p class="lede">Racket bags and backpacks from the best padel brands, with an extra 10% off.<span class="lx"> Sale prices are updated every morning and code PADELPT is applied at checkout.</span></p>
     <div class="coupon" id="code"><div class="cc"><span class="cl">PadelPROShop code</span><span class="cv">PADELPT</span></div><div class="cd"><p><b>10% off everything</b>sale items included</p><button class="cp" id="copy" type="button">Copy code</button></div></div>
     <form class="sbox" role="search" id="sform"><label for="q" class="vh">Search</label><input type="search" id="q" placeholder="Search brand or model, e.g. adidas 2027"><button type="submit">Search</button></form>
