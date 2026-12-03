@@ -12,6 +12,7 @@ Uso: python scripts/paginas.py            (site final, domínio em DOMAIN)
 import json, os, sys, datetime, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import codigo
+import produtos
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(BASE, *a)
@@ -64,8 +65,8 @@ def toplist(cat, rk, month):
         meta = ' · '.join(x for x in [r['level'], r['shape'], r['style'] and f"{r['style']}{' (est.)' if (r['src'].get('style') or '').startswith('deduced') else ''}",
                                       r['weightMin'] and (f"{r['weightMin']} g" if r['weightMin'] == r['weightMax'] else f"{r['weightMin']}–{r['weightMax']} g")] if x)
         was = f'<s>{eur(r["rrp"])}</s> ' if r['rrp'] > r['priceCode'] else ''
-        rows.append(f'<li><button type="button" class="tn" data-det="{r["id"]}"><span class="tr-n">{i}</span><span class="tr-t"><b>{html.escape(r["name"])}</b>'
-                    f'<small>{html.escape(r["brand"])} · {html.escape(meta)}</small></span><span class="tr-p">{was}<b>{eur(r["priceCode"])}</b></span></button>'
+        rows.append(f'<li><a class="tn" href="/{produtos.path_of(r)}"><span class="tr-n">{i}</span><span class="tr-t"><b>{html.escape(r["name"])}</b>'
+                    f'<small>{html.escape(r["brand"])} · {html.escape(meta)}</small></span><span class="tr-p">{was}<b>{eur(r["priceCode"])}</b></span></a>'
                     f'<a class="btn buy" href="{html.escape(r["buy"])}" target="_blank" rel="noopener">Buy now</a></li>')
     head = f'Top {len(top)} ' + (rk['h'][5:] if rk.get('h') else f'padel rackets {rk["name"]}')
     return (f'<div class="intro rank"><h2>{html.escape(head)} – {month}</h2>'
@@ -142,8 +143,13 @@ def main():
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(out)
     if not preview:
         extra = codigo.build(cat)
+        prod, changed = produtos.build(cat)
         today = datetime.date.today().isoformat()
-        urls = ''.join(f'<url><loc>{URL}/{p}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>' for p in [pg['path'] for pg in pages(cat)] + extra)
+        core = [pg['path'] for pg in pages(cat)] + extra
+        urls = ''.join(f'<url><loc>{URL}/{p}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>' for p in core + prod)
+        # IndexNow: só as páginas principais e os produtos novos ou com preço alterado hoje
+        open(P('site', 'indexnow-urls.txt'), 'w').write(''.join(f'{URL}/{p}\n' for p in core + changed))
+        print('produtos', len(prod), 'alterados hoje', len(changed))
         open(P('site', 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
         open(P('site', 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n')
         open(P('site', 'CNAME'), 'w').write(DOMAIN + '\n')

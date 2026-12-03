@@ -65,7 +65,7 @@ jobs:
         continue-on-error: true
         run: |
           sleep 20
-          urls=$(curl -s https://padelcoupon.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s -c .)
+          urls=$(curl -s https://padelcoupon.com/indexnow-urls.txt | grep -v '^$' | head -9000 | jq -R . | jq -s -c .)
           curl -s -o /dev/null -w 'IndexNow %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
             -H 'Content-Type: application/json; charset=utf-8' \
             -d "{\"host\":\"padelcoupon.com\",\"key\":\"3a1d568c802b0b41fc17816a018fefee\",\"keyLocation\":\"https://padelcoupon.com/3a1d568c802b0b41fc17816a018fefee.txt\",\"urlList\":$urls}"
