@@ -117,7 +117,7 @@ dl.sp div{background:#f4f6f9;border-radius:10px;padding:9px 12px}dl.sp dt{font-s
 details{border-bottom:1px solid #dde3ea;padding:12px 0}summary{cursor:pointer;font-weight:600}details p{color:#5b6b7c;margin:8px 0 0}
 .more{display:inline-block;margin-top:14px;font-weight:700}
 footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:#5b6b7c;font-size:13px}
-@media(max-width:760px){.chart svg text{font-size:20px}.hero{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:auto;height:300px}.sim{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{margin:0 auto}.tin{justify-content:center}.sc{grid-template-columns:84px minmax(0,1fr) 80px}.box{padding:16px}}
+@media(max-width:760px){.chart svg text{font-size:20px}.hero{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:auto;height:300px}.sim{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{margin:0 auto}.nav a{padding:6px 7px;font-size:13px}.tin{justify-content:center}.sc{grid-template-columns:84px minmax(0,1fr) 80px}.box{padding:16px}}
 '''
 
 
@@ -293,7 +293,7 @@ def page(x, kind, hist, pool, avg):
 </head>
 <body>
 <div class="strip"><b>Use code {CODE} · 10% OFF</b> everything at PadelPROShop</div>
-<header class="top"><div class="tin"><a class="logo" href="/">padel<span>coupon</span></a><nav class="nav" aria-label="Main"><a href="/">Rackets</a><a href="/padel-shoes/">Shoes</a><a href="/padel-bags/">Bags</a><a href="/padelproshop-discount-code/">Discount code</a></nav></div></header>
+<header class="top"><div class="tin"><a class="logo" href="/">padel<span>coupon</span></a><nav class="nav" aria-label="Main"><a href="/">Rackets</a><a href="/padel-shoes/">Shoes</a><a href="/padel-bags/">Bags</a><a href="/guides/">Guides</a><a href="/padelproshop-discount-code/">Discount code</a></nav></div></header>
 <main>
 <nav class="bc" aria-label="Breadcrumb"><a href="/">padelcoupon</a> › <a href="{lst_href}">{lst_name}</a> › {E(x['brand'])}</nav>
 <h1>{E(name)}</h1>

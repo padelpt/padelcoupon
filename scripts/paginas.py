@@ -13,6 +13,7 @@ import json, os, sys, datetime, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import codigo
 import produtos
+import guias
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(BASE, *a)
@@ -144,6 +145,7 @@ def main():
     if not preview:
         extra = codigo.build(cat)
         prod, changed = produtos.build(cat)
+        extra += guias.build(cat)
         today = datetime.date.today().isoformat()
         core = [pg['path'] for pg in pages(cat)] + extra
         urls = ''.join(f'<url><loc>{URL}/{p}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>' for p in core + prod)
