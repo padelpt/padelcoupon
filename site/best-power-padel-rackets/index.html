@@ -276,6 +276,63 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
  .card .price{gap:2px 6px}.card .price b{font-size:17px}.card .price s{font-size:12px}.card .price em{font-size:10.5px;flex-basis:100%;white-space:normal}
  .card .acts{flex-direction:column;gap:6px}.card .btn{min-height:38px;font-size:14px;flex:none;width:100%}
 }
+
+/* ---- comparação ---- */
+#dlg{width:min(1060px,96vw)}
+.cdh{flex-wrap:wrap;row-gap:0}.cdh h2{font-size:24px}
+.cleg{flex-basis:100%;display:none;grid-template-columns:150px repeat(var(--n),minmax(0,1fr));gap:12px;padding:8px 0 2px}
+.cleg.on{display:grid}
+.cleg span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;min-width:0}.cleg span b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.cleg i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+#cmp{padding:16px 20px 4px}
+.cgrid{display:grid;grid-template-columns:150px repeat(var(--n),minmax(0,1fr));gap:12px}
+.cgrid>.sp0{display:block}
+.cpl{align-items:stretch}
+.cp1{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--card);min-width:0}
+.cpi{all:unset;cursor:pointer;position:relative;background:#fff;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.cpi img{width:86%;height:86%;object-fit:contain}.cpi:focus-visible{outline:3px solid var(--lime)}
+.cpo{position:absolute;top:6px;left:6px;background:var(--sale);color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px}
+.cpb{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.cp1 h3{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.cpp{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto}.cpp b{font:700 20px/1 Sora,system-ui,sans-serif}.cpp s{color:var(--mute);font-size:13px}
+.cp1 .btn{min-height:40px;font-size:14px;flex:none}
+.csec{margin:22px 0 0}.csec>h3{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.csec>h3 small{font:500 13px Sora,system-ui,sans-serif;color:var(--mute)}
+.vds{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.vd{border-radius:12px;padding:10px 12px;background:light-dark(#f4f6f9,#182b45);border-left:5px solid var(--c);min-width:0}
+.vd small{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.vd b{display:block;font-size:14px;line-height:1.3;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vd span{font-size:12px;color:var(--mute)}
+.vd.tie{border-left-color:var(--line)}
+.vd.lead{grid-column:1/-1;background:light-dark(#eef7d2,#25331a)}.vd.lead b{font-size:16px;white-space:normal}
+.scw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center}
+#radar{min-height:0}#radar text{font:600 12px Sora,sans-serif;fill:var(--ink)}
+.sax{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.sa h4{font:600 13px Sora,system-ui,sans-serif;margin:0 0 4px;display:flex;justify-content:space-between}
+.sa .b{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:6px;align-items:center;margin:3px 0}
+.sa .t{height:9px;background:light-dark(#eef2f7,#1b2f4b);border-radius:5px;overflow:hidden}.sa .t i{display:block;height:100%;border-radius:5px;background:var(--c)}
+.sa .b span{font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}.sa .b.lead span{font-weight:700;color:var(--ink)}
+.srow{padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.sl{font-size:14px;color:var(--mute)}
+.sv{font-size:14px;border-left:3px solid var(--c);padding:3px 0 3px 9px;min-width:0;overflow-wrap:anywhere}
+.sv.win{background:color-mix(in srgb,var(--c) 13%,transparent);border-radius:0 8px 8px 0;font-weight:700}
+.sv.win::after{content:" ✓";color:var(--c)}
+@media(max-width:700px){
+ dialog#dlg{width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:20px 20px 0 0}
+ .cdh{padding:10px 8px 8px 16px}.cdh h2{font-size:18px}
+ #cmp{padding:12px 12px 4px}
+ .cgrid{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+ .cgrid>.sp0,.cleg .sp0{display:none}.cleg{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+ .cpi{aspect-ratio:4/3}
+ .srow{padding:6px 0}
+ .cp1{padding:7px;border-radius:12px;gap:4px}.cp1 h3{font-size:12.5px}.cpb{font-size:10px}
+ .cpp b{font-size:16px}.cpp s{font-size:11px}.cp1 .btn{min-height:36px;font-size:13px;padding:0 6px}
+ .cpo{font-size:10px;top:4px;left:4px}
+ .csec{margin-top:18px}.csec>h3{font-size:16px}
+ .vds{grid-template-columns:repeat(2,minmax(0,1fr))}.vd{padding:8px 10px}.vd b{font-size:13px}
+ .scw{grid-template-columns:minmax(0,1fr)}#radar{display:none}
+ .sax{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px}
+ .srow{padding:8px 0;row-gap:4px}.sl{grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+ .sv{font-size:13px;padding-left:7px}
+}
 </style>
 </head>
 <body>
@@ -355,10 +412,9 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
 
 <div class="tray" id="tray"><div class="in"><strong>Compare</strong><div id="pills" class="row" style="flex-wrap:wrap"></div><button class="btn go" id="go" type="button">Compare side by side</button></div></div>
 
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Side by side</h2><button class="x" id="close" type="button" aria-label="Close">×</button></div>
-<section class="hh" aria-label="Head to head"><div><h3>Head to head</h3><p class="sub">Scores from 1 to 10, worked out from each racket's specs.</p><div class="legend" id="lg"></div><div class="fig" id="radar"></div></div><div id="wins" class="wins"></div></section>
-<ul class="why" id="why"></ul><div class="scroll"><table class="ct" id="ct"></table></div>
-<p class="note">Green marks the strongest value in each row of the table. ≈ = estimated. Prices include the 10% PADELPT discount.</p></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh cdh"><h2 id="dt">Side by side</h2><button class="x" id="close" type="button" aria-label="Close">×</button><div class="cleg" id="cleg" aria-hidden="true"></div></div>
+<div id="cmp"></div>
+<p class="note">Prices include the extra 10% from code PADELPT. ≈ = estimated from the other specs. Scores from 1 to 10 are worked out from each racket's specs.</p></dialog>
 
 <dialog id="det" aria-labelledby="dn"><div class="dh"><h2 id="dn"></h2><button class="x" id="dclose" type="button" aria-label="Close">×</button></div><div class="dt" id="dbody"></div></dialog>
 
@@ -445,18 +501,13 @@ const AXES=[
  ['Price','Lower price with the code scores higher',r=>clamp(10-Math.log(r.priceCode/40)/Math.log(450/40)*9)]];
 function scores(r){return AXES.map(a=>a[2](r))}
 function drawRadar(P){const el=$('radar');const S=P.map(scores);
- $('lg').innerHTML=P.map((r,i)=>`<span><i style="background:${COLS[i]}"></i>${esc(r.name)}</span>`).join('');
- const draw=()=>{const W=el.clientWidth,H=Math.max(300,Math.min(W,380));el.style.height=H+'px';const cx=W/2,cy=H/2,R=Math.min(W*0.32,H/2-34),n=AXES.length;
+ const draw=()=>{const W=el.clientWidth;if(!W)return;const H=Math.min(W,320);el.style.height=H+'px';const cx=W/2,cy=H/2,R=Math.min(W*0.32,H/2-34),n=AXES.length;
   const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*v/10,cy+Math.sin(a)*R*v/10]};
   let g='';for(const lv of [2.5,5,7.5,10])g+=`<polygon points="${AXES.map((_,i)=>pt(i,lv).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`;
   AXES.forEach((a,i)=>{const [x,y]=pt(i,10),[lx,ly]=pt(i,11.6);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${ly}" text-anchor="${Math.abs(lx-cx)<5?'middle':lx>cx?'start':'end'}" dominant-baseline="middle">${W<420?a[0].slice(0,5)+(a[0].length>5?'.':''):a[0]}</text>`});
-  S.forEach((sc,k)=>{const pts=sc.map((v,i)=>v==null?null:pt(i,v).join(',')).filter(Boolean).join(' ');g+=`<polygon points="${pts}" fill="${COLS[k]}" fill-opacity=".12" stroke="${COLS[k]}" stroke-width="2.5" stroke-linejoin="round"/>`+sc.map((v,i)=>v==null?'':`<circle cx="${pt(i,v)[0]}" cy="${pt(i,v)[1]}" r="3.5" fill="${COLS[k]}"/>`).join('')});
+  S.forEach((sc,k)=>{const pts=sc.map((v,i)=>v==null?null:pt(i,v).join(',')).filter(Boolean).join(' ');g+=`<polygon points="${pts}" fill="${CCOL[k]}" fill-opacity=".12" stroke="${CCOL[k]}" stroke-width="2.5" stroke-linejoin="round"/>`+sc.map((v,i)=>v==null?'':`<circle cx="${pt(i,v)[0]}" cy="${pt(i,v)[1]}" r="3.5" fill="${CCOL[k]}"/>`).join('')});
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar chart comparing ${P.length} rackets">${g}</svg>`};
- window.__ro&&window.__ro.disconnect();window.__ro=new ResizeObserver(draw);window.__ro.observe(el);draw();
- $('wins').innerHTML=AXES.map((a,i)=>{const vs=S.map(s=>s[i]),known=vs.filter(v=>v!=null),top=known.length?Math.max(...known):null,lead=vs.map(v=>v!=null&&v===top),nl=lead.filter(Boolean).length;
-  const who=top==null?'not enough data':nl===P.length?'tie':nl>1?'shared lead':esc(P[lead.indexOf(true)].name)+' wins';
-  return `<div class="pt"><h4>${a[0]} <small>${who}</small></h4>${P.map((r,k)=>`<div class="b${lead[k]&&nl<P.length?' lead':''}" title="${esc(r.name)}"><div class="t"><i style="width:${(vs[k]??0)*10}%;background:${COLS[k]}"></i></div><span>${vs[k]==null?'n/a':vs[k].toFixed(1)}</span></div>`).join('')}</div>`}).join('')
-  +`<p class="sub">How it's scored: ${AXES.map(a=>`<b>${a[0]}</b> – ${a[1].toLowerCase()}`).join('; ')}.</p>`}
+ window.__ro&&window.__ro.disconnect();window.__ro=new ResizeObserver(draw);window.__ro.observe(el);draw();}
 let PROMO=null;
 const today=()=>new Date().toISOString().slice(0,10);
 const dayN=()=>Math.floor(Date.now()/864e5);
@@ -518,19 +569,37 @@ $('dbody').innerHTML=`<div class="dtop"><div class="dimg">${PH}<img src="${esc(i
 <div><dl class="specs">${spec.map(([k,v])=>`<div class="sp"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${r.cat==='shoes'?`<div class="prof"><h3>Sizes in stock</h3><div class="chips" style="margin-top:10px">${z.length?z.map(v=>`<span class="tag" style="font-size:14px;padding:6px 10px">${esc(v)}</span>`).join(''):'<span class="sub">No sizes in stock right now.</span>'}</div><p class="sub">EU sizes. Check the size guide on the product page before ordering.</p></div>`:''}</div>`;
 $('det').showModal()}
-function compare(){const P=picked;const rows=[['Price with code',r=>eur(r.priceCode),r=>r.priceCode,'min'],['Shop price',r=>eur(r.price)],['Discount',r=>r.rrp>r.price?Math.round((1-r.price/r.rrp)*100)+'%':'—',r=>(r.rrp-r.price)/r.rrp,'max'],
-['Level',r=>esc(r.level)+est(r,'level')],['Play style',r=>esc(r.style||'—')+est(r,'style')],['Shape',r=>esc(r.shape)+est(r,'shape')],['Balance',r=>esc(r.balance)+est(r,'balance')],['Weight',r=>wt(r)+est(r,'weight'),r=>r.weightMin,'min'],
-['Feel',r=>esc(r.feel||'—')+est(r,'feel')],['Faces',r=>esc(r.src.faces?r.faces:r.facesRaw||r.faces)+est(r,'faces')],['Core',r=>esc(r.src.core?r.core:r.coreRaw||r.core)+est(r,'core')],['Surface',r=>esc(r.src.surface?r.surface:r.surfaceRaw||r.surface)+est(r,'surface')],['Frame',r=>esc(r.frame)+est(r,'frame')],['Collection',r=>r.year||'—',r=>+r.year||0,'max'],['In stock',r=>r.available?'Yes':'No']];
-let h=`<thead><tr><th></th>${P.map(r=>`<td><img class="cimg" src="${esc(imgOf(r))}" alt="${esc(r.name)}"><span class="cn" title="${esc(r.name)}">${esc(r.name)}</span><div class="brand">${esc(r.brand)}</div></td>`).join('')}</tr></thead><tbody>`;
-for(const [lab,f,val,best] of rows){let b=null;if(val){const vs=P.map(val).filter(v=>v!=null&&!isNaN(v));if(vs.length){const t=best==='min'?Math.min(...vs):Math.max(...vs);if(vs.some(v=>v!==t))b=t}}
-h+=`<tr><th scope="row">${lab}</th>${P.map(r=>`<td class="num${b!=null&&val(r)===b?' best':''}">${f(r)}</td>`).join('')}</tr>`}
-h+=`<tr><th></th>${P.map(r=>`<td><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></td>`).join('')}</tr></tbody>`;$('ct').innerHTML=h;$('ct').style.minWidth=(innerWidth<=600?84+P.length*110:130+P.length*160)+'px';
-const why=[],cheap=P.reduce((a,b)=>a.priceCode<=b.priceCode?a:b),light=P.filter(r=>r.weightMin!=null).sort((a,b)=>a.weightMin-b.weightMin)[0];
-why.push(`<li><b>Cheapest: ${esc(cheap.name)}</b>${eur(cheap.priceCode)} with the code${P.length>1?`, ${eur(Math.max(...P.map(r=>r.priceCode))-cheap.priceCode)} less than the dearest here`:''}.</li>`);
-if(light)why.push(`<li><b>Lightest: ${esc(light.name)}</b>From ${light.weightMin} g: easier on the arm and quicker at the net.</li>`);
-for(const r of P){if(r.style==='Power'&&!why.some(w=>w.includes('Most attacking')))why.push(`<li><b>Most attacking: ${esc(r.name)}</b>${esc(r.shape||'')} head${r.balance?`, ${esc(r.balance.toLowerCase())} balance`:''}: more power on smashes, less forgiving off-centre.</li>`);
-if(r.style==='Control'&&!why.some(w=>w.includes('Most forgiving')))why.push(`<li><b>Most forgiving: ${esc(r.name)}</b>Round head with a large sweet spot: more control and comfort in defence.</li>`)}
-$('why').innerHTML=why.join('');$('dlg').showModal();drawRadar(P)}
+const CCOL=['#2f6fde','#e0453a','#16a06a','#e39a12'];
+const sn=r=>r.name.replace(/\s*\(.*?\)\s*/g,' ').trim();
+function compare(){const P=picked,n=P.length,S=P.map(scores),G=`style="--n:${n}"`,sp='<div class="sp0"></div>';
+ const col=i=>`style="--c:${CCOL[i]}"`;
+ // cartões das raquetes
+ let h=`<div class="cgrid cpl" id="cpl" ${G}>${sp}${P.map((r,i)=>{const off=r.rrp>r.price?Math.round((1-r.price/r.rrp)*100):0;
+  return `<article class="cp1" ${col(i)}><button type="button" class="cpi" data-det="${r.id}" aria-label="See details of ${esc(r.name)}"><img src="${esc(imgOf(r))}" alt="" onerror="this.remove()">${off?`<span class="cpo">−${off}%</span>`:''}</button><span class="cpb">${esc(r.brand)}</span><h3 title="${esc(r.name)}">${esc(sn(r))}</h3><div class="cpp"><b>${eur(r.priceCode)}</b>${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}</div><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></article>`}).join('')}</div>`;
+ // veredicto
+ const tally=P.map(()=>0),VD=[];const WN={Power:'Most power',Control:'Most control',Comfort:'Most comfortable',Manoeuvrability:'Easiest to handle',Spin:'Most spin',Price:'Best value'};
+ const card=(lab,i,extra)=>i==null?`<div class="vd tie"><small>${lab}</small><b>Tie</b></div>`:`<div class="vd" ${col(i)}><small>${lab}</small><b title="${esc(P[i].name)}">${esc(sn(P[i]))}</b>${extra?`<span>${extra}</span>`:''}</div>`;
+ const ci=P.reduce((a,r,i)=>r.priceCode<P[a].priceCode?i:a,0),dear=Math.max(...P.map(r=>r.priceCode));
+ VD.push(card('Cheapest',ci,dear>P[ci].priceCode?`${eur(dear-P[ci].priceCode)} less`:''));
+ const lw=P.map((r,i)=>[r.weightMin,i]).filter(x=>x[0]!=null).sort((a,b)=>a[0]-b[0]);if(lw.length)VD.push(card('Lightest',lw.length>1&&lw[0][0]===lw[1][0]?null:lw[0][1],`from ${lw[0][0]} g`));
+ AXES.forEach((a,k)=>{const vs=S.map(s=>s[k]),kn=vs.filter(v=>v!=null);if(!kn.length)return;const t=Math.max(...kn),L=vs.map((v,j)=>v===t?j:-1).filter(j=>j>=0);if(L.length===1)tally[L[0]]++;if(WN[a[0]])VD.push(card(WN[a[0]],L.length===1?L[0]:null))});
+ const top=Math.max(...tally),tl=tally.map((v,i)=>v===top?i:-1).filter(i=>i>=0);
+ const lead=top>0&&tl.length===1?`<div class="vd lead" ${col(tl[0])}><small>Overall</small><b>${esc(sn(P[tl[0]]))} leads on ${top} of ${AXES.length} points</b></div>`:'';
+ h+=`<section class="csec"><h3>Quick verdict</h3><div class="vds">${lead}${VD.join('')}</div></section>`;
+ // pontuações
+ h+=`<section class="csec"><h3>Scores <small>1–10, from the specs</small></h3><div class="scw"><div id="radar" class="fig"></div><div class="sax">${AXES.map((a,k)=>{const vs=S.map(s=>s[k]),kn=vs.filter(v=>v!=null),t=kn.length?Math.max(...kn):null;
+  return `<div class="sa" title="${esc(a[1])}"><h4>${a[0]}</h4>${P.map((r,i)=>`<div class="b${vs[i]!=null&&vs[i]===t?' lead':''}" ${col(i)}><div class="t"><i style="width:${(vs[i]??0)*10}%"></i></div><span>${vs[i]==null?'–':vs[i].toFixed(1)}</span></div>`).join('')}</div>`}).join('')}</div></div></section>`;
+ // especificações
+ const rows=[['Level',r=>esc(r.level)+est(r,'level')],['Play style',r=>esc(r.style||'—')+est(r,'style')],['Shape',r=>esc(r.shape)+est(r,'shape')],['Balance',r=>esc(r.balance)+est(r,'balance')],['Weight',r=>wt(r)+est(r,'weight'),r=>r.weightMin,'min'],
+ ['Feel',r=>esc(r.feel||'—')+est(r,'feel')],['Faces',r=>esc(r.src.faces?r.faces:r.facesRaw||r.faces)+est(r,'faces')],['Core',r=>esc(r.src.core?r.core:r.coreRaw||r.core)+est(r,'core')],['Surface',r=>esc(r.src.surface?r.surface:r.surfaceRaw||r.surface)+est(r,'surface')],['Frame',r=>esc(r.frame)+est(r,'frame')],
+ ['Discount',r=>r.rrp>r.price?Math.round((1-r.price/r.rrp)*100)+'%':'—',r=>(r.rrp-r.price)/r.rrp,'max'],['Collection',r=>r.year||'—',r=>+r.year||0,'max'],['Stock',r=>r.available?'In stock':'Out of stock']];
+ h+=`<section class="csec"><h3>Specs <small>✓ = best in the row</small></h3>${rows.map(([lab,f,val,best])=>{let b=null;if(val){const vs=P.map(val).filter(v=>v!=null&&!isNaN(v));if(vs.length){const t=best==='min'?Math.min(...vs):Math.max(...vs);if(vs.some(v=>v!==t))b=t}}
+  return `<div class="cgrid srow" ${G}><div class="sl">${lab}</div>${P.map((r,i)=>`<div class="sv${b!=null&&val(r)===b?' win':''}" ${col(i)}>${f(r)}</div>`).join('')}</div>`}).join('')}</section>`;
+ $('cmp').innerHTML=h;
+ $('cleg').style.setProperty('--n',n);$('cleg').innerHTML='<em class="sp0"></em>'+P.map((r,i)=>`<span ${col(i)}><i></i><b>${esc(sn(r))}</b></span>`).join('');$('cleg').classList.remove('on');
+ $('dlg').showModal();$('dlg').scrollTop=0;
+ window.__io&&window.__io.disconnect();window.__io=new IntersectionObserver(([e])=>$('cleg').classList.toggle('on',!e.isIntersecting),{root:$('dlg'),threshold:0});window.__io.observe($('cpl'));
+ drawRadar(P)}
 
 const IMGFILE={rackets:'/images.js',shoes:'/images-shoes.js',bags:'/images-bags.js'},LOADED={};
 function loadImgs(c){if(LOADED[c]||(window.__meta&&window.__meta.localImages))return;LOADED[c]=1;const sc=document.createElement('script');sc.src=IMGFILE[c];sc.onload=()=>{render();if(c==='rackets')hero()};sc.onerror=()=>sc.remove();document.body.appendChild(sc)}
