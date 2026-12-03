@@ -237,7 +237,7 @@ def card(y):
             f'<span class="b"><span class="brand">{E(y["brand"])}</span><strong>{E(y["name"])}</strong><em>{eur(y["priceCode"])}</em></span></a>')
 
 
-def page(x, kind, hist, pool, avg):
+def page(x, kind, hist, pool, avg, gone=False):
     pth = path_of(x)
     name = x['name']
     off = round((1 - x['price'] / x['rrp']) * 100) if x['rrp'] > x['price'] else 0
@@ -252,15 +252,18 @@ def page(x, kind, hist, pool, avg):
         facts = [x.get('sub')]
     desc = (f'{name} for {eur(x["priceCode"])} with code {CODE}' + (f' ({off}% off the shop RRP)' if off else '') +
             '. ' + ('Specs, scores, ' if kind == 'rackets' else '') + 'price history and similar ' + {'rackets': 'rackets', 'shoes': 'shoes', 'bags': 'bags'}[kind] + ', updated every day.')
-    low = x.get('isLow')
+    low = x.get('isLow') and not gone
     badges = ''.join([
-        '<span class="bd ok">In stock</span>' if x['available'] else '<span class="bd no">Out of stock</span>',
+        '<span class="bd no">No longer sold at PadelPROShop</span>' if gone else '<span class="bd ok">In stock</span>' if x['available'] else '<span class="bd no">Out of stock</span>',
         '<span class="bd low">Lowest price in 30 days</span>' if low else '',
         f'<span class="bd">{E(PROMO_NAME)} deal</span>' if x.get('promo') and PROMO_NAME else '',
     ])
     sims = similar(x, pool)
     lst_name, lst_href = LIST[kind]
-    qa = [(f'Does code {CODE} work on the {name}?', f'Yes. {CODE} takes an extra 10% off at PadelPROShop on every product, sale items included. With the code the {noun} costs {eur(x["priceCode"])} today.'),
+    if gone:
+        x = dict(x, available=False)
+    qa = [(f'Is the {name} still available?', f'No. It is no longer sold at PadelPROShop. Below are similar {kind} in stock, and code {CODE} takes 10% off all of them.')] if gone else []
+    qa += [(f'Does code {CODE} work on the {name}?', f'Yes. {CODE} takes an extra 10% off at PadelPROShop on every product, sale items included. With the code the {noun} costs {eur(x["priceCode"])} today.'),
           (f'Is this the lowest price for the {name}?', f'We check the price every morning. The lowest price with the code since we started tracking is {eur(min([code_price(p) for p in hist.values()] or [x["priceCode"]]))}.')]
     ld = [{'@context': 'https://schema.org', '@type': 'Product', 'name': name, 'image': img_abs, 'sku': str(x['id']),
            'brand': {'@type': 'Brand', 'name': x['brand']}, 'url': f'{URL}/{pth}',
@@ -275,7 +278,7 @@ def page(x, kind, hist, pool, avg):
               {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}]
     specs = specs_racket(x) if kind == 'rackets' else specs_other(x)
     score = f'<section class="box"><h2>Where it stands out</h2>{score_block(x, avg)}</section>' if kind == 'rackets' else ''
-    sim = f'<section><h2>Similar {lst_name.lower().replace("padel ", "")} to compare</h2><div class="sim">{"".join(card(y) for y in sims)}</div></section>' if sims else ''
+    sim = f'<section id="similar"><h2>{'In stock now: ' if gone else ''}Similar {lst_name.lower().replace("padel ", "")} to compare</h2><div class="sim">{"".join(card(y) for y in sims)}</div></section>' if sims else ''
     more = {'rackets': 'Compare all padel rackets by price, level, shape and weight →', 'shoes': 'See all padel shoes in your size →', 'bags': 'See all padel bags →'}[kind]
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -284,12 +287,12 @@ def page(x, kind, hist, pool, avg):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{URL}/{pth}">
+<link rel="canonical" href="{URL}/{pth}">{'<meta name="robots" content="noindex,follow">' if gone else ''}
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{URL}/{pth}"><meta property="og:type" content="product"><meta property="og:image" content="{E(img_abs)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23d4f24a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(ld[1:] if gone else ld, ensure_ascii=False)}</script>
 </head>
 <body>
 <div class="strip"><b>Use code {CODE} · 10% OFF</b> everything at PadelPROShop</div>
@@ -302,11 +305,11 @@ def page(x, kind, hist, pool, avg):
   <div class="box">
     <span class="brand">{E(x['brand'])}</span>
     <div class="price"><b>{eur(x['priceCode'])}</b>{f"<s>{eur(x['rrp'])}</s>" if x['rrp'] > x['priceCode'] else ''}</div>
-    <span class="with">with our discount code, applied automatically</span>
+    <span class="with">{f"last price seen on {datetime.date.fromisoformat(x['lastSeen']).strftime('%-d %B %Y')}, with our code" if gone else 'with our discount code, applied automatically'}</span>
     <div class="badges">{badges}</div>
-    <a class="btn" href="{E(x['buy'])}" target="_blank" rel="noopener">Buy now at PadelPROShop</a>
+    {'<a class="btn" href="#similar">See similar ' + {'rackets': 'rackets', 'shoes': 'shoes', 'bags': 'bags'}[kind] + ' in stock</a>' if gone else f'<a class="btn" href="{E(x["buy"])}" target="_blank" rel="noopener">Buy now at PadelPROShop</a>'}
     <div class="cpn"><div><b>{CODE}</b><br><span>10% off everything, sale items included</span></div><button type="button" id="cp">Copy code</button></div>
-    <ul class="facts">{''.join(f'<li>{E(f)}</li>' for f in facts if f)}<li>Shop price today {eur(x['price'])} · you pay {eur(x['priceCode'])} with the code</li></ul>
+    <ul class="facts">{''.join(f'<li>{E(f)}</li>' for f in facts if f)}{'<li>This product is no longer in the PadelPROShop catalogue. Code ' + CODE + ' still takes 10% off the alternatives below.</li>' if gone else f"<li>Shop price today {eur(x['price'])} · you pay {eur(x['priceCode'])} with the code</li>"}</ul>
   </div>
 </div>
 <section class="box"><h2>Price history</h2>{chart(hist, x)}</section>
@@ -351,6 +354,18 @@ def build(cat):
             ds = sorted(h)
             if len(ds) < 2 or ds[-1] != today or h[ds[-1]] != h[ds[-2]]:
                 changed.append(pth)  # novo ou preço mudou hoje
+    # produtos que saíram da loja: página mantida (noindex), fora do sitemap
+    import arquivo
+    kinds = {'shoes': 'shoes', 'bags': 'bags'}
+    gone = 0
+    for x in arquivo.gone(cat):
+        kind = kinds.get(x.get('cat'), 'rackets')
+        pool = R if kind == 'rackets' else [p for p in prods if p['cat'] == x['cat']]
+        if os.path.exists(P('site', 'img', f"{x['id']}.webp")): x['imgLocal'] = f"/img/{x['id']}.webp"
+        out = P('site', path_of(x)); os.makedirs(out, exist_ok=True)
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page(x, kind, hist.get(str(x['id']), {}), pool, avg.get(x.get('level'), avg[None]), gone=True))
+        gone += 1
+    print('páginas de produtos retirados', gone)
     return paths, changed
 
 

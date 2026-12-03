@@ -20,6 +20,8 @@ def main():
         h[today.isoformat()] = x['price']
     cut = (today - datetime.timedelta(days=KEEP)).isoformat()
     live = {str(x['id']) for x in items}
+    ap = P('dados', 'arquivo.json')
+    if os.path.exists(ap): live |= set(json.load(open(ap, encoding='utf-8')))  # produtos que saíram da loja mantêm o histórico
     hist = {k: {d: p for d, p in v.items() if d >= cut} for k, v in hist.items() if k in live}
     json.dump(hist, open(path, 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True)
     c30 = (today - datetime.timedelta(days=30)).isoformat()

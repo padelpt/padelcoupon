@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -28,12 +29,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - name: Vigiar promoções da loja
+        run: python scripts/vigia.py
       - name: Descarregar o catálogo da loja
         run: python scripts/fetch.py
       - name: Normalizar raquetes
         run: python scripts/normalizar.py
       - name: Sapatilhas e sacos
         run: python scripts/outros.py
+      - name: Arquivo de produtos
+        run: python scripts/arquivo.py
       - name: Histórico de preços
         run: python scripts/historico.py
       - name: Fotos
@@ -47,6 +52,14 @@ jobs:
           git add dados site
           git diff --cached --quiet || git commit -m "Atualização diária $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+      - name: Avisar no GitHub se houver novidades nas promoções
+        if: hashFiles('dados/alertas.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s dados/alertas.md ]; then
+            gh issue create --title "Promoções PadelPROShop: novidade $(date -u +%F)" --body-file dados/alertas.md || true
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

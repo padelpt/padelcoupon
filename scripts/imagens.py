@@ -34,6 +34,8 @@ def main():
     with ThreadPoolExecutor(8) as ex:
         ok = dict(ex.map(fetch, items))
     keep = {f'{i}.webp' for i, _ in items}
+    ap = P('dados', 'arquivo.json')
+    if os.path.exists(ap): keep |= {f'{i}.webp' for i in json.load(open(ap, encoding='utf-8'))}
     for f in os.listdir(P('site', 'img')):
         if f not in keep: os.remove(P('site', 'img', f))
     for x in cat['rackets'] + cat.get('products', []):
