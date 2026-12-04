@@ -183,7 +183,18 @@ table.t{border-collapse:collapse;width:100%;font-size:14px;background:#fff;borde
 '''
 
 
+CSS_EXTRA = ''
+
+
+def fit(title, desc):
+    t = title.replace(' | padelcoupon', '')
+    title = t + ' | padelcoupon' if len(t) <= 48 else t
+    if len(desc) > 158: desc = desc[:157].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    return title, desc
+
+
 def shell(path, title, desc, h1, body, ld, crumbs):
+    title, desc = fit(title, desc)
     bc = ' › '.join(f'<a href="{h}">{E(n)}</a>' for n, h in crumbs) + f' › {E(h1)}'
     ld = ld + [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': URL + h} for i, (n, h) in enumerate(crumbs + [(h1, '/' + path)])]}]
@@ -196,10 +207,10 @@ def shell(path, title, desc, h1, body, ld, crumbs):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{URL}/{path}">
-<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{URL}/{path}"><meta property="og:type" content="article">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{URL}/{path}"><meta property="og:type" content="article"><meta property="og:image" content="{URL}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23d4f24a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS}{CSS_EXTRA}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -447,6 +458,7 @@ def choose_guide(R):
                      'author': {'@type': 'Organization', 'name': 'padelcoupon'}, 'publisher': {'@type': 'Organization', 'name': 'padelcoupon'}}, faq_ld(qa)])
 
 
+BRANDS = []  # preenchido por paginas.py a partir de marcas.brands
 GUIDE_LINKS = [
     ('best-padel-rackets/', 'Best padel rackets', 'One winner per category: overall, value, control, power, level, comfort and spin'),
     ('how-to-choose-a-padel-racket/', 'How to choose a padel racket', 'Level, shape, balance, weight and feel explained simply'),
@@ -469,6 +481,7 @@ def hub():
     yr = season()
     body = ('<p class="lede">Buying guides for padel rackets, shoes and bags. Every list is rebuilt each morning from what is in stock at PadelPROShop, with our 10% code already applied.</p>'
             f'{COUPON}<h2>Buying guides</h2><div class="gl">' + ''.join(f'<a href="/{p}"><b>{E(t)}</b><span>{E(d)}</span></a>' for p, t, d in GUIDE_LINKS) + '</div>'
+            '<section><h2>Rackets by brand</h2><div class="gl">' + ''.join(f'<a href="/{p}"><b>{E(b)} padel rackets</b></a>' for b, p in BRANDS) + '</div></section>'
             '<section><h2>Top 10 lists</h2><div class="gl">' + ''.join(f'<a href="/{p}"><b>{E(t)}</b><span>Best sellers in stock today</span></a>' for p, t in RANK_LINKS) + '</div></section>')
     return dict(path='guides/', title=f'Padel Buying Guides {yr}: Rackets, Shoes & Bags | padelcoupon',
                 desc='Padel buying guides: best rackets by category, how to choose a racket, rackets for women, tennis elbow and spin, plus shoes and bags. Updated daily.',

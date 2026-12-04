@@ -280,6 +280,7 @@ def page(x, kind, hist, pool, avg, gone=False):
     score = f'<section class="box"><h2>Where it stands out</h2>{score_block(x, avg)}</section>' if kind == 'rackets' else ''
     sim = f'<section id="similar"><h2>{'In stock now: ' if gone else ''}Similar {lst_name.lower().replace("padel ", "")} to compare</h2><div class="sim">{"".join(card(y) for y in sims)}</div></section>' if sims else ''
     more = {'rackets': 'Compare all padel rackets by price, level, shape and weight →', 'shoes': 'See all padel shoes in your size →', 'bags': 'See all padel bags →'}[kind]
+    if len(title) > 62: title = title.replace(' | padelcoupon', '')
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>

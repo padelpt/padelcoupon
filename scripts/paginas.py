@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import codigo
 import produtos
 import guias
+import marcas
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(BASE, *a)
@@ -86,15 +87,15 @@ def pages(cat):
     n_b = sum(p['available'] for p in prods if p['cat'] == 'bags')
     month = datetime.date.today().strftime('%B %Y')
     ranks = [dict(path=f"{rk['slug']}/", cat='rackets',
-                  title=f"{(rk.get('h') or 'Best padel rackets ' + rk['name']).title().replace('For ', 'for ').replace('Under ', 'under ')} ({month}) + 10% Code | padelcoupon",
+                  title=f"{(rk.get('h') or 'Best padel rackets ' + rk['name']).title().replace('For ', 'for ').replace('Under ', 'under ')} ({month}) + 10% Code",
                   desc=f"The best-selling padel rackets {rk['name']} right now, with specs, scores and today's prices including our 10% discount code PADELPT.",
                   h1=rk.get('h') or f"Best padel rackets {rk['name']}",
                   lede=f"{rk['lead']}|| Compare them side by side and save money with our discount code.",
                   intro=toplist(cat, rk, month), preset=rk['preset'], slug=rk['slug']) for rk in RANKINGS]
     return [
         dict(path='', cat='rackets',
-             title='PadelPROShop Discount Code PADELPT – 10% Off | Compare Padel Rackets',
-             desc=f'PadelPROShop discount code PADELPT: 10% off everything, sale items included. Compare {n_r} padel rackets in stock by price, level, shape and weight.',
+             title='Compare Padel Rackets & Prices – 10% Off at PadelPROShop',
+             desc=f'Compare {n_r} padel rackets in stock by price, level, shape and weight, with specs, scores and price history. Prices include 10% off with code PADELPT.',
              h1='Find your racket|and save money',
              lede='Compare rackets, see today\'s real discounts and pay less with our code.|| You\'ll also find the best deals on padel shoes and bags.',
              intro=''),
@@ -111,7 +112,7 @@ def pages(cat):
              lede='Racket bags and backpacks from the best padel brands, with an extra 10% off.|| Sale prices are updated every morning and code PADELPT is applied at checkout.',
              intro=intro('Padel bags', f'{n_b} bags in stock. Filter by racket bag, backpack or bag and by brand; prices already include the 10% PADELPT discount.')),
         dict(path='padelproshop-discount-code/', cat='rackets',
-             title='PadelPROShop Discount Code 2026: PADELPT – 10% Off Everything',
+             title=f"PadelPROShop Discount Code ({month}): PADELPT – 10% Off",
              desc='Working PadelPROShop discount code: PADELPT gives 10% off everything, including sale items and Cyber Week deals. How to use it, plus today\'s best padel deals.',
              h1='PadelPROShop discount code: PADELPT',
              lede='The code works on every product, including items already on sale.|| Use any Buy now button below and it is applied automatically, or type PADELPT at checkout.',
@@ -119,10 +120,57 @@ def pages(cat):
     ] + ranks
 
 
+SITELD = ('<script type="application/ld+json">' + json.dumps([
+    {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'padelcoupon', 'url': URL + '/'},
+    {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'padelcoupon', 'url': URL + '/', 'logo': URL + '/logo.png'}]) + '</script>')
+BRANDLINKS = ''
+
+
+def og_images():
+    """Imagem de partilha (1200x630) e logótipo, gerados uma vez."""
+    from PIL import Image, ImageDraw, ImageFont
+    def font(sz, bold=True):
+        for f in ['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']:
+            if os.path.exists(f): return ImageFont.truetype(f, sz)
+        return ImageFont.load_default(sz)
+    im = Image.new('RGB', (1200, 630), '#0f1b2d'); d = ImageDraw.Draw(im)
+    d.ellipse((960, -120, 1360, 280), fill='#d4f24a')
+    d.text((80, 90), 'padel', font=font(64), fill='white'); w = d.textlength('padel', font=font(64)); d.text((80 + w, 90), 'coupon', font=font(64), fill='#d4f24a')
+    d.text((80, 210), 'Compare padel rackets,', font=font(56), fill='white'); d.text((80, 280), 'shoes and bags', font=font(56), fill='white')
+    d.rounded_rectangle((80, 410, 700, 520), 22, fill='#d4f24a'); d.text((112, 432), CODE_TXT, font=font(54), fill='#0f1b2d')
+    d.text((740, 440), 'at PadelPROShop', font=font(40, False), fill='#c9d3e2')
+    im.save(P('site', 'og.png'), optimize=True)
+    lg = Image.new('RGB', (512, 512), '#0f1b2d'); d = ImageDraw.Draw(lg); d.ellipse((96, 96, 416, 416), fill='#d4f24a'); d.text((180, 190), 'pc', font=font(130), fill='#0f1b2d')
+    lg.save(P('site', 'logo.png'), optimize=True)
+
+
+CODE_TXT = f'{produtos.CODE} · 10% OFF'
+
+
+def slim_catalog():
+    """catalog.js para o browser sem campos que se reconstroem (url, link de compra, fotos): ~metade do tamanho."""
+    cat = json.load(open(P('site', 'catalog.json'), encoding='utf-8'))
+    cat['meta']['code'] = produtos.CODE
+    for x in cat['rackets'] + cat.get('products', []):
+        u = x.get('url') or ''
+        if '/en/products/' in u:
+            x['h'] = u.split('/en/products/')[1].split('?')[0]
+            x.pop('url', None); x.pop('buy', None)
+        if x.get('imgLocal') == f"/img/{x['id']}.webp":
+            x['il'] = 1; x.pop('imgLocal', None); x.pop('img', None)
+    payload = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
+    open(P('site', 'catalog.js'), 'w', encoding='utf-8').write('window.CATALOG=' + payload + ';')
+    return len(payload) // 1024
+
+
 def main():
+    global BRANDLINKS
     preview = '--preview' in sys.argv
     tpl = open(P('templates', 'index.html'), encoding='utf-8').read()
     cat = json.load(open(P('site', 'catalog.json'), encoding='utf-8'))
+    bl = marcas.brands(cat)
+    guias.BRANDS = [(b, marcas.path(b)) for b in bl]
+    BRANDLINKS = ''.join(f'<a href="/{marcas.path(b)}">{html.escape(b)}</a>' for b in bl) + '<a href="/padel-racket-brands/">All brands</a>'
     for pg in pages(cat):
         if preview and pg['path']: continue
         root = '' if preview else '/'
@@ -135,6 +183,7 @@ def main():
             'HREF_shoes': '#shoes' if preview else '/padel-shoes/', 'HREF_bags': '#bags' if preview else '/padel-bags/',
             'HREF_code': '#code' if preview else '/padelproshop-discount-code/',
             'HEADEXTRA': codigo.hreflangs() if pg['path'] == codigo.EN_PATH and not preview else '',
+            'SITELD': SITELD if pg['path'] == '' and not preview else '', 'BRANDLINKS': BRANDLINKS,
             'PRESET': html.escape(json.dumps(pg.get('preset') or {})), 'RANKLINKS': ranklinks(pg.get('slug', '')),
         }
         out = tpl
@@ -146,6 +195,10 @@ def main():
         extra = codigo.build(cat)
         prod, changed = produtos.build(cat)
         extra += guias.build(cat)
+        mp, _ = marcas.build(cat)
+        extra += mp
+        og_images()
+        print('catalog.js', slim_catalog(), 'KB')
         today = datetime.date.today().isoformat()
         core = [pg['path'] for pg in pages(cat)] + extra
         urls = ''.join(f'<url><loc>{URL}/{p}</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq></url>' for p in core + prod)
