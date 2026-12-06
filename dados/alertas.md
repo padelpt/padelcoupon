@@ -1,0 +1,1 @@
+**Cyber Week acaba hoje (2026-12-06)** segundo a loja. Amanhã o site deixa de mostrar a campanha, a não ser que a loja prolongue.
