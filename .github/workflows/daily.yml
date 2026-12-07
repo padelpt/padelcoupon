@@ -3,6 +3,7 @@ name: Atualização diária
 on:
   schedule:
     - cron: '17 5 * * *'   # todos os dias às 05:17 UTC (5:17 em Lisboa no inverno, 6:17 no verão)
+    - cron: '47 8 * * *'   # 08:47 UTC: preços frescos e oferta do dia no Telegram (~9h em Lisboa no inverno)
   workflow_dispatch:        # permite correr à mão em Actions > Atualização diária > Run workflow
   push:
     branches: [main]
@@ -30,6 +31,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - name: Vigiar promoções da loja
+        if: github.event.schedule != '47 8 * * *'
         run: python scripts/vigia.py
       - name: Descarregar o catálogo da loja
         run: python scripts/fetch.py
@@ -45,6 +47,12 @@ jobs:
         run: python scripts/imagens.py
       - name: Páginas
         run: python scripts/paginas.py
+      - name: Oferta do dia no Telegram
+        if: github.event.schedule == '47 8 * * *'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python scripts/telegram_oferta.py
       - name: Guardar dados e fotos no repositório
         run: |
           git config user.name "padelcoupon-bot"
@@ -53,7 +61,7 @@ jobs:
           git diff --cached --quiet || git commit -m "Atualização diária $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
       - name: Avisar no GitHub se houver novidades nas promoções
-        if: hashFiles('dados/alertas.md') != ''
+        if: hashFiles('dados/alertas.md') != '' && github.event.schedule != '47 8 * * *'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
