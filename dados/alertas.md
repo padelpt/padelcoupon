@@ -1,1 +1,1 @@
-**Cyber Week acaba hoje (2026-12-06)** segundo a loja. Amanhã o site deixa de mostrar a campanha, a não ser que a loja prolongue.
+**Cyber Week devia ter acabado a 2026-12-06, mas a coleção da loja ainda tem 183 raquetes.** Pode ter sido prolongada sem mudar a data. Confirmar em https://padelproshop.com/en/collections/cyber-week
