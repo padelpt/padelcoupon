@@ -1,7 +1,8 @@
 """Oferta do dia no Telegram (@padelpt, tópico PadelProShop).
 
-Corre no fluxo diário logo depois de o catálogo ser atualizado, por isso os
-preços publicados são os da loja nesse momento.
+Corre no fluxo diário às ~11h e ~21h (hora de Lisboa), logo depois de o
+catálogo ser atualizado, por isso os preços publicados são os da loja nesse
+momento. Cada publicação é uma raquete diferente.
 
 Escolhe uma raquete em stock, entre as mais vendidas, com pelo menos 20% de
 desconto (mais pontos se estiver no preço mais baixo dos 30 dias) e que não
@@ -10,11 +11,12 @@ código PADELPT.
 
   - Token: segredo TELEGRAM_BOT_TOKEN do repositório (sem ele, não faz nada).
   - Histórico e escolhas manuais: dados/ofertas.json
-      "escolhas": {"2026-12-24": 10558292885809}   (id em site/catalog.json)
+      "escolhas": {"2026-12-24 manha": 10558292885809}   (manha ou noite; id em site/catalog.json)
 
 Uso: python scripts/telegram_oferta.py [--seco]
 """
 import datetime, hashlib, html, json, os, sys, urllib.parse
+from zoneinfo import ZoneInfo
 import requests
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,9 +49,9 @@ def desconto(r):
     return 1 - r['price'] / r['rrp'] if r.get('rrp') and r.get('price') else 0
 
 
-def escolher(raquetes, estado, hoje):
+def escolher(raquetes, estado, hoje, turno):
     por_id = {r['id']: r for r in raquetes}
-    manual = (estado.get('escolhas') or {}).get(hoje.isoformat())
+    manual = (estado.get('escolhas') or {}).get(f'{hoje.isoformat()} {turno}')
     if manual and por_id.get(int(manual), {}).get('available'):
         return por_id[int(manual)]
 
@@ -67,7 +69,7 @@ def escolher(raquetes, estado, hoje):
         return p + (15 if r.get('isLow') else 0)
 
     melhores = sorted(cand, key=pontos, reverse=True)[:8]
-    semente = int(hashlib.md5(hoje.isoformat().encode()).hexdigest(), 16)
+    semente = int(hashlib.md5(f'{hoje.isoformat()} {turno}'.encode()).hexdigest(), 16)
     return melhores[semente % len(melhores)]
 
 
@@ -81,12 +83,13 @@ def link_compra(r):
     return f'https://padelproshop.com/discount/{CODIGO}?redirect={caminho}'
 
 
-def mensagem(r):
+def mensagem(r, turno='manha'):
     final = round(r['price'] * (1 - DESCONTO), 2)
     poupas = r['rrp'] - final
     detalhes = [x for x in (NIVEL.get(r.get('level')), FORMA.get(r.get('shape')),
                 f"{r['weightMin']}–{r['weightMax']} g" if r.get('weightMin') and r.get('weightMax') else None) if x]
-    linhas = ['🔥 <b>OFERTA DO DIA</b>', '', f"🎾 <b>{html.escape(r['name'])}</b>"]
+    titulo = '🔥 <b>OFERTA DO DIA</b>' if turno == 'manha' else '🌙 <b>OFERTA DA NOITE</b>'
+    linhas = [titulo, '', f"🎾 <b>{html.escape(r['name'])}</b>"]
     if detalhes:
         linhas.append(' · '.join(detalhes))
     linhas += ['', f"💶 <s>{euros(r['rrp'])}</s> → {euros(r['price'])} na loja",
@@ -111,29 +114,31 @@ def main():
     if not seco and not token:
         print('Sem TELEGRAM_BOT_TOKEN: a oferta do dia não é publicada.')
         return
-    hoje = datetime.date.today()
+    agora = datetime.datetime.now(ZoneInfo('Europe/Lisbon'))
+    hoje, turno = agora.date(), ('manha' if agora.hour < 16 else 'noite')
     estado = ler_estado()
-    if not seco and any(p['data'] == hoje.isoformat() for p in estado['publicadas']):
-        print('A oferta de hoje já foi publicada.')
+    if not seco and any(p['data'] == hoje.isoformat() and p.get('turno', 'manha') == turno
+                        for p in estado['publicadas']):
+        print(f'A oferta de hoje ({turno}) já foi publicada.')
         return
 
     catalogo = json.load(open(P('site', 'catalog.json'), encoding='utf-8'))
-    r = escolher(catalogo.get('rackets', []), estado, hoje)
+    r = escolher(catalogo.get('rackets', []), estado, hoje, turno)
     if not r:
         print('Nenhuma raquete cumpre os critérios hoje.')
         return
     if seco:
-        print(mensagem(r))
+        print(mensagem(r, turno))
         return
 
     base = {'chat_id': CHAT_ID, 'message_thread_id': TOPICO, 'parse_mode': 'HTML'}
     try:
-        resp = telegram(token, 'sendPhoto', {**base, 'photo': r['img'], 'caption': mensagem(r)})
+        resp = telegram(token, 'sendPhoto', {**base, 'photo': r['img'], 'caption': mensagem(r, turno)})
     except Exception as e:
         print(f'sendPhoto falhou ({e}); a enviar só texto')
-        resp = telegram(token, 'sendMessage', {**base, 'text': mensagem(r)})
+        resp = telegram(token, 'sendMessage', {**base, 'text': mensagem(r, turno)})
 
-    estado['publicadas'].append({'data': hoje.isoformat(), 'id': r['id'], 'nome': r['name'],
+    estado['publicadas'].append({'data': hoje.isoformat(), 'turno': turno, 'id': r['id'], 'nome': r['name'],
                                  'preco': r['price'], 'mensagem': resp['result'].get('message_id')})
     estado['publicadas'] = estado['publicadas'][-200:]
     gravar_estado(estado)

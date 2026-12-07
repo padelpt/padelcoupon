@@ -3,7 +3,8 @@ name: Atualização diária
 on:
   schedule:
     - cron: '17 5 * * *'   # todos os dias às 05:17 UTC (5:17 em Lisboa no inverno, 6:17 no verão)
-    - cron: '47 8 * * *'   # 08:47 UTC: preços frescos e oferta do dia no Telegram (~9h em Lisboa no inverno)
+    - cron: '47 10 * * *'  # 10:47 UTC: preços frescos e oferta no Telegram (~11h em Lisboa no inverno, ~12h no verão)
+    - cron: '47 20 * * *'  # 20:47 UTC: preços frescos e oferta no Telegram (~21h em Lisboa no inverno, ~22h no verão)
   workflow_dispatch:        # permite correr à mão em Actions > Atualização diária > Run workflow
   push:
     branches: [main]
@@ -31,7 +32,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - name: Vigiar promoções da loja
-        if: github.event.schedule != '47 8 * * *'
+        if: github.event_name != 'schedule' || github.event.schedule == '17 5 * * *'
         run: python scripts/vigia.py
       - name: Descarregar o catálogo da loja
         run: python scripts/fetch.py
@@ -48,7 +49,7 @@ jobs:
       - name: Páginas
         run: python scripts/paginas.py
       - name: Oferta do dia no Telegram
-        if: github.event.schedule == '47 8 * * *'
+        if: (github.event.schedule == '47 10 * * *' || github.event.schedule == '47 20 * * *' || contains(github.event.head_commit.message, '[publicar-oferta]'))
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -61,7 +62,7 @@ jobs:
           git diff --cached --quiet || git commit -m "Atualização diária $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
       - name: Avisar no GitHub se houver novidades nas promoções
-        if: hashFiles('dados/alertas.md') != '' && github.event.schedule != '47 8 * * *'
+        if: hashFiles('dados/alertas.md') != '' && (github.event_name != 'schedule' || github.event.schedule == '17 5 * * *')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
