@@ -53,6 +53,7 @@ jobs:
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_JOAO_CHAT_ID: ${{ secrets.TELEGRAM_JOAO_CHAT_ID }}
         run: python scripts/telegram_oferta.py
       - name: Guardar dados e fotos no repositório
         run: |

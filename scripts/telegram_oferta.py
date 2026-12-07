@@ -101,6 +101,44 @@ def mensagem(r, turno='manha'):
     return '\n'.join(linhas)
 
 
+def mensagem_instagram(r, turno='manha'):
+    """Mesma oferta, em texto simples para colar no canal do Instagram
+    (sem negrito, sem riscado e com o link por extenso)."""
+    final = round(r['price'] * (1 - DESCONTO), 2)
+    poupas = r['rrp'] - final
+    detalhes = [x for x in (NIVEL.get(r.get('level')), FORMA.get(r.get('shape')),
+                f"{r['weightMin']}–{r['weightMax']} g" if r.get('weightMin') and r.get('weightMax') else None) if x]
+    titulo = '🔥 OFERTA DO DIA' if turno == 'manha' else '🌙 OFERTA DA NOITE'
+    linhas = [titulo, '', f"🎾 {r['name']}"]
+    if detalhes:
+        linhas.append(' · '.join(detalhes))
+    linhas += ['', f"💶 Antes {euros(r['rrp'])} → agora {euros(r['price'])} na loja",
+               f'🎟️ Com o código {CODIGO}: {euros(final)}',
+               f"💰 Poupas {euros(poupas)} ({round(100 * poupas / r['rrp'])}%)"]
+    if r.get('isLow'):
+        linhas.append('📉 O preço mais baixo dos últimos 30 dias')
+    linhas += ['', f'👉 Compra aqui, o link já aplica o código {CODIGO}:', link_compra(r)]
+    return '\n'.join(linhas)
+
+
+def enviar_instagram(token, r, turno):
+    """Envia a versão para o Instagram em privado ao João (segredo TELEGRAM_JOAO_CHAT_ID)
+    e guarda-a em dados/instagram.txt."""
+    texto = mensagem_instagram(r, turno)
+    open(P('dados', 'instagram.txt'), 'w', encoding='utf-8').write(texto + '\n')
+    chat = os.environ.get('TELEGRAM_JOAO_CHAT_ID', '').strip()
+    if not chat:
+        print('Sem TELEGRAM_JOAO_CHAT_ID: versão para o Instagram só guardada em dados/instagram.txt')
+        return
+    try:
+        telegram(token, 'sendPhoto', {'chat_id': chat, 'photo': r['img'],
+                                      'caption': '📸 Foto para o canal do Instagram'})
+    except Exception as e:
+        print(f'Foto para o Instagram falhou ({e})')
+    telegram(token, 'sendMessage', {'chat_id': chat, 'text': texto, 'disable_web_page_preview': 'true'})
+    print('Versão para o Instagram enviada em privado.')
+
+
 def telegram(token, metodo, campos):
     resp = requests.post(f'https://api.telegram.org/bot{token}/{metodo}', data=campos, timeout=30).json()
     if not resp.get('ok'):
@@ -129,6 +167,7 @@ def main():
         return
     if seco:
         print(mensagem(r, turno))
+        print('\n--- Instagram ---\n' + mensagem_instagram(r, turno))
         return
 
     base = {'chat_id': CHAT_ID, 'message_thread_id': TOPICO, 'parse_mode': 'HTML'}
@@ -143,6 +182,10 @@ def main():
     estado['publicadas'] = estado['publicadas'][-200:]
     gravar_estado(estado)
     print(f"Publicada: {r['name']} a {euros(r['price'])}")
+    try:
+        enviar_instagram(token, r, turno)
+    except Exception as e:
+        print(f'Versão para o Instagram falhou ({e})')
 
 
 if __name__ == '__main__':
