@@ -157,12 +157,20 @@ def enviar_instagram(token, r, turno):
         print('Sem TELEGRAM_JOAO_CHAT_ID: versão para o Instagram só guardada em dados/instagram.txt')
         return
     try:
-        telegram(token, 'sendPhoto', {'chat_id': chat, 'photo': r['img'],
+        telegram(token, 'sendPhoto', {'chat_id': chat, 'photo': foto(r),
                                       'caption': '📸 Foto para o canal do Instagram'})
     except Exception as e:
         print(f'Foto para o Instagram falhou ({e})')
     telegram(token, 'sendMessage', {'chat_id': chat, 'text': texto, 'disable_web_page_preview': 'true'})
     print('Versão para o Instagram enviada em privado.')
+
+
+def foto(r):
+    """O Telegram não aceita WebP por link: pede ao CDN da Shopify a foto em JPG."""
+    url = r['img']
+    if 'cdn.shopify.com' in url:
+        url += ('&' if '?' in url else '?') + 'width=1000&format=jpg'
+    return url
 
 
 def telegram(token, metodo, campos):
@@ -198,7 +206,7 @@ def main():
 
     base = {'chat_id': CHAT_ID, 'message_thread_id': TOPICO, 'parse_mode': 'HTML'}
     try:
-        resp = telegram(token, 'sendPhoto', {**base, 'photo': r['img'], 'caption': mensagem(r, turno)})
+        resp = telegram(token, 'sendPhoto', {**base, 'photo': foto(r), 'caption': mensagem(r, turno)})
     except Exception as e:
         print(f'sendPhoto falhou ({e}); a enviar só texto')
         resp = telegram(token, 'sendMessage', {**base, 'text': mensagem(r, turno)})
