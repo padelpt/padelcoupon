@@ -1,4 +1,4 @@
-"""Oferta do dia no Telegram (@padelpt, tópico PadelProShop).
+"""Publicação diária no Telegram (@padelpt, tópico PadelProShop).
 
 Corre no fluxo diário às ~11h e ~21h (hora de Lisboa), logo depois de o
 catálogo ser atualizado, por isso os preços publicados são os da loja nesse
@@ -30,6 +30,14 @@ TOP_VENDIDOS = 60
 DESCONTO_MINIMO = 0.20
 SEM_REPETIR_DIAS = 21
 
+# Destaques temporários de uma marca/coleção (ex.: nova coleção adidas 2027).
+# Entre "de" e "ate": de manhã sai sempre um produto do destaque; à noite também
+# nos dias em "dia_inteiro"; nos outros dias a noite fica com uma raquete qualquer.
+DESTAQUES = [
+    {'marca': 'adidas', 'texto': '2027', 'de': '2026-12-08', 'ate': '2026-12-13',
+     'dia_inteiro': ['2026-12-08']},
+]
+
 NIVEL = {'Beginner': 'Iniciação', 'Intermediate': 'Intermédio', 'Advanced': 'Avançado', 'Professional': 'Profissional'}
 FORMA = {'Round': 'Redonda', 'Teardrop': 'Lágrima', 'Diamond': 'Diamante', 'Hybrid': 'Híbrida'}
 
@@ -57,6 +65,19 @@ def escolher(raquetes, estado, hoje, turno):
 
     limite = (hoje - datetime.timedelta(days=SEM_REPETIR_DIAS)).isoformat()
     recentes = {p['id'] for p in estado['publicadas'] if p['data'] >= limite}
+    semente = int(hashlib.md5(f'{hoje.isoformat()} {turno}'.encode()).hexdigest(), 16)
+
+    for d in DESTAQUES:
+        if not (d['de'] <= hoje.isoformat() <= d['ate']):
+            continue
+        if turno == 'noite' and hoje.isoformat() not in d.get('dia_inteiro', []):
+            continue
+        cand = [r for r in raquetes if r.get('available') and r['id'] not in recentes
+                and d['marca'] in (r.get('brand', '') + ' ' + r['name']).lower()
+                and d['texto'] in r['name']]
+        if cand:
+            cand.sort(key=lambda r: r.get('rank', 9999))
+            return cand[:8][semente % min(8, len(cand))]
     cand = [r for r in raquetes if r.get('available') and r['id'] not in recentes
             and r.get('rank', 9999) <= TOP_VENDIDOS and desconto(r) >= DESCONTO_MINIMO]
     if not cand:
@@ -69,7 +90,6 @@ def escolher(raquetes, estado, hoje, turno):
         return p + (15 if r.get('isLow') else 0)
 
     melhores = sorted(cand, key=pontos, reverse=True)[:8]
-    semente = int(hashlib.md5(f'{hoje.isoformat()} {turno}'.encode()).hexdigest(), 16)
     return melhores[semente % len(melhores)]
 
 
@@ -83,18 +103,24 @@ def link_compra(r):
     return f'https://padelproshop.com/discount/{CODIGO}?redirect={caminho}'
 
 
-def mensagem(r, turno='manha'):
+def precos(r):
     final = round(r['price'] * (1 - DESCONTO), 2)
-    poupas = r['rrp'] - final
+    antes = max(r.get('rrp') or 0, r['price'])
+    return final, antes, antes - final
+
+
+def mensagem(r, turno='manha'):
+    final, antes, poupas = precos(r)
     detalhes = [x for x in (NIVEL.get(r.get('level')), FORMA.get(r.get('shape')),
                 f"{r['weightMin']}–{r['weightMax']} g" if r.get('weightMin') and r.get('weightMax') else None) if x]
-    titulo = '🔥 <b>OFERTA DO DIA</b>' if turno == 'manha' else '🌙 <b>OFERTA DA NOITE</b>'
-    linhas = [titulo, '', f"🎾 <b>{html.escape(r['name'])}</b>"]
+    linhas = [f"🎾 <b>{html.escape(r['name'])}</b>"]
     if detalhes:
         linhas.append(' · '.join(detalhes))
-    linhas += ['', f"💶 <s>{euros(r['rrp'])}</s> → {euros(r['price'])} na loja",
+    loja = (f"💶 <s>{euros(antes)}</s> → {euros(r['price'])} na loja" if antes > r['price']
+            else f"💶 {euros(r['price'])} na loja")
+    linhas += ['', loja,
                f'🎟️ Com o código <b>{CODIGO}</b>: <b>{euros(final)}</b>',
-               f"💰 Poupas {euros(poupas)} ({round(100 * poupas / r['rrp'])}%)"]
+               f"💰 Poupas {euros(poupas)} ({round(100 * poupas / antes)}%)"]
     if r.get('isLow'):
         linhas.append('📉 O preço mais baixo dos últimos 30 dias')
     linhas += ['', f'👉 <a href="{link_compra(r)}">Comprar com {CODIGO}</a> (o link já aplica o código)']
@@ -104,17 +130,17 @@ def mensagem(r, turno='manha'):
 def mensagem_instagram(r, turno='manha'):
     """Mesma oferta, em texto simples para colar no canal do Instagram
     (sem negrito, sem riscado e com o link por extenso)."""
-    final = round(r['price'] * (1 - DESCONTO), 2)
-    poupas = r['rrp'] - final
+    final, antes, poupas = precos(r)
     detalhes = [x for x in (NIVEL.get(r.get('level')), FORMA.get(r.get('shape')),
                 f"{r['weightMin']}–{r['weightMax']} g" if r.get('weightMin') and r.get('weightMax') else None) if x]
-    titulo = '🔥 OFERTA DO DIA' if turno == 'manha' else '🌙 OFERTA DA NOITE'
-    linhas = [titulo, '', f"🎾 {r['name']}"]
+    linhas = [f"🎾 {r['name']}"]
     if detalhes:
         linhas.append(' · '.join(detalhes))
-    linhas += ['', f"💶 Antes {euros(r['rrp'])} → agora {euros(r['price'])} na loja",
+    loja = (f"💶 Antes {euros(antes)} → agora {euros(r['price'])} na loja" if antes > r['price']
+            else f"💶 {euros(r['price'])} na loja")
+    linhas += ['', loja,
                f'🎟️ Com o código {CODIGO}: {euros(final)}',
-               f"💰 Poupas {euros(poupas)} ({round(100 * poupas / r['rrp'])}%)"]
+               f"💰 Poupas {euros(poupas)} ({round(100 * poupas / antes)}%)"]
     if r.get('isLow'):
         linhas.append('📉 O preço mais baixo dos últimos 30 dias')
     linhas += ['', f'👉 Compra aqui, o link já aplica o código {CODIGO}:', link_compra(r)]
