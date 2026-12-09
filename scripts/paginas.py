@@ -210,6 +210,9 @@ def main():
         open(P('site', 'CNAME'), 'w').write(DOMAIN + '\n')
         open(P('site', '.nojekyll'), 'w').write('')
         open(P('site', INDEXNOW + '.txt'), 'w').write(INDEXNOW)  # chave IndexNow (Bing, Yandex, Seznam, Naver)
+    if not preview:
+        import analytics
+        analytics.inject()
     print('páginas geradas', 'pré-visualização' if preview else 'site')
 
 
