@@ -238,6 +238,8 @@ def card(y):
 
 
 def page(x, kind, hist, pool, avg, gone=False):
+    import analise
+    an_html, an_qa = ('', [])
     pth = path_of(x)
     name = x['name']
     off = round((1 - x['price'] / x['rrp']) * 100) if x['rrp'] > x['price'] else 0
@@ -258,11 +260,16 @@ def page(x, kind, hist, pool, avg, gone=False):
         '<span class="bd low">Lowest price in 30 days</span>' if low else '',
         f'<span class="bd">{E(PROMO_NAME)} deal</span>' if x.get('promo') and PROMO_NAME else '',
     ])
+    if kind == 'rackets' and analise.has(x) and not gone:
+        an_html, an_qa = analise.section(x, hist, {y['id']: y for y in pool}, path_of, eur, code_price)
+        title = analise.title(x)
+        desc = f"Our analysis of the {name}: who it suits, strengths and weaknesses, other versions and the best price with code {CODE} ({eur(x['priceCode'])} today)."
     sims = similar(x, pool)
     lst_name, lst_href = LIST[kind]
     if gone:
         x = dict(x, available=False)
     qa = [(f'Is the {name} still available?', f'No. It is no longer sold at PadelPROShop. Below are similar {kind} in stock, and code {CODE} takes 10% off all of them.')] if gone else []
+    qa += an_qa
     qa += [(f'Does code {CODE} work on the {name}?', f'Yes. {CODE} takes an extra 10% off at PadelPROShop on every product, sale items included. With the code the {noun} costs {eur(x["priceCode"])} today.'),
           (f'Is this the lowest price for the {name}?', f'We check the price every morning. The lowest price with the code since we started tracking is {eur(min([code_price(p) for p in hist.values()] or [x["priceCode"]]))}.')]
     ld = [{'@context': 'https://schema.org', '@type': 'Product', 'name': name, 'image': img_abs, 'sku': str(x['id']),
@@ -292,7 +299,7 @@ def page(x, kind, hist, pool, avg, gone=False):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{URL}/{pth}"><meta property="og:type" content="product"><meta property="og:image" content="{E(img_abs)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23d4f24a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS}{analise.CSS if an_html else ''}</style>
 <script type="application/ld+json">{json.dumps(ld[1:] if gone else ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -313,6 +320,7 @@ def page(x, kind, hist, pool, avg, gone=False):
     <ul class="facts">{''.join(f'<li>{E(f)}</li>' for f in facts if f)}{'<li>This product is no longer in the PadelPROShop catalogue. Code ' + CODE + ' still takes 10% off the alternatives below.</li>' if gone else f"<li>Shop price today {eur(x['price'])} · you pay {eur(x['priceCode'])} with the code</li>"}</ul>
   </div>
 </div>
+{an_html}
 <section class="box"><h2>Price history</h2>{chart(hist, x)}</section>
 <section class="box"><h2>{'Specs' if kind == 'rackets' else 'Details'}</h2>{specs}</section>
 {score}
