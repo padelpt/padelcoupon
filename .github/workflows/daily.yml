@@ -55,6 +55,7 @@ jobs:
       - name: Páginas
         run: python scripts/paginas.py
       - name: Oferta do dia no Telegram
+        id: telegram
         if: (github.event_name == 'schedule' && github.event.schedule != '17 5 * * *') || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[publicar-oferta]')
         continue-on-error: true
         env:
@@ -62,6 +63,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_JOAO_CHAT_ID: ${{ secrets.TELEGRAM_JOAO_CHAT_ID }}
         run: python scripts/telegram_oferta.py
+      - name: Avisar no GitHub se a publicação no Telegram falhar
+        if: steps.telegram.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Telegram - a publicação falhou $(date -u '+%F %H:%M') UTC" --body "Registo: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
       - name: Guardar dados e fotos no repositório
         run: |
           git config user.name "padelcoupon-bot"

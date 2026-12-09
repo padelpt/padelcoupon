@@ -76,17 +76,17 @@ def escolher(raquetes, estado, hoje, turno):
                 and d['marca'] in (r.get('brand', '') + ' ' + r['name']).lower()
                 and d['texto'] in r['name']]
         if cand:
-            cand.sort(key=lambda r: r.get('rank', 9999))
+            cand.sort(key=lambda r: (r.get('rank') or 9999))
             return cand[:8][semente % min(8, len(cand))]
     cand = [r for r in raquetes if r.get('available') and r['id'] not in recentes
-            and r.get('rank', 9999) <= TOP_VENDIDOS and desconto(r) >= DESCONTO_MINIMO]
+            and (r.get('rank') or 9999) <= TOP_VENDIDOS and desconto(r) >= DESCONTO_MINIMO]
     if not cand:
         cand = [r for r in raquetes if r.get('available') and r['id'] not in recentes and desconto(r) >= 0.10]
     if not cand:
         return None
 
     def pontos(r):
-        p = desconto(r) * 100 + max(0, TOP_VENDIDOS - r.get('rank', TOP_VENDIDOS)) * 0.5
+        p = desconto(r) * 100 + max(0, TOP_VENDIDOS - (r.get('rank') or TOP_VENDIDOS)) * 0.5
         return p + (15 if r.get('isLow') else 0)
 
     melhores = sorted(cand, key=pontos, reverse=True)[:8]
