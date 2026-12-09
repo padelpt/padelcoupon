@@ -188,6 +188,11 @@ def main():
         return
     agora = datetime.datetime.now(ZoneInfo('Europe/Lisbon'))
     hoje, turno = agora.date(), ('manha' if agora.hour < 16 else 'noite')
+    minutos = agora.hour * 60 + agora.minute
+    na_janela = (10 * 60 + 30 <= minutos < 16 * 60) or minutos >= 20 * 60 + 30
+    if not seco and not na_janela and os.environ.get('PUBLICAR_FORCADO') != 'true':
+        print(f'Fora das janelas de publicação (10h30–16h e depois das 20h30): {agora:%H:%M}.')
+        return
     estado = ler_estado()
     if not seco and any(p['data'] == hoje.isoformat() and p.get('turno', 'manha') == turno
                         for p in estado['publicadas']):
