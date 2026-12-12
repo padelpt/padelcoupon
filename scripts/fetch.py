@@ -23,17 +23,31 @@ SECTION = {'id': 'template--26596132454705__main'}   # secção da página de pr
 BUDGET = int(os.environ.get('FETCH_BUDGET_MIN', '50')) * 60  # minutos máximos a pedir produtos novos por execução
 
 
+class Blocked(Exception):
+    pass
+
+
 def get(url, **kw):
-    for i in range(4):
+    """Pedido com novas tentativas. Se a loja limitar os pedidos (429/430 ou uma página em vez de JSON),
+    espera cada vez mais (15 s, 30 s, 60 s, 90 s) antes de desistir."""
+    want_json = '.json' in url.split('?')[0] or url.split('?')[0].endswith('.js')
+    waits = [15, 30, 60, 90]
+    last = ''
+    for i in range(len(waits) + 1):
         try:
             r = S.get(url, timeout=30, **kw)
-            if r.status_code == 429 or r.status_code >= 500:
-                wait = min(float(r.headers.get('Retry-After') or 2 * (i + 1)), 20)
-                time.sleep(wait); continue
-            return r
-        except requests.RequestException:
-            time.sleep(2 * (i + 1))
-    raise RuntimeError('falhou: ' + url)
+            bad = r.status_code in (429, 430) or r.status_code >= 500
+            if want_json and r.status_code == 200 and 'json' not in (r.headers.get('content-type') or '') and 'javascript' not in (r.headers.get('content-type') or ''):
+                bad = True
+            if not bad:
+                return r
+            last = f'{r.status_code} {r.headers.get("content-type")}'
+        except requests.RequestException as ex:
+            last = str(ex)
+        if i < len(waits):
+            print(f'loja: resposta inesperada ({last}), nova tentativa em {waits[i]} s', flush=True)
+            time.sleep(waits[i])
+    raise Blocked(f'{url}: {last}')
 
 
 def all_products(path='/products.json'):
@@ -130,9 +144,29 @@ def english(p, with_table):
     return {'handle': handle, 'title': title, 'description': '', 'table': table}
 
 
+STAMP = None
+
+
 def main():
     t0 = time.time()
-    prods = all_products()
+    stamp = P('dados', 'ultima_descarga.txt')
+    min_h = float(os.environ.get('FETCH_MIN_HOURS', '0'))
+    if min_h and os.path.exists(stamp):
+        try:
+            last = datetime.datetime.fromisoformat(open(stamp).read().strip())
+            age = (datetime.datetime.utcnow() - last).total_seconds() / 3600
+            if age < min_h:
+                print(f'catálogo descarregado há {age:.1f} h: usa os dados que já temos (menos pedidos à loja)')
+                return
+        except ValueError:
+            pass
+    try:
+        prods = all_products()
+    except Blocked as ex:
+        if os.path.exists(P('dados', 'raquetes_raw.json')):
+            print(f'AVISO: a loja não respondeu ({ex}). O site é gerado com os dados da última descarga.', flush=True)
+            return
+        raise
     print('produtos na loja', len(prods))
     rackets = [p for p in prods if p['product_type'] in RACKET_TYPES and not p['title'].lower().startswith('pack')]
     others = [p for p in prods if p['product_type'] in OTHER_TYPES]
@@ -210,8 +244,14 @@ def main():
     rank = bestsellers()
     if rank:
         json.dump(rank, open(P('dados', 'mais_vendidos.json'), 'w', encoding='utf-8'))
+    open(stamp, 'w').write(datetime.datetime.utcnow().isoformat(timespec='minutes'))
     print(f'raquetes {len(R)}  outros {len(O)}  mais vendidos {len(rank)}  em {time.time() - t0:.0f}s')
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Blocked as ex:
+        if not os.path.exists(P('dados', 'raquetes_raw.json')):
+            raise
+        print(f'AVISO: a loja deixou de responder a meio ({ex}). O site é gerado com os dados da última descarga.', flush=True)

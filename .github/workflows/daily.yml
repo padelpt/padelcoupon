@@ -41,6 +41,9 @@ jobs:
         if: github.event_name != 'schedule' || github.event.schedule == '17 5 * * *'
         run: python scripts/vigia.py
       - name: Descarregar o catálogo da loja
+        env:
+          # nas execuções extra do Telegram só volta a descarregar se os dados tiverem mais de 8 h
+          FETCH_MIN_HOURS: ${{ (github.event_name == 'schedule' && github.event.schedule != '17 5 * * *') && '8' || '0' }}
         run: python scripts/fetch.py
       - name: Normalizar raquetes
         run: python scripts/normalizar.py
