@@ -91,6 +91,7 @@ def build(cat):
         if len(L) >= MIN:
             found.append((name, slug, line, L))
     others = [(n, s, l) for n, s, l, _ in found]
+    gu.PLAYERS = [(n, f'{s}-padel-racket/') for n, s, _, _ in found]
     paths = []
     for name, slug, line, L in found:
         title, desc, body, ld = page(name, slug, line, L, others)

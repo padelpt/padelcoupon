@@ -499,15 +499,78 @@ def init_avg(R):
         AVG[lvl] = [round(sum(s[i] for s in grp if s[i] is not None) / max(1, sum(1 for s in grp if s[i] is not None)), 1) for i in range(len(pr.AXES))]
 
 
+PLAYERS = []  # (nome, caminho) preenchido por paginas.py
+HUBCSS = """
+.hs{position:relative;margin:4px 0 14px;max-width:560px}.hs input{width:100%;box-sizing:border-box;font:16px Sora,system-ui,sans-serif;padding:14px 16px 14px 44px;border:1.5px solid #cfd8e3;border-radius:14px;background:#fff}
+.hs svg{position:absolute;left:15px;top:50%;transform:translateY(-50%)}
+.jn{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.jn a{background:#0f1b2d;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;text-decoration:none}
+.hb{background:#fff;border:1px solid #dde3ea;border-radius:18px;padding:18px 20px;margin:12px 0}.hb h3{margin:0 0 4px;font-size:18px}.hb p{margin:0 0 12px;color:#5b6b7c;font-size:14px}
+.ch{display:flex;gap:8px;flex-wrap:wrap}.ch a{border:1.5px solid #cfd8e3;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;text-decoration:none;background:#fff}.ch a:hover{border-color:#0f1b2d}
+.ch a.m{background:#d4f24a;border-color:#d4f24a}
+.hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hg.h3{grid-template-columns:repeat(3,minmax(0,1fr))}.hg .hb{margin:0}.hg{margin:12px 0}
+.sec{scroll-margin-top:16px;margin-top:34px}.sec>h2{margin:0 0 6px}
+.nores{display:none;color:#5b6b7c}
+@media(max-width:1000px){.hg.h3{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr)}}
+"""
+
+
 def hub():
     yr = season()
-    body = ('<p class="lede">Buying guides for padel rackets, shoes and bags. Every list is rebuilt each morning from what is in stock at PadelPROShop, with our 10% code already applied.</p>'
-            f'{COUPON}<h2>Buying guides</h2><div class="gl">' + ''.join(f'<a href="/{p}"><b>{E(t)}</b><span>{E(d)}</span></a>' for p, t, d in GUIDE_LINKS) + '</div>'
-            '<section><h2>Rackets by brand</h2><div class="gl">' + ''.join(f'<a href="/{p}"><b>{E(b)} padel rackets</b></a>' for b, p in BRANDS) + '</div></section>'
-            + lists_html() +
-            '<section><h2>Top 10 lists</h2><div class="gl">' + ''.join(f'<a href="/{p}"><b>{E(t)}</b><span>Best sellers in stock today</span></a>' for p, t in RANK_LINKS) + '</div></section>')
+    have = {p for p, _, _, _ in LISTS} | {p for p, _ in RANK_LINKS} | {p for p, _, _ in GUIDE_LINKS} | {p for _, p in BRANDS} | {p for _, p in PLAYERS}
+
+    def ch(items, main=None):
+        out = ''.join(f'<a href="/{p}"{" class=m" if p == main else ""}>{E(t)}</a>' for t, p in items if p in have)
+        return f'<div class="ch">{out}</div>' if out else ''
+
+    def card(title, sub, items, main=None):
+        c = ch(items, main)
+        return f'<div class="hb" data-k="{E((title + " " + sub + " " + " ".join(t for t, _ in items)).lower())}"><h3>{E(title)}</h3><p>{E(sub)}</p>{c}</div>' if c else ''
+
+    st = {'Control': ('control', 'best-control-padel-rackets/', 'Big sweet spot, placement over power.'),
+          'Power': ('power', 'best-power-padel-rackets/', 'Head-heavy rackets to finish points.'),
+          'All-round': ('all-round', 'best-all-round-padel-rackets/', 'A bit of both: the safe choice.')}
+    lv = [('Beginners', 'beginners'), ('Intermediate', 'intermediate-players'), ('Advanced', 'advanced-players')]
+    by_style = ''
+    for name, (s_, top, sub) in st.items():
+        items = [('All ' + name.lower(), top)] + [(l, f'best-{s_}-padel-rackets-for-{ls}/') for l, ls in lv] + [(f'Under €{p}', f'best-{s_}-padel-rackets-under-{p}/') for p in (100, 150, 200)]
+        by_style += card(f'{name} rackets', sub, items, top)
+    lvl_main = {'beginners': 'best-padel-rackets-for-beginners/', 'intermediate-players': 'best-padel-rackets-for-intermediate-players/', 'advanced-players': 'best-padel-rackets-for-advanced-players/'}
+    by_level = ''
+    for (l, ls), sub in zip(lv, ('Forgiving, comfortable and affordable.', 'Carbon and hybrid faces, by style.', 'Pro-level rackets by style.')):
+        items = [('All levels' if False else f'All {l.lower()}', lvl_main[ls])] + [(f'Under €{p}', f'best-padel-rackets-for-{ls}-under-{p}/') for p in (100, 150, 200)] + \
+                [(x, f'best-{st[x][0]}-padel-rackets-for-{ls}/') for x in st]
+        by_level += card(f'Rackets for {l.lower()}' if l != 'Intermediate' else 'Rackets for intermediate players', sub, items, lvl_main[ls])
+    price = card('By budget', 'The best rackets for your money, any style.', [('Under €50', 'best-padel-rackets-under-50/'), ('Under €100', 'best-padel-rackets-under-100/'), ('Under €150', 'best-padel-rackets-under-150/'),
+                 ('Under €200', 'best-padel-rackets-under-200/'), ('Under €250', 'best-padel-rackets-under-250/')])
+    more = card('By shape, feel and material', 'If you already know what you like.', [('Round', 'best-round-padel-rackets/'), ('Teardrop', 'best-teardrop-padel-rackets/'), ('Diamond', 'best-diamond-padel-rackets/'),
+                ('Soft', 'best-soft-padel-rackets/'), ('Hard', 'best-hard-padel-rackets/'), ('Carbon', 'best-carbon-padel-rackets/'), ('Fibreglass', 'best-fibreglass-padel-rackets/'), ('Lightweight', 'best-lightweight-padel-rackets/')])
+    needs = card('For a specific need', 'Women, sore elbow, spin…', [('For women', 'best-padel-rackets-for-women/'), ('For tennis elbow', 'best-padel-rackets-for-tennis-elbow/'), ('For spin', 'best-padel-rackets-for-spin/'),
+                 ('Best of the year', 'best-padel-rackets/')], 'best-padel-rackets/')
+    brands = card('By brand', 'Every model of each brand in stock.', [(b, p) for b, p in BRANDS] + [('All brands', 'padel-racket-brands/')])
+    shoes_b = [(t.replace('Best ', '').replace(' padel shoes', ''), p) for p, t, g, n in LISTS if g == 'shoes-brand']
+    shoes = (card('Padel shoes by budget and gender', 'Sizes in stock, prices with the code.', [('Best padel shoes', 'best-padel-shoes/'), ('Under €50', 'best-padel-shoes-under-50/'), ('Under €100', 'best-padel-shoes-under-100/'),
+              ("Men's", 'best-mens-padel-shoes/'), ("Men's under €100", 'best-mens-padel-shoes-under-100/'), ("Women's", 'best-womens-padel-shoes/'), ("Women's under €100", 'best-womens-padel-shoes-under-100/'),
+              ('For beginners', 'best-padel-shoes-for-beginners/')], 'best-padel-shoes/') +
+             card('Padel shoes by brand', '', [(t[0].upper() + t[1:], p) for t, p in shoes_b]))
+    bags = card('Padel bags', 'Racket bags and backpacks.', [('Best padel bags', 'best-padel-bags/'), ('Under €50', 'best-padel-bags-under-50/'), ('Under €100', 'best-padel-bags-under-100/'),
+                ('Backpacks', 'best-padel-backpacks/'), ('Racket bags', 'best-padel-racket-bags/')], 'best-padel-bags/')
+    pros = card("Pro players' rackets", 'What the pros play with, and the easier versions.', [(n, p) for n, p in PLAYERS] + [('All players', 'pro-padel-rackets/')])
+    learn = card('Learn', 'Short, practical guides.', [('How to choose a padel racket', 'how-to-choose-a-padel-racket/'), ('Best padel rackets of the year', 'best-padel-rackets/')])
+    srch = ('<label class="hs"><span style="position:absolute;left:-9999px">Search the guides</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6b7c" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+            '<input id="gq" type="search" placeholder="Try: control, beginners, 100, women, Coello…" autocomplete="off"></label>'
+            '<nav class="jn" aria-label="Sections"><a href="#rackets">Rackets</a><a href="#shoes">Shoes</a><a href="#bags">Bags</a><a href="#pros">Pro players</a><a href="#learn">Learn</a></nav>')
+    body = (f'<style>{HUBCSS}</style><p class="lede">Pick what you are looking for: every list shows the products in stock today at PadelPROShop, with our 10% code already applied, and is rebuilt every morning.</p>' + srch +
+            f'<section class="sec" id="rackets"><h2>Padel rackets</h2><p>Start with your playing style or your level.</p><h3 style="margin:18px 0 0">By playing style</h3><div class="hg h3">{by_style}</div><h3 style="margin:18px 0 0">By level</h3><div class="hg h3">{by_level}</div><h3 style="margin:18px 0 0">More ways to choose</h3><div class="hg">{price}{more}</div><div class="hg">{needs}{brands}</div></section>'
+            f'<section class="sec" id="shoes"><h2>Padel shoes</h2><div class="hg">{shoes}</div></section>'
+            f'<section class="sec" id="bags"><h2>Padel bags</h2>{bags}</section>'
+            f'<section class="sec" id="pros"><h2>Pro players</h2>{pros}</section>'
+            f'<section class="sec" id="learn"><h2>Learn</h2>{learn}</section><p class="nores" id="nores">No guide matches that. Try another word, or <a href="/">browse all rackets</a>.</p>'
+            """<script>(function(){var q=document.getElementById('gq');q.addEventListener('input',function(){var v=q.value.trim().toLowerCase().replace('€',''),any=false;
+document.querySelectorAll('.hb').forEach(function(c){var ok=!v||c.dataset.k.indexOf(v)>-1;c.querySelectorAll('.ch a').forEach(function(a){var m=!v||a.textContent.toLowerCase().indexOf(v)>-1||c.querySelector('h3').textContent.toLowerCase().indexOf(v)>-1;a.style.display=m?'':'none';if(m)ok=true});
+c.style.display=ok?'':'none';if(ok)any=true});document.querySelectorAll('.sec').forEach(function(s){s.style.display=[].some.call(s.querySelectorAll('.hb'),function(c){return c.style.display!=='none'})?'':'none'});
+document.getElementById('nores').style.display=any?'none':'block'})})();</script>""")
     return dict(path='guides/', title=f'Padel Buying Guides {yr}: Rackets, Shoes & Bags | padelcoupon',
-                desc='Padel buying guides: best rackets by category, how to choose a racket, rackets for women, tennis elbow and spin, plus shoes and bags. Updated daily.',
+                desc='Find the right padel racket, shoes or bag: lists by style, level and budget, pro players\' rackets and buying guides, all updated daily with 10% code PADELPT.',
                 h1='Padel buying guides', body=body, ld=[])
 
 
