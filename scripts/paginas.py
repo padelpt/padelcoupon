@@ -15,6 +15,7 @@ import codigo
 import produtos
 import guias
 import marcas
+import listas
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(BASE, *a)
@@ -194,6 +195,9 @@ def main():
     if not preview:
         extra = codigo.build(cat)
         prod, changed = produtos.build(cat)
+        lp, _ = listas.build(cat)
+        extra += lp
+        guias.LISTS = listas.LINKS
         extra += guias.build(cat)
         mp, _ = marcas.build(cat)
         extra += mp

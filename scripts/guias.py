@@ -458,6 +458,7 @@ def choose_guide(R):
                      'author': {'@type': 'Organization', 'name': 'padelcoupon'}, 'publisher': {'@type': 'Organization', 'name': 'padelcoupon'}}, faq_ld(qa)])
 
 
+LISTS = []  # preenchido por paginas.py a partir de listas.LINKS
 BRANDS = []  # preenchido por paginas.py a partir de marcas.brands
 GUIDE_LINKS = [
     ('best-padel-rackets/', 'Best padel rackets', 'One winner per category: overall, value, control, power, level, comfort and spin'),
@@ -477,11 +478,32 @@ RANK_LINKS = [
 ]
 
 
+SECT = [('Racket lists by style and level', ('style-level', 'style')), ('Racket lists by style and price', ('style-price',)),
+        ('Racket lists by level and price', ('level-price', 'price')), ('Rackets by shape, feel and material', ('shape', 'feel', 'material')),
+        ('Padel shoe lists', ('shoes-price', 'shoes-sub', 'shoes-level', 'shoes-brand')), ('Padel bag lists', ('bags-price', 'bags-type'))]
+
+
+def lists_html():
+    out = ''
+    for t, gs in SECT:
+        it = [(p, h, n) for p, h, g, n in LISTS if g in gs]
+        if it:
+            out += f'<section><h2>{E(t)}</h2><div class="gl">' + ''.join(f'<a href="/{p}"><b>{E(h[0].upper() + h[1:])}</b><span>{n} in stock</span></a>' for p, h, n in it) + '</div></section>'
+    return out
+
+
+def init_avg(R):
+    for lvl in {r.get('level') for r in R} | {None}:
+        grp = [pr.scores(r) for r in R if lvl is None or r.get('level') == lvl]
+        AVG[lvl] = [round(sum(s[i] for s in grp if s[i] is not None) / max(1, sum(1 for s in grp if s[i] is not None)), 1) for i in range(len(pr.AXES))]
+
+
 def hub():
     yr = season()
     body = ('<p class="lede">Buying guides for padel rackets, shoes and bags. Every list is rebuilt each morning from what is in stock at PadelPROShop, with our 10% code already applied.</p>'
             f'{COUPON}<h2>Buying guides</h2><div class="gl">' + ''.join(f'<a href="/{p}"><b>{E(t)}</b><span>{E(d)}</span></a>' for p, t, d in GUIDE_LINKS) + '</div>'
             '<section><h2>Rackets by brand</h2><div class="gl">' + ''.join(f'<a href="/{p}"><b>{E(b)} padel rackets</b></a>' for b, p in BRANDS) + '</div></section>'
+            + lists_html() +
             '<section><h2>Top 10 lists</h2><div class="gl">' + ''.join(f'<a href="/{p}"><b>{E(t)}</b><span>Best sellers in stock today</span></a>' for p, t in RANK_LINKS) + '</div></section>')
     return dict(path='guides/', title=f'Padel Buying Guides {yr}: Rackets, Shoes & Bags | padelcoupon',
                 desc='Padel buying guides: best rackets by category, how to choose a racket, rackets for women, tennis elbow and spin, plus shoes and bags. Updated daily.',
