@@ -140,7 +140,7 @@ def item(i, r, label='', axes=('Power', 'Control', 'Comfort'), text=None):
 <div class="chips">{''.join(f'<span>{E(c)}</span>' for c in chips(r))}</div>
 {bars(r, axes) if not r.get('cat') else ''}
 <p>{E(w)}</p>{f'<p class="kp"><b>Keep in mind:</b> {E(keep)}</p>' if keep else ''}
-<div class="pa"><a class="btn" href="{E(r['buy'])}" target="_blank" rel="noopener">Buy at PadelPROShop</a><a class="bt2" href="/{pr.path_of(r)}">Specs &amp; price history</a></div>
+<div class="pa"><a class="btn" href="{E(r['buy'])}" target="_blank" rel="noopener">View at PadelPROShop</a><a class="bt2" href="/{pr.path_of(r)}">Specs &amp; price history</a></div>
 </div></article>'''
 
 
@@ -214,7 +214,7 @@ def shell(path, title, desc, h1, body, ld, crumbs):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<div class="strip"><b>Use code {CODE} · 10% OFF</b> everything at PadelPROShop</div>
+<a class="strip" href="https://padelproshop.com/discount/PADELPT?redirect=/en" target="_blank" rel="noopener sponsored"><b>Use code {CODE} · 10% OFF</b> everything at PadelPROShop →</a>
 <header class="top"><div class="tin"><a class="logo" href="/">padel<span>coupon</span></a><nav class="nav" aria-label="Main"><a href="/">Rackets</a><a href="/padel-shoes/">Shoes</a><a href="/padel-bags/">Bags</a><a href="/guides/">Guides</a><a href="/padelproshop-discount-code/">Discount code</a></nav></div></header>
 <main>
 <nav class="bc" aria-label="Breadcrumb">{bc}</nav>
@@ -469,6 +469,7 @@ GUIDE_LINKS = [
     ('best-padel-rackets-under-250/', 'Best padel rackets under €250', 'Carbon rackets without the top-end price'),
     ('best-padel-shoes/', 'Best padel shoes', 'Men\'s and women\'s picks with sizes in stock'),
     ('best-padel-bags/', 'Best padel bags', 'Racket bags and backpacks'),
+    ('pro-padel-rackets/', 'Pro players\' rackets', 'What Tapia, Coello, Galán and other pros play with'),
 ]
 RANK_LINKS = [
     ('best-padel-rackets-for-beginners/', 'Rackets for beginners'), ('best-padel-rackets-for-intermediate-players/', 'Rackets for intermediate players'),

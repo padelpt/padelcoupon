@@ -16,6 +16,7 @@ import produtos
 import guias
 import marcas
 import listas
+import jogadores
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(BASE, *a)
@@ -70,7 +71,7 @@ def toplist(cat, rk, month):
         was = f'<s>{eur(r["rrp"])}</s> ' if r['rrp'] > r['priceCode'] else ''
         rows.append(f'<li><a class="tn" href="/{produtos.path_of(r)}"><span class="tr-n">{i}</span><span class="tr-t"><b>{html.escape(r["name"])}</b>'
                     f'<small>{html.escape(r["brand"])} · {html.escape(meta)}</small></span><span class="tr-p">{was}<b>{eur(r["priceCode"])}</b></span></a>'
-                    f'<a class="btn buy" href="{html.escape(r["buy"])}" target="_blank" rel="noopener">Buy now</a></li>')
+                    f'<a class="btn buy" href="{html.escape(r["buy"])}" target="_blank" rel="noopener">View deal</a></li>')
     head = f'Top {len(top)} ' + (rk['h'][5:] if rk.get('h') else f'padel rackets {rk["name"]}')
     return (f'<div class="intro rank"><h2>{html.escape(head)} – {month}</h2>'
             f'<p>{html.escape(rk["lead"])} Ordered by what sells most at PadelPROShop right now; {total} rackets in stock match. '
@@ -116,7 +117,7 @@ def pages(cat):
              title=f"PadelPROShop Discount Code ({month}): PADELPT – 10% Off",
              desc='Working PadelPROShop discount code: PADELPT gives 10% off everything, including sale items and Cyber Week deals. How to use it, plus today\'s best padel deals.',
              h1='PadelPROShop discount code: PADELPT',
-             lede='The code works on every product, including items already on sale.|| Use any Buy now button below and it is applied automatically, or type PADELPT at checkout.',
+             lede='The code works on every product, including items already on sale.|| Use any View deal button below and it is applied automatically, or type PADELPT at checkout.',
              intro=intro('How the PadelPROShop code works', 'Code PADELPT takes 10% off your whole order at padelproshop.com: rackets, shoes, clothing, balls and accessories, sale items included. Below are today\'s rackets with the code already worked out.')),
     ] + ranks
 
@@ -198,6 +199,7 @@ def main():
         lp, _ = listas.build(cat)
         extra += lp
         guias.LISTS = listas.LINKS
+        extra += jogadores.build(cat)
         extra += guias.build(cat)
         mp, _ = marcas.build(cat)
         extra += mp

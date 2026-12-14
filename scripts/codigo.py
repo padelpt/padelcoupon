@@ -36,7 +36,7 @@ LANGS = {
         how='Cómo usar el código', steps=['Pulsa «Ir a PadelPROShop con el código»: el descuento se aplica solo en tu cesta.',
             'Si compras directamente en la tienda, copia PADELPT y pégalo en el campo «Código de descuento» al pagar.',
             'Comprueba que el 10% aparece en el resumen del pedido antes de pagar.'],
-        deals='Las mejores ofertas de hoy con el código', withcode='con el código', buy='Comprar',
+        deals='Las mejores ofertas de hoy con el código', withcode='con el código', buy='Ver en la tienda',
         compare='Compara más de 350 palas por precio, nivel, forma y peso →',
         faq='Preguntas frecuentes', qa=[
             ('¿Hay un código descuento para PadelPROShop?', 'Sí. PADELPT te da un 10% de descuento en todo en padelproshop.com.'),
@@ -54,7 +54,7 @@ LANGS = {
         how='Como usar o código', steps=['Carrega em «Ir para a PadelPROShop com o código»: o desconto fica aplicado no carrinho.',
             'Se comprares diretamente na loja, copia PADELPT e cola-o no campo «Código de desconto» ao finalizar a compra.',
             'Confirma que os 10% aparecem no resumo da encomenda antes de pagar.'],
-        deals='As melhores ofertas de hoje com o código', withcode='com o código', buy='Comprar',
+        deals='As melhores ofertas de hoje com o código', withcode='com o código', buy='Ver na loja',
         compare='Compara mais de 350 raquetes por preço, nível, forma e peso →',
         faq='Perguntas frequentes', qa=[
             ('Há um código de desconto para a PadelPROShop?', 'Sim. PADELPT dá 10% de desconto em tudo em padelproshop.com.'),
@@ -72,7 +72,7 @@ LANGS = {
         how='So löst du den Code ein', steps=['Klicke auf „Mit Code zu PadelPROShop“: Der Rabatt wird automatisch in deinem Warenkorb angewendet.',
             'Du kaufst direkt im Shop? Kopiere PADELPT und füge ihn an der Kasse im Feld „Rabattcode“ ein.',
             'Prüfe vor dem Bezahlen, ob die 10 % in der Bestellübersicht abgezogen werden.'],
-        deals='Die besten Angebote von heute mit Code', withcode='mit Code', buy='Kaufen',
+        deals='Die besten Angebote von heute mit Code', withcode='mit Code', buy='Zum Shop',
         compare='Vergleiche über 350 Padelschläger nach Preis, Level, Form und Gewicht →',
         faq='Häufige Fragen', qa=[
             ('Gibt es einen Gutscheincode für PadelPROShop?', 'Ja. Mit PADELPT bekommst du 10 % Rabatt auf alles bei padelproshop.com.'),
@@ -90,7 +90,7 @@ LANGS = {
         how='Comment utiliser le code', steps=['Clique sur « Aller sur PadelPROShop avec le code » : la réduction s\'applique automatiquement à ton panier.',
             'Tu achètes directement sur la boutique ? Copie PADELPT et colle-le dans le champ « Code de réduction » au moment de payer.',
             'Vérifie que les 10 % apparaissent dans le récapitulatif de la commande avant de payer.'],
-        deals='Les meilleures offres du jour avec le code', withcode='avec le code', buy='Acheter',
+        deals='Les meilleures offres du jour avec le code', withcode='avec le code', buy='Voir en boutique',
         compare='Compare plus de 350 raquettes par prix, niveau, forme et poids →',
         faq='Questions fréquentes', qa=[
             ('Existe-t-il un code promo PadelPROShop ?', 'Oui. PADELPT te donne 10 % de réduction sur tout sur padelproshop.com.'),
@@ -108,7 +108,7 @@ LANGS = {
         how='Come usare il codice', steps=['Clicca su «Vai su PadelPROShop con il codice»: lo sconto viene applicato automaticamente al carrello.',
             'Acquisti direttamente nel negozio? Copia PADELPT e incollalo nel campo «Codice sconto» al momento del pagamento.',
             'Controlla che il 10% compaia nel riepilogo dell\'ordine prima di pagare.'],
-        deals='Le migliori offerte di oggi con il codice', withcode='con il codice', buy='Compra',
+        deals='Le migliori offerte di oggi con il codice', withcode='con il codice', buy='Vedi nel negozio',
         compare='Confronta oltre 350 racchette per prezzo, livello, forma e peso →',
         faq='Domande frequenti', qa=[
             ('Esiste un codice sconto per PadelPROShop?', 'Sì. PADELPT ti dà il 10% di sconto su tutto su padelproshop.com.'),
@@ -139,7 +139,7 @@ NEW = {
   how='Zo gebruik je de code', steps=['Klik op „Naar PadelPROShop met de code”: de korting wordt automatisch in je winkelmandje toegepast.',
    'Koop je direct in de winkel? Kopieer PADELPT en plak hem bij het afrekenen in het veld „Kortingscode”.',
    'Controleer vóór het betalen of de 10% in het besteloverzicht staat.'],
-  deals='De beste deals van vandaag met de code', withcode='met de code', buy='Kopen',
+  deals='De beste deals van vandaag met de code', withcode='met de code', buy='Bekijk in de shop',
   compare='Vergelijk meer dan 350 padelrackets op prijs, niveau, vorm en gewicht →',
   faq='Veelgestelde vragen', qa=[
    ('Is er een kortingscode voor PadelPROShop?', 'Ja. Met PADELPT krijg je 10% korting op alles bij padelproshop.com.'),
@@ -158,7 +158,7 @@ NEW = {
   how='Så använder du koden', steps=['Klicka på ”Till PadelPROShop med koden”: rabatten läggs automatiskt till i din varukorg.',
    'Handlar du direkt i butiken? Kopiera PADELPT och klistra in den i fältet ”Rabattkod” i kassan.',
    'Kontrollera att de 10 % syns i ordersammanfattningen innan du betalar.'],
-  deals='Dagens bästa erbjudanden med koden', withcode='med koden', buy='Köp',
+  deals='Dagens bästa erbjudanden med koden', withcode='med koden', buy='Se i butiken',
   compare='Jämför över 350 padelracketar efter pris, nivå, form och vikt →',
   faq='Vanliga frågor', qa=[
    ('Finns det en rabattkod för PadelPROShop?', 'Ja. PADELPT ger 10 % rabatt på allt på padelproshop.com.'),
@@ -177,7 +177,7 @@ NEW = {
   how='Sådan bruger du koden', steps=['Klik på “Til PadelPROShop med koden”: rabatten bliver automatisk lagt i din kurv.',
    'Køber du direkte i butikken? Kopiér PADELPT og indsæt den i feltet “Rabatkode” ved kassen.',
    'Tjek, at de 10 % står i ordreoversigten, før du betaler.'],
-  deals='Dagens bedste tilbud med koden', withcode='med koden', buy='Køb',
+  deals='Dagens bedste tilbud med koden', withcode='med koden', buy='Se i butikken',
   compare='Sammenlign over 350 padelketsjere på pris, niveau, form og vægt →',
   faq='Ofte stillede spørgsmål', qa=[
    ('Findes der en rabatkode til PadelPROShop?', 'Ja. PADELPT giver 10 % rabat på alt på padelproshop.com.'),
@@ -196,7 +196,7 @@ NEW = {
   how='Slik bruker du koden', steps=['Klikk på «Til PadelPROShop med koden»: rabatten legges automatisk til i handlekurven.',
    'Handler du direkte i butikken? Kopier PADELPT og lim den inn i feltet «Rabattkode» i kassen.',
    'Sjekk at de 10 % vises i ordreoversikten før du betaler.'],
-  deals='Dagens beste tilbud med koden', withcode='med koden', buy='Kjøp',
+  deals='Dagens beste tilbud med koden', withcode='med koden', buy='Se i butikken',
   compare='Sammenlign over 350 padelracketer etter pris, nivå, form og vekt →',
   faq='Ofte stilte spørsmål', qa=[
    ('Finnes det en rabattkode for PadelPROShop?', 'Ja. PADELPT gir 10 % rabatt på alt på padelproshop.com.'),
@@ -215,7 +215,7 @@ NEW = {
   how='Näin käytät koodia', steps=['Klikkaa ”PadelPROShopiin koodin kanssa”: alennus lisätään ostoskoriin automaattisesti.',
    'Ostatko suoraan kaupasta? Kopioi PADELPT ja liitä se kassalla kenttään ”Alennuskoodi”.',
    'Tarkista ennen maksamista, että 10 % näkyy tilauksen yhteenvedossa.'],
-  deals='Päivän parhaat tarjoukset koodilla', withcode='koodilla', buy='Osta',
+  deals='Päivän parhaat tarjoukset koodilla', withcode='koodilla', buy='Katso kaupassa',
   compare='Vertaa yli 350 padelmailaa hinnan, tason, muodon ja painon mukaan →',
   faq='Usein kysytyt kysymykset', qa=[
    ('Onko PadelPROShopiin alennuskoodia?', 'On. PADELPT antaa 10 % alennuksen kaikesta osoitteessa padelproshop.com.'),
@@ -234,7 +234,7 @@ NEW = {
   how='Jak użyć kodu', steps=['Kliknij „Przejdź do PadelPROShop z kodem”: zniżka zostanie automatycznie dodana do koszyka.',
    'Kupujesz bezpośrednio w sklepie? Skopiuj PADELPT i wklej go w polu „Kod rabatowy” przy kasie.',
    'Przed zapłatą sprawdź, czy 10% widać w podsumowaniu zamówienia.'],
-  deals='Najlepsze oferty dnia z kodem', withcode='z kodem', buy='Kup',
+  deals='Najlepsze oferty dnia z kodem', withcode='z kodem', buy='Zobacz w sklepie',
   compare='Porównaj ponad 350 rakiet do padla według ceny, poziomu, kształtu i wagi →',
   faq='Najczęstsze pytania', qa=[
    ('Czy jest kod rabatowy do PadelPROShop?', 'Tak. PADELPT daje 10% zniżki na wszystko w padelproshop.com.'),
@@ -253,7 +253,7 @@ NEW = {
   how='طريقة استخدام الكود', steps=['اضغط على «اذهب إلى PadelPROShop مع الكود»: يُطبَّق الخصم تلقائيًا في سلة التسوق.',
    'إذا كنت تشتري من المتجر مباشرة، انسخ PADELPT والصقه في خانة «كود الخصم» عند الدفع.',
    'تأكّد من ظهور خصم 10% في ملخص الطلب قبل الدفع.'],
-  deals='أفضل عروض اليوم مع الكود', withcode='مع الكود', buy='اشترِ الآن',
+  deals='أفضل عروض اليوم مع الكود', withcode='مع الكود', buy='عرض في المتجر',
   compare='قارن أكثر من 350 مضرب بادل حسب السعر والمستوى والشكل والوزن ←',
   faq='الأسئلة الشائعة', qa=[
    ('هل يوجد كود خصم لمتجر PadelPROShop؟', 'نعم. يمنحك PADELPT خصمًا بنسبة 10% على كل المنتجات في padelproshop.com.'),
@@ -380,7 +380,7 @@ def page(lang, d, cat, promo):
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<div class="strip"><b>{CODE} · {d['off']}</b> · PadelPROShop</div>
+<a class="strip" href="{shop_link}" target="_blank" rel="noopener sponsored"><b>{CODE} · {d['off']}</b> · PadelPROShop →</a>
 <header class="top"><div class="tin"><a class="logo" href="/">padel<span>coupon</span></a><nav class="langs" aria-label="Language">{langs}</nav></div></header>
 <main>
   <h1>{html.escape(d['h1'])}</h1>

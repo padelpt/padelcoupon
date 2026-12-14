@@ -81,7 +81,7 @@ def scores(r):
 
 # ---------------------------------------------------------------- blocos
 CSS = '''*{box-sizing:border-box;min-width:0}body{margin:0;background:#f4f6f9;color:#12202f;font:16px/1.6 Sora,system-ui,sans-serif}
-a{color:inherit}.strip{background:#d4f24a;color:#0f1b2d;text-align:center;font-size:14px;padding:9px 16px}.strip b{font-weight:800}
+a{color:inherit}.strip{display:block;text-decoration:none;background:#d4f24a;color:#0f1b2d;text-align:center;font-size:14px;padding:9px 16px}.strip:hover{text-decoration:underline}.strip b{font-weight:800}
 .top{background:#0f1b2d}.tin{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .logo{font:800 22px/1 Sora,system-ui,sans-serif;letter-spacing:-.035em;color:#fff;text-decoration:none}.logo span{color:#d4f24a}
 .nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}.nav a{color:#c9d3e2;text-decoration:none;font-size:14px;font-weight:600;padding:6px 10px;border-radius:8px}.nav a:hover{color:#fff}
@@ -303,7 +303,7 @@ def page(x, kind, hist, pool, avg, gone=False):
 <script type="application/ld+json">{json.dumps(ld[1:] if gone else ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<div class="strip"><b>Use code {CODE} · 10% OFF</b> everything at PadelPROShop</div>
+<a class="strip" href="https://padelproshop.com/discount/PADELPT?redirect=/en" target="_blank" rel="noopener sponsored"><b>Use code {CODE} · 10% OFF</b> everything at PadelPROShop →</a>
 <header class="top"><div class="tin"><a class="logo" href="/">padel<span>coupon</span></a><nav class="nav" aria-label="Main"><a href="/">Rackets</a><a href="/padel-shoes/">Shoes</a><a href="/padel-bags/">Bags</a><a href="/guides/">Guides</a><a href="/padelproshop-discount-code/">Discount code</a></nav></div></header>
 <main>
 <nav class="bc" aria-label="Breadcrumb"><a href="/">padelcoupon</a> › <a href="{lst_href}">{lst_name}</a> › {E(x['brand'])}</nav>
@@ -315,7 +315,7 @@ def page(x, kind, hist, pool, avg, gone=False):
     <div class="price"><b>{eur(x['priceCode'])}</b>{f"<s>{eur(x['rrp'])}</s>" if x['rrp'] > x['priceCode'] else ''}</div>
     <span class="with">{f"last price seen on {datetime.date.fromisoformat(x['lastSeen']).strftime('%-d %B %Y')}, with our code" if gone else 'with our discount code, applied automatically'}</span>
     <div class="badges">{badges}</div>
-    {'<a class="btn" href="#similar">See similar ' + {'rackets': 'rackets', 'shoes': 'shoes', 'bags': 'bags'}[kind] + ' in stock</a>' if gone else f'<a class="btn" href="{E(x["buy"])}" target="_blank" rel="noopener">Buy now at PadelPROShop</a>'}
+    {'<a class="btn" href="#similar">See similar ' + {'rackets': 'rackets', 'shoes': 'shoes', 'bags': 'bags'}[kind] + ' in stock</a>' if gone else f'<a class="btn" href="{E(x["buy"])}" target="_blank" rel="noopener">View at PadelPROShop</a>'}
     <div class="cpn"><div><b>{CODE}</b><br><span>10% off everything, sale items included</span></div><button type="button" id="cp">Copy code</button></div>
     <ul class="facts">{''.join(f'<li>{E(f)}</li>' for f in facts if f)}{'<li>This product is no longer in the PadelPROShop catalogue. Code ' + CODE + ' still takes 10% off the alternatives below.</li>' if gone else f"<li>Shop price today {eur(x['price'])} · you pay {eur(x['priceCode'])} with the code</li>"}</ul>
   </div>
