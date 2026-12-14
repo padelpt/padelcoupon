@@ -102,7 +102,7 @@ h2{font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
 .cpn button{background:transparent;color:#fff;border:1.5px solid #ffffff66;border-radius:9px;font:700 13px Sora,system-ui,sans-serif;min-height:38px;padding:0 12px;cursor:pointer}
 .facts{margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:#3b4b5c;display:grid;gap:4px}
 section{margin-top:22px}
-.chart svg{width:100%;max-width:760px;height:auto;display:block}.chart .st{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:10px}.chart .st span{color:#5b6b7c}.chart .st b{color:#12202f}
+.chart .cv svg{width:100%;height:auto;display:block;font-size:12px;fill:#5b6b7c;touch-action:pan-y}.chart .cv svg text{fill:#5b6b7c}.cw{position:relative;margin-top:14px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cards span{line-height:1.3}.cards div{background:#f4f6f9;border:1px solid #e3e8ef;border-radius:12px;padding:12px 14px}.cards span{display:block;font-size:13px;color:#5b6b7c}.cards b{display:block;font-size:22px;letter-spacing:-.02em;color:#0f1b2d}.cards small{font-size:12px;color:#2e7d5b}.chd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}.chd h2{margin:0}.rg[hidden]{display:none}.rg{display:inline-flex;background:#eef2f7;border-radius:10px;padding:3px}.rg button{border:0;background:none;font:600 13px Sora,system-ui,sans-serif;color:#5b6b7c;padding:6px 12px;border-radius:8px;cursor:pointer}.rg button.on{background:#fff;color:#0f1b2d;box-shadow:0 1px 3px rgba(15,27,45,.12)}.tip{position:absolute;pointer-events:none;background:#0f1b2d;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;line-height:1.3}.tip span{display:block;color:#b9c4d0}.tip b{font-size:15px}.tip[hidden]{display:none}@media(max-width:640px){.cards{gap:6px}.cards div{padding:10px}.cards span,.cards small{font-size:11px}.cards b{font-size:16px}}
 .chart p{font-size:13px;color:#5b6b7c;margin:8px 0 0}
 dl.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
 dl.sp div{background:#f4f6f9;border-radius:10px;padding:9px 12px}dl.sp dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5b6b7c}dl.sp dd{margin:2px 0 0;font-weight:600;font-size:15px}dl.sp dd small{font-weight:400;color:#5b6b7c}
@@ -117,49 +117,94 @@ dl.sp div{background:#f4f6f9;border-radius:10px;padding:9px 12px}dl.sp dt{font-s
 details{border-bottom:1px solid #dde3ea;padding:12px 0}summary{cursor:pointer;font-weight:600}details p{color:#5b6b7c;margin:8px 0 0}
 .more{display:inline-block;margin-top:14px;font-weight:700}
 footer{max-width:1100px;margin:auto;padding:0 20px 40px;color:#5b6b7c;font-size:13px}
-@media(max-width:760px){.chart svg text{font-size:20px}.hero{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:auto;height:300px}.sim{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{margin:0 auto}.nav a{padding:6px 7px;font-size:13px}.tin{justify-content:center}.sc{grid-template-columns:84px minmax(0,1fr) 80px}.box{padding:16px}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:auto;height:300px}.sim{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{margin:0 auto}.nav a{padding:6px 7px;font-size:13px}.tin{justify-content:center}.sc{grid-template-columns:84px minmax(0,1fr) 80px}.box{padding:16px}}
 '''
 
 
+CHART_JS = r"""(function(){document.querySelectorAll('.chart[data-h]').forEach(function(el){
+var P=JSON.parse(el.getAttribute('data-h')),D=function(s){return new Date(s+'T12:00:00Z')},DAY=864e5,
+end=D(P[P.length-1][0]),first=D(P[0][0]),cv=el.querySelector('.cv'),tip=el.querySelector('.tip'),
+eur=function(v){return '€'+v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})},
+fd=function(d,o){return d.toLocaleDateString('en-GB',o||{day:'numeric',month:'short',timeZone:'UTC'})};
+function at(t){var v=P[0][1];for(var i=0;i<P.length;i++){if(D(P[i][0])<=t)v=P[i][1];else break}return v}
+function draw(days){var W=Math.max(cv.clientWidth,280),H=W<500?200:240,L=W<500?44:56,R=10,T=12,B=28;
+var t0=new Date(Math.max(first,end-days*DAY)),pts=[[t0,at(t0)]];
+P.forEach(function(p){var t=D(p[0]);if(t>t0)pts.push([t,p[1]])});
+var vs=pts.map(function(p){return p[1]}),lo=Math.min.apply(0,vs),hi=Math.max.apply(0,vs),
+step=[1,2,5,10,20,25,50,100].find(function(s){return (hi-lo)/s<=3})||100,
+y0=Math.floor((lo-(hi-lo?0:step))/step)*step,y1=Math.ceil((hi+(hi-lo?0:step))/step)*step;if(y1-y0<step*2)y1=y0+step*2;
+var sp=Math.max(end-t0,DAY),X=function(t){return L+(t-t0)/sp*(W-L-R)},Y=function(v){return T+(y1-v)/(y1-y0)*(H-T-B)};
+var d='',q;pts.forEach(function(p,i){d+=(i?'L'+X(p[0]).toFixed(1)+','+q+' ':'M'+X(p[0]).toFixed(1)+',')+(i?'L'+X(p[0]).toFixed(1)+',':'')+(q=Y(p[1]).toFixed(1))+' '});
+d+='L'+X(end).toFixed(1)+','+q;var g='';
+for(var v=y0;v<=y1+1e-9;v+=step)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e3e8ef"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">€'+v+'</text>';
+var n=W<500?3:5;for(var k=0;k<n;k++){var t=new Date(+t0+sp*k/(n-1));g+='<text x="'+X(t)+'" y="'+(H-8)+'" text-anchor="'+(k?k==n-1?'end':'middle':'start')+'">'+fd(t)+'</text>'}
+var lp=pts.reduce(function(a,p){return p[1]<=a[1]?p:a});
+cv.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Price history with code"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4f24a" stop-opacity=".55"/><stop offset="1" stop-color="#d4f24a" stop-opacity="0"/></linearGradient></defs>'+g+
+'<path d="'+d+'L'+X(end).toFixed(1)+','+(H-B)+' L'+L+','+(H-B)+'Z" fill="url(#cg)"/><path d="'+d+'" fill="none" stroke="#0f1b2d" stroke-width="2.5" stroke-linejoin="round"/>'+
+'<circle cx="'+X(lp[0])+'" cy="'+Y(lp[1])+'" r="4.5" fill="#2e7d5b" stroke="#fff" stroke-width="2"/><circle cx="'+X(end)+'" cy="'+Y(pts[pts.length-1][1])+'" r="4.5" fill="#0f1b2d" stroke="#fff" stroke-width="2"/>'+
+'<g class="hv" style="display:none"><line y1="'+T+'" y2="'+(H-B)+'" stroke="#5b6b7c" stroke-dasharray="3 3"/><circle r="5" fill="#0f1b2d" stroke="#fff" stroke-width="2"/></g><rect x="'+L+'" y="0" width="'+(W-L-R)+'" height="'+H+'" fill="transparent"/></svg>';
+var s=cv.querySelector('svg'),hv=s.querySelector('.hv');
+function mv(e){var r=s.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left,x=Math.min(Math.max(cx*W/r.width,L),W-R),
+t=new Date(+t0+(x-L)/(W-L-R)*sp);t=new Date(Math.round((t-D(P[0][0]))/DAY)*DAY+ +D(P[0][0]));if(t<t0)t=t0;if(t>end)t=end;
+var v=at(t),px=X(t);hv.style.display='';hv.querySelector('line').setAttribute('x1',px);hv.querySelector('line').setAttribute('x2',px);
+var c=hv.querySelector('circle');c.setAttribute('cx',px);c.setAttribute('cy',Y(v));
+tip.innerHTML='<span>'+fd(t,{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+'</span><b>'+eur(v)+'</b>';tip.hidden=false;
+var tw=tip.offsetWidth,lx=px*r.width/W;tip.style.left=Math.min(Math.max(lx-tw/2,0),r.width-tw)+'px';tip.style.top=Math.max(Y(v)*r.height/H-58,0)+'px'}
+function out(){hv.style.display='none';tip.hidden=true}
+s.addEventListener('mousemove',mv);s.addEventListener('mouseleave',out);s.addEventListener('touchstart',mv,{passive:true});s.addEventListener('touchmove',mv,{passive:true});s.addEventListener('touchend',function(){setTimeout(out,1500)})}
+var bs=el.querySelectorAll('.rg button'),cur=+(el.querySelector('.rg .on')||{}).dataset?.d||365;
+bs.forEach(function(b){b.onclick=function(){bs.forEach(function(o){o.classList.toggle('on',o==b);o.setAttribute('aria-pressed',o==b)});cur=+b.dataset.d;draw(cur)}});
+draw(cur);var rw;addEventListener('resize',function(){clearTimeout(rw);rw=setTimeout(function(){draw(cur)},150)})})})();"""
+
+
 def chart(hist, x):
-    """Gráfico SVG do preço com o código ao longo do tempo."""
+    """Histórico do preço com o código: cartões de mínimos, períodos e gráfico interativo (JS) com versão SVG estática."""
     pts = sorted((d, code_price(p)) for d, p in hist.items())
+    today = datetime.date.today().isoformat()
     if not pts:
-        pts = [(datetime.date.today().isoformat(), x['priceCode'])]
+        pts = [(today, x['priceCode'])]
+    # só as mudanças de preço (o primeiro e o último dia ficam sempre)
+    ch = [pts[0]] + [p for i, p in enumerate(pts[1:-1], 1) if p[1] != pts[i - 1][1]] + ([pts[-1]] if len(pts) > 1 else [])
+    last = datetime.date.fromisoformat(pts[-1][0])
+    first = datetime.date.fromisoformat(pts[0][0])
+    tracked = (last - first).days
+    lo_in = lambda days: min(v for d, v in pts if (last - datetime.date.fromisoformat(d)).days <= days)
+    since = first.strftime('%-d %b %Y')
+    lo_all = min(v for _, v in pts)
+    lo_date = max(d for d, v in pts if v == lo_all)
+    cards = (f'<div><span>Today with code</span><b>{eur(x["priceCode"])}</b></div>'
+             f'<div><span>Lowest in 30 days</span><b>{eur(lo_in(30))}</b></div>'
+             f'<div><span>Lowest tracked</span><b>{eur(lo_all)}</b><small>on {datetime.date.fromisoformat(lo_date).strftime("%-d %b")}</small></div>')
+    # períodos: mostra um período só se houver dados mais antigos do que o período anterior
+    opts, prev = [], 0
+    for d, lab in ((30, '30 days'), (90, '90 days'), (180, '6 months'), (365, '1 year')):
+        if d == 30 or tracked > prev:
+            opts.append((d, lab))
+        prev = d
+    default = 90 if any(d == 90 for d, _ in opts) else opts[0][0]
+    rg = ''.join(f'<button type="button" data-d="{d}" aria-pressed="{str(d == default).lower()}"{" class=\"on\"" if d == default else ""}>{lab}</button>' for d, lab in opts)
+    rg = f'<div class="rg" role="group" aria-label="Period"{" hidden" if len(opts) < 2 else ""}>{rg}</div>'
+    # versão estática (sem JS e para o Google)
     vals = [v for _, v in pts]
     lo, hi = min(vals), max(vals)
     pad = max((hi - lo) * .25, hi * .05, 1)
     y0, y1 = lo - pad, hi + pad
     W, H, L, R, T, B = 640, 220, 72, 16, 16, 30
-    d0 = datetime.date.fromisoformat(pts[0][0])
-    span = max((datetime.date.fromisoformat(pts[-1][0]) - d0).days, 1)
-    X = lambda d: L + (datetime.date.fromisoformat(d) - d0).days / span * (W - L - R)
+    span = max(tracked, 1)
+    X = lambda d: L + (datetime.date.fromisoformat(d) - first).days / span * (W - L - R)
     Y = lambda v: T + (y1 - v) / (y1 - y0) * (H - T - B)
-    if len(pts) == 1:
-        line = f'M{L},{Y(vals[0]):.1f} L{W - R},{Y(vals[0]):.1f}'
-    else:
-        line = 'M' + ' L'.join(f'{X(d):.1f},{Y(v):.1f}' for d, v in pts)
-        # degraus: o preço mantém-se até à mudança seguinte
-        seg = []
-        for i, (d, v) in enumerate(pts):
-            if i: seg.append(f'L{X(d):.1f},{Y(pts[i - 1][1]):.1f} L{X(d):.1f},{Y(v):.1f}')
-            else: seg.append(f'M{X(d):.1f},{Y(v):.1f}')
-        line = ' '.join(seg)
-    grid = ''
-    for v in (y0 + (y1 - y0) * k / 3 for k in range(4)):
-        grid += f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#e3e8ef"/><text x="{L - 8}" y="{Y(v) + 4:.1f}" text-anchor="end" font-size="11" fill="#5b6b7c">€{v:,.0f}</text>'
-    fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %b')
-    labels = f'<text x="{L}" y="{H - 8}" font-size="11" fill="#5b6b7c">{fmt(pts[0][0])}</text><text x="{W - R}" y="{H - 8}" text-anchor="end" font-size="11" fill="#5b6b7c">{fmt(pts[-1][0]) if len(pts) > 1 else "today"}</text>'
-    last = pts[-1]
-    dot = f'<circle cx="{X(last[0]) if len(pts) > 1 else W - R:.1f}" cy="{Y(last[1]):.1f}" r="5" fill="#2e7d5b"/>'
-    svg = (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Price history of {E(x["name"])} with code {CODE}">{grid}{labels}'
-           f'<path d="{line}" fill="none" stroke="#0f1b2d" stroke-width="3" stroke-linejoin="round"/>{dot}</svg>')
-    since = datetime.date.fromisoformat(pts[0][0]).strftime('%-d %B %Y')
-    n = len(pts)
-    msg = (f'We check this price every morning. Tracking started on {since}, so the chart fills in day by day.' if n < 14
-           else f'Prices with code {CODE}, checked every morning since {since}.')
-    return (f'<div class="chart">{svg}<div class="st"><span>Today <b>{eur(x["priceCode"])}</b></span><span>Lowest <b>{eur(lo)}</b></span>'
-            f'<span>Highest <b>{eur(hi)}</b></span><span>Shop RRP <b>{eur(x["rrp"])}</b></span></div><p>{msg}</p></div>')
+    seg = []
+    for i, (d, v) in enumerate(pts):
+        seg.append(f'L{X(d):.1f},{Y(pts[i - 1][1]):.1f} L{X(d):.1f},{Y(v):.1f}' if i else f'M{X(d):.1f},{Y(v):.1f}')
+    line = ' '.join(seg) if len(pts) > 1 else f'M{L},{Y(vals[0]):.1f} L{W - R},{Y(vals[0]):.1f}'
+    svg = (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Price history of {E(x["name"])} with code {CODE}">'
+           f'<path d="{line}" fill="none" stroke="#0f1b2d" stroke-width="3"/></svg>')
+    msg = (f'Prices with code {CODE}, checked every morning since {first.strftime("%-d %B %Y")}.'
+           + (' The chart fills in day by day.' if tracked < 30 else '')
+           + f' Shop price without code {eur(x["price"])}' + (f', RRP {eur(x["rrp"])}' if x.get('rrp') and x['rrp'] > x['price'] else '') + '.')
+    data = json.dumps([[d, v] for d, v in ch], separators=(',', ':'))
+    return (f'<div class="chart" data-h=\'{data}\'><div class="chd"><h2>Price history</h2>{rg}</div><div class="cards">{cards}</div>'
+            f'<div class="cw"><div class="cv">{svg}</div><div class="tip" hidden></div></div><p>{msg}</p></div><script>{CHART_JS}</script>')
 
 
 def label(r, k, v):
@@ -321,7 +366,7 @@ def page(x, kind, hist, pool, avg, gone=False):
   </div>
 </div>
 {an_html}
-<section class="box"><h2>Price history</h2>{chart(hist, x)}</section>
+<section class="box">{chart(hist, x)}</section>
 <section class="box"><h2>{'Specs' if kind == 'rackets' else 'Details'}</h2>{specs}</section>
 {score}
 {sim}
