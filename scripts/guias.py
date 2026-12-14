@@ -510,6 +510,15 @@ HUBCSS = """
 .hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hg.h3{grid-template-columns:repeat(3,minmax(0,1fr))}.hg .hb{margin:0}.hg{margin:12px 0}
 .sec{scroll-margin-top:16px;margin-top:34px}.sec>h2{margin:0 0 6px}
 .nores{display:none;color:#5b6b7c}
+.fd{background:#0f1b2d;color:#fff;border-radius:20px;padding:22px 24px;margin:6px 0 18px}.fd h2{margin:0 0 14px;font-size:20px;color:#fff}
+.fs{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.fs label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c9d3e2;flex:1 1 150px}
+.fs label[hidden]{display:none}.fs select{font:600 16px Sora,system-ui,sans-serif;padding:12px 12px;border-radius:12px;border:0;background:#fff;color:#0f1b2d;min-height:48px}
+.fr{margin-top:16px;background:#16263d;border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.fr b{display:block;font-size:18px}.fr small{color:#c9d3e2;font-size:14px}
+.fr .go{margin-left:auto;background:#d4f24a;color:#0f1b2d;border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;white-space:nowrap}
+.fr .alt{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#c9d3e2;align-items:center}.fr .alt a{color:#fff;border:1px solid #3a4c66;border-radius:999px;padding:5px 11px;text-decoration:none}
+.ac{position:relative;max-width:560px}.ac ul{position:absolute;z-index:20;left:0;right:0;top:100%;margin:4px 0 0;padding:6px;list-style:none;background:#fff;border:1px solid #dde3ea;border-radius:14px;box-shadow:0 12px 30px rgba(15,27,45,.12)}
+.ac li a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:15px}.ac li a:hover,.ac li a.on{background:#eef2f7}.ac li small{color:#5b6b7c;white-space:nowrap}
+@media(max-width:760px){.fr .go{margin-left:0;width:100%;text-align:center}}
 @media(max-width:1000px){.hg.h3{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr)}}
 """
 
@@ -556,19 +565,68 @@ def hub():
                 ('Backpacks', 'best-padel-backpacks/'), ('Racket bags', 'best-padel-racket-bags/')], 'best-padel-bags/')
     pros = card("Pro players' rackets", 'What the pros play with, and the easier versions.', [(n, p) for n, p in PLAYERS] + [('All players', 'pro-padel-rackets/')])
     learn = card('Learn', 'Short, practical guides.', [('How to choose a padel racket', 'how-to-choose-a-padel-racket/'), ('Best padel rackets of the year', 'best-padel-rackets/')])
-    srch = ('<label class="hs"><span style="position:absolute;left:-9999px">Search the guides</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6b7c" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
-            '<input id="gq" type="search" placeholder="Try: control, beginners, 100, women, Coello…" autocomplete="off"></label>'
-            '<nav class="jn" aria-label="Sections"><a href="#rackets">Rackets</a><a href="#shoes">Shoes</a><a href="#bags">Bags</a><a href="#pros">Pro players</a><a href="#learn">Learn</a></nav>')
+    import json as _j
+    titles = {p: h[0].upper() + h[1:] for p, h, _, _ in LISTS}
+    counts = {p: n for p, _, _, n in LISTS}
+    titles.update({p: 'Best padel rackets: ' + t.lower() for p, t in RANK_LINKS})
+    titles.update({p: t for p, t, _ in GUIDE_LINKS})
+    titles.update({p: f'{b} padel rackets' for b, p in BRANDS})
+    titles.update({p: f"{n}'s padel racket" for n, p in PLAYERS})
+    pages = [{'p': p, 't': t, 'n': counts.get(p)} for p, t in titles.items() if p in have]
+    srch = ('<div class="fd" id="finder"><h2>What are you looking for?</h2><div class="fs">'
+            '<label>I need<select id="f-what"><option value="r">Padel rackets</option><option value="s">Padel shoes</option><option value="b">Padel bags</option></select></label>'
+            '<label id="l-lv">My level<select id="f-lv"><option value="">Any level</option><option value="beginners">Beginner</option><option value="intermediate-players">Intermediate</option><option value="advanced-players">Advanced</option></select></label>'
+            '<label id="l-st">I want<select id="f-st"><option value="">Any style</option><option value="control">Control</option><option value="power">Power (attack)</option><option value="all-round">All-round</option></select></label>'
+            '<label id="l-for" hidden>For<select id="f-for"><option value="">Anyone</option><option value="mens">Men</option><option value="womens">Women</option><option value="beg">Beginners</option></select></label>'
+            '<label id="l-bt" hidden>Type<select id="f-bt"><option value="">Any</option><option value="backpacks">Backpack</option><option value="racket-bags">Racket bag</option></select></label>'
+            '<label>Budget<select id="f-pr"><option value="">No limit</option><option value="50">Up to €50</option><option value="100">Up to €100</option><option value="150">Up to €150</option><option value="200">Up to €200</option></select></label>'
+            '</div><div class="fr" id="f-res" aria-live="polite"></div></div>'
+            '<div class="ac"><label class="hs"><span style="position:absolute;left:-9999px">Search the guides</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6b7c" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+            '<input id="gq" type="search" placeholder="Or search: control, beginners, 100, women, Coello…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gql"></label><ul id="gql" role="listbox" hidden></ul></div>'
+            '<nav class="jn" aria-label="Sections"><a href="#rackets">Rackets</a><a href="#shoes">Shoes</a><a href="#bags">Bags</a><a href="#pros">Pro players</a><a href="#learn">Learn</a></nav>'
+            '<script>window.GPAGES=' + _j.dumps(pages, ensure_ascii=False).replace('</', '<\\/') + ';</script>')
     body = (f'<style>{HUBCSS}</style><p class="lede">Pick what you are looking for: every list shows the products in stock today at PadelPROShop, with our 10% code already applied, and is rebuilt every morning.</p>' + srch +
             f'<section class="sec" id="rackets"><h2>Padel rackets</h2><p>Start with your playing style or your level.</p><h3 style="margin:18px 0 0">By playing style</h3><div class="hg h3">{by_style}</div><h3 style="margin:18px 0 0">By level</h3><div class="hg h3">{by_level}</div><h3 style="margin:18px 0 0">More ways to choose</h3><div class="hg">{price}{more}</div><div class="hg">{needs}{brands}</div></section>'
             f'<section class="sec" id="shoes"><h2>Padel shoes</h2><div class="hg">{shoes}</div></section>'
             f'<section class="sec" id="bags"><h2>Padel bags</h2>{bags}</section>'
             f'<section class="sec" id="pros"><h2>Pro players</h2>{pros}</section>'
-            f'<section class="sec" id="learn"><h2>Learn</h2>{learn}</section><p class="nores" id="nores">No guide matches that. Try another word, or <a href="/">browse all rackets</a>.</p>'
-            """<script>(function(){var q=document.getElementById('gq');q.addEventListener('input',function(){var v=q.value.trim().toLowerCase().replace('€',''),any=false;
-document.querySelectorAll('.hb').forEach(function(c){var ok=!v||c.dataset.k.indexOf(v)>-1;c.querySelectorAll('.ch a').forEach(function(a){var m=!v||a.textContent.toLowerCase().indexOf(v)>-1||c.querySelector('h3').textContent.toLowerCase().indexOf(v)>-1;a.style.display=m?'':'none';if(m)ok=true});
-c.style.display=ok?'':'none';if(ok)any=true});document.querySelectorAll('.sec').forEach(function(s){s.style.display=[].some.call(s.querySelectorAll('.hb'),function(c){return c.style.display!=='none'})?'':'none'});
-document.getElementById('nores').style.display=any?'none':'block'})})();</script>""")
+            f'<section class="sec" id="learn"><h2>Learn</h2>{learn}</section>'
+            """<script>(function(){var P={},$=function(i){return document.getElementById(i)};GPAGES.forEach(function(x){P[x.p]=x});
+function has(p){return P[p]?p:null}
+function cands(){var w=$('f-what').value,lv=$('f-lv').value,st=$('f-st').value,pr=$('f-pr').value,fo=$('f-for').value,bt=$('f-bt').value,c=[];
+if(w==='r'){var pl=pr==='50'?['50']:pr?[pr]:[];
+ if(st&&lv)c.push('best-'+st+'-padel-rackets-for-'+lv+'/');
+ if(lv&&pr)c.push('best-padel-rackets-for-'+lv+'-under-'+pr+'/');
+ if(st&&pr)c.push('best-'+st+'-padel-rackets-under-'+pr+'/');
+ if(st&&lv)c.push('best-'+st+'-padel-rackets-for-'+lv+'/');
+ if(lv)c.push('best-padel-rackets-for-'+lv+'/');
+ if(st)c.push('best-'+st+'-padel-rackets/');
+ if(pr)c.push('best-padel-rackets-under-'+pr+'/');
+ c.push('best-padel-rackets/')}
+else if(w==='s'){if(fo==='beg')c.push('best-padel-shoes-for-beginners/');
+ if(fo&&fo!=='beg'&&pr)c.push('best-'+fo+'-padel-shoes-under-'+pr+'/');
+ if(fo&&fo!=='beg')c.push('best-'+fo+'-padel-shoes/');
+ if(pr)c.push('best-padel-shoes-under-'+pr+'/');c.push('best-padel-shoes/')}
+else{if(bt)c.push('best-padel-'+bt+'/');if(pr)c.push('best-padel-bags-under-'+pr+'/');c.push('best-padel-bags/')}
+var out=[];c.forEach(function(p){if(has(p)&&out.indexOf(p)<0)out.push(p)});return out}
+function show(){var w=$('f-what').value;$('l-lv').hidden=$('l-st').hidden=w!=='r';$('l-for').hidden=w!=='s';$('l-bt').hidden=w!=='b';
+var c=cands(),r=$('f-res');if(!c.length){r.innerHTML='';return}var b=P[c[0]];
+if(w==='r'&&$('f-lv').value&&$('f-st').value&&$('f-pr').value){var lvn={'beginners':'beginner','intermediate-players':'intermediate','advanced-players':'advanced'}[$('f-lv').value];
+var t=$('f-st').options[$('f-st').selectedIndex].text.replace(' (attack)','').toLowerCase()+' rackets for '+lvn+' players up to €'+$('f-pr').value;
+r.innerHTML='<div><small>Your search</small><b>'+t[0].toUpperCase()+t.slice(1)+'</b><small>All matching rackets in stock, with prices including code PADELPT</small></div><a class="go" href="/?level='+lvn+'&style='+$('f-st').value+'&price='+$('f-pr').value+'">Show me →</a>'+
+'<div class="alt">Ranked lists: '+c.slice(0,3).map(function(p){return '<a href="/'+p+'">'+P[p].t+'</a>'}).join('')+'</div>';return}
+var exact=(w!=='r')||(!!$('f-lv').value+!!$('f-st').value+!!$('f-pr').value<3)||false;
+r.innerHTML='<div><small>Your list</small><b>'+b.t+'</b>'+(b.n?'<small>'+b.n+' in stock today · prices with code PADELPT</small>':'')+'</div><a class="go" href="/'+b.p+'">Show me →</a>'+
+(c.length>1?'<div class="alt">Also: '+c.slice(1,4).map(function(p){return '<a href="/'+p+'">'+P[p].t+'</a>'}).join('')+'</div>':'')}
+['f-what','f-lv','f-st','f-pr','f-for','f-bt'].forEach(function(i){$(i).addEventListener('change',show)});show();
+var q=$('gq'),ul=$('gql'),sel=-1;function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace('€','')}
+q.addEventListener('input',function(){var w=norm(q.value).split(/\\s+/).filter(Boolean);sel=-1;if(!w.length){ul.hidden=true;q.setAttribute('aria-expanded','false');return}
+var m=GPAGES.map(function(x){var t=norm(x.t+' '+x.p.replace(/-/g,' '));var s=0;for(var i=0;i<w.length;i++){if(t.indexOf(w[i])<0)return null;s+=t.indexOf(w[i])}return [s+(x.t.length/100),x]}).filter(Boolean).sort(function(a,b){return a[0]-b[0]}).slice(0,8);
+ul.innerHTML=m.length?m.map(function(z){var x=z[1];return '<li role="option"><a href="/'+x.p+'"><span>'+x.t+'</span>'+(x.n?'<small>'+x.n+' in stock</small>':'')+'</a></li>'}).join(''):'<li style="padding:10px 12px;color:#5b6b7c">No guide matches. Try another word.</li>';
+ul.hidden=false;q.setAttribute('aria-expanded','true')});
+q.addEventListener('keydown',function(e){var a=ul.querySelectorAll('a');if(!a.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a.forEach(function(x,i){x.classList.toggle('on',i===sel)})}
+else if(e.key==='Enter'){location.href=a[Math.max(sel,0)].href}else if(e.key==='Escape'){ul.hidden=true}});
+document.addEventListener('click',function(e){if(!e.target.closest('.ac'))ul.hidden=true})})();</script>""")
     return dict(path='guides/', title=f'Padel Buying Guides {yr}: Rackets, Shoes & Bags | padelcoupon',
                 desc='Find the right padel racket, shoes or bag: lists by style, level and budget, pro players\' rackets and buying guides, all updated daily with 10% code PADELPT.',
                 h1='Padel buying guides', body=body, ld=[])
