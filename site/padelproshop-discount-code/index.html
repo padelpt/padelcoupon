@@ -47,7 +47,7 @@ button,input,select{font:inherit;color:inherit}
 .strip .mq{display:inline-flex;align-items:center;gap:0;animation:mq var(--dur,60s) linear infinite;padding:10px 0}
 .strip:hover .mq,.strip:focus-within .mq{animation-play-state:paused}
 .strip .it{display:inline-block;line-height:28px;padding:0 22px;border-right:1px solid #0f1b2d33}
-.strip b{font-weight:800}.strip .it.shl{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.strip b{font-weight:800}.strip a.sl{color:inherit;text-decoration:none;display:block}.strip a.it.sl{display:inline-block}.strip a.sl:hover b{text-decoration:underline}.strip .it.shl{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .strip .sm{display:none;text-align:center;padding:9px 16px;white-space:normal;line-height:1.45}.strip .sm b{font-weight:800}
 .strip.static .mq{animation:none;justify-content:center;width:100%}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -345,7 +345,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
   <div>
     <p class="kick" id="kick">Rackets, shoes and bags from the top padel brands</p>
     <h1>PadelPROShop discount code: PADELPT</h1>
-    <p class="lede">The code works on every product, including items already on sale.<span class="lx"> Use any Buy now button below and it is applied automatically, or type PADELPT at checkout.</span></p>
+    <p class="lede">The code works on every product, including items already on sale.<span class="lx"> Use any View deal button below and it is applied automatically, or type PADELPT at checkout.</span></p>
     <div class="coupon" id="code"><div class="cc"><span class="cl">PadelPROShop code</span><span class="cv">PADELPT</span></div><div class="cd"><p><b>10% off everything</b>sale items included</p><button class="cp" id="copy" type="button">Copy code</button></div></div>
     <form class="sbox" role="search" id="sform"><label for="q" class="vh">Search</label><input type="search" id="q" placeholder="Search brand or model, e.g. adidas 2027"><button type="submit">Search</button></form>
     <div class="tabs" role="tablist" aria-label="Category"><a role="tab" href="/" data-cat="rackets" aria-selected="true">Rackets <small id="n-rackets"></small></a><a role="tab" href="/padel-shoes/" data-cat="shoes" aria-selected="false">Shoes <small id="n-shoes"></small></a><a role="tab" href="/padel-bags/" data-cat="bags" aria-selected="false">Bags <small id="n-bags"></small></a></div>
@@ -389,7 +389,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px;color:var(--mut
     <h2 id="codeh">How to use code PADELPT</h2>
     <p class="sl">10% off everything at PadelPROShop, sale items included.</p>
     <ol class="steps">
-      <li><span class="sn">1</span><div><b>Press Buy now</b><p>On any product here. The code is added to your basket automatically.</p></div></li>
+      <li><span class="sn">1</span><div><b>Press View deal</b><p>On any product here. The code is added to your basket automatically.</p></div></li>
       <li><span class="sn">2</span><div><b>Or copy the code</b><p>Paste it in the discount field at checkout on padelproshop.com.</p><button type="button" class="scp" id="scp"><span>PADELPT</span>Copy code</button></div></li>
       <li><span class="sn">3</span><div><b>Check the 10% before you pay</b><p>It shows as a discount line in your order summary.</p></div></li>
     </ol>
@@ -468,14 +468,14 @@ function pcard(r){const off=r.rrp>r.price?Math.round((1-r.price/r.rrp)*100):0;co
 return `<article class="card"><button type="button" class="pic" data-det="${r.id}" aria-label="See details of ${esc(r.name)}">${off?`<span class="off">−${off}%</span>`:''}${r.available?'':'<span class="oos">Out of stock</span>'}${PH}<img src="${esc(imgOf(r))}" data-alt="${esc(imgOf(r)!==r.img?r.img||'':'')}" alt="${esc(r.name)}" loading="lazy" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()"><span class="zoom">See details</span></button>
 <div class="body"><span class="brand">${esc(r.brand)}</span><h3><a class="nm" href="${pageOf(r)}" data-det="${r.id}">${esc(r.name)}</a></h3><div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
 <div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with our discount code</em></div>
-<div class="acts"><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></div></div></article>`}
+<div class="acts"><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">View deal</a></div></div></article>`}
 function card(r){if(r.cat)return pcard(r);const off=r.rrp>r.price?Math.round((1-r.price/r.rrp)*100):0,on=sel.has(r.id);
 const w=r.weightMin==null?'':r.weightMin===r.weightMax?`${r.weightMin} g`:`${r.weightMin}–${r.weightMax} g`;
 const tags=[r.level,r.shape,w].filter(Boolean);
 return `<article class="card"><button type="button" class="pic" data-det="${r.id}" aria-label="See specs of ${esc(r.name)}">${off?`<span class="off">−${off}%</span>`:''}${r.available?'':'<span class="oos">Out of stock</span>'}${racketSVG(r.shape)}${r.imgLocal||r.img?`<img src="${esc(imgOf(r))}" data-alt="${esc(imgOf(r)!==r.img?r.img||'':'')}" alt="${esc(r.name)}" loading="lazy" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()">`:''}<span class="zoom">See specs</span></button>
 <div class="body"><span class="brand">${esc(r.brand)}</span><h3><a class="nm" href="${pageOf(r)}" data-det="${r.id}">${esc(r.name)}</a></h3><div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
 <div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with our discount code</em></div>
-<div class="acts"><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a><button type="button" class="btn cmp" data-id="${r.id}" aria-pressed="${on}">${on?'Added':'Compare'}</button></div></div></article>`}
+<div class="acts"><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">View deal</a><button type="button" class="btn cmp" data-id="${r.id}" aria-pressed="${on}">${on?'Added':'Compare'}</button></div></div></article>`}
 
 function render(){const L=sorted(DATA().filter(pass));const nn=NOUN[CAT];$('count').textContent=`${L.length} ${L.length===1?nn[0]:nn[1]}`;
 $('grid').innerHTML=L.length?L.slice(0,page).map(card).join(''):'<div class="empty">Nothing matches all these filters.<br><button type="button" class="more" data-clear>Clear filters</button></div>';
@@ -511,7 +511,7 @@ function picks(){const meta=window.__meta||{};const D=DATA();const pool=D.filter
  if(!deal){const alt=pool.filter(r=>r!==pick);deal=alt[(dayN()+7)%Math.max(alt.length,1)]}return [pick,deal]}
 function fcard(r,cls,lab,right){if(!r)return'';const meta=r.cat?[r.sub,sizeRange(r)].filter(Boolean).join(' · '):[r.level,r.shape,r.weightMin?(r.weightMin===r.weightMax?r.weightMin+' g':r.weightMin+'–'+r.weightMax+' g'):''].filter(Boolean).join(' · ');
  return `<article class="fc"><button type="button" class="im" data-det="${r.id}" aria-label="See details of ${esc(r.name)}"><span class="lab ${cls}">${lab}</span>${right?`<span class="off">${right}</span>`:''}${r.cat?PH:racketSVG(r.shape)}<img src="${esc(imgOf(r))}" alt="${esc(r.name)}" onerror="this.remove()"></button>
-<div class="fb"><span class="brand">${esc(r.brand)}</span><h3>${esc(r.name)}</h3><span class="meta">${esc(meta)}</span><div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with our discount code</em></div><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a></div></article>`}
+<div class="fb"><span class="brand">${esc(r.brand)}</span><h3>${esc(r.name)}</h3><span class="meta">${esc(meta)}</span><div class="price">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with our discount code</em></div><a class="btn buy" href="${esc(r.buy)}" target="_blank" rel="noopener">View deal</a></div></article>`}
 function hero(){const [p,d]=picks();const off=r=>r&&r.rrp>r.price?'−'+Math.round((1-r.price/r.rrp)*100)+'%':'';
  $('feat').innerHTML=fcard(p,'p','Pick of the day',off(p))+fcard(d,'c',PROMO?PROMO.name+' deal':'Deal of the day',off(d));
  const all=R.concat(PR),brands=new Set(all.map(r=>r.brand)).size;
@@ -524,9 +524,9 @@ function drops(){const D=DATA().filter(r=>r.available&&r.rrp>r.price);const off=
  $('dropnote').textContent=PROMO?`${PROMO.name} · ends ${new Date(PROMO.end+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`:'Updated every morning';
  const card=(r,dup)=>`<button type="button" class="dc" data-det="${r.id}"${dup?' aria-hidden="true" tabindex="-1"':''}><span class="di"><img src="${esc(imgOf(r))}" alt="" loading="lazy" onerror="this.remove()"></span><span class="dp">−${Math.round(off(r)*100)}%</span><span class="dbr">${esc(r.brand)}</span><strong>${esc(r.name)}</strong><span class="dpr"><b>${eur(r.priceCode)}</b><s>${eur(r.rrp)}</s></span></button>`;
  $('drops').innerHTML=`<div class="dtrack" style="--ddur:${out.length*9}s">${out.map(r=>card(r)).join('')}${out.map(r=>card(r,1)).join('')}</div>`}
-function promoStrip(){const codeIt=`<span class="it"><b>Use code PADELPT · 10% OFF</b> at PadelPROShop</span>`;$('strip').hidden=false;
+function promoStrip(){const SHOPL='https://padelproshop.com/discount/PADELPT?redirect=/en';const codeIt=`<a class="it sl" href="${SHOPL}" target="_blank" rel="noopener sponsored"><b>Use code PADELPT · 10% OFF</b> at PadelPROShop →</a>`;$('strip').hidden=false;
  const end=PROMO?new Date(PROMO.end+'T23:59:59'):null;
- if(!PROMO||Date.now()>end){$('strip').classList.add('static');$('strip').innerHTML=`<div class="mq">${codeIt}<span class="it">Sale items included</span></div><div class="sm"><b>Use code PADELPT · 10% OFF</b> at PadelPROShop</div>`;return}
+ if(!PROMO||Date.now()>end){$('strip').classList.add('static');$('strip').innerHTML=`<a class="sl" href="${SHOPL}" target="_blank" rel="noopener sponsored"><div class="mq"><span class="it"><b>Use code PADELPT · 10% OFF</b> at PadelPROShop</span><span class="it">Sale items included →</span></div><div class="sm"><b>Use code PADELPT · 10% OFF</b> at PadelPROShop →</div></a>`;return}
  const n=R.filter(r=>r.promo&&r.available).length;const ed=end.toLocaleDateString('en-GB',{day:'numeric',month:'long'});
  const top=PROMO.top.map(i=>R.find(r=>r.id===i)).filter(r=>r&&r.available).slice(0,8);
  const items=[codeIt,`<span class="it shl">${esc(PROMO.name)} · until ${ed}</span>`,`<span class="it"><button type="button" data-deals><b>${n} rackets reduced</b> <span>See the deals →</span></button></span>`]
@@ -549,7 +549,7 @@ const hl=[best.length?`<li><b class="up">Stands out for:</b> ${best.map(x=>x[0].
 $('dn').textContent=r.name;
 $('dbody').innerHTML=`<div class="dtop"><div class="dimg">${racketSVG(r.shape)}<img src="${esc(imgOf(r))}" alt="${esc(r.name)}" onerror="this.remove()" style="position:absolute;inset:0;background:#fff"></div>
 <div class="dprice">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with our discount code<span class="aa">, applied automatically</span></em></div>
-<a class="btn buy" style="width:100%" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a><a class="fullp" href="${pageOf(r)}">Full specs &amp; price history →</a>
+<a class="btn buy" style="width:100%" href="${esc(r.buy)}" target="_blank" rel="noopener">View at PadelPROShop</a><a class="fullp" href="${pageOf(r)}">Full specs &amp; price history →</a>
 <button type="button" class="btn cmp" style="width:100%;margin-top:8px" data-id="${r.id}" aria-pressed="${sel.has(r.id)}">${sel.has(r.id)?'Added':'Compare'}</button></div>
 <div><dl class="specs">${spec.map(([k,v])=>`<div class="sp"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${rn}
 <div class="prof"><h3>Where it stands out</h3><div class="keyl"><span><i></i>this racket</span><span><u></u>average of ${esc(grp)}</span></div>${rows}<ul class="hl">${hl}</ul>
@@ -559,7 +559,7 @@ function pdetails(r){const z=(r.sizes||[]);const spec=[['Brand',r.brand],[r.cat=
 $('dn').textContent=r.name;
 $('dbody').innerHTML=`<div class="dtop"><div class="dimg">${PH}<img src="${esc(imgOf(r))}" alt="${esc(r.name)}" onerror="this.remove()" style="position:absolute;inset:0;background:#fff"></div>
 <div class="dprice">${r.rrp>r.priceCode?`<s>${eur(r.rrp)}</s>`:''}<b>${eur(r.priceCode)}</b><em>with our discount code<span class="aa">, applied automatically</span></em></div>
-<a class="btn buy" style="width:100%" href="${esc(r.buy)}" target="_blank" rel="noopener">Buy now</a><a class="fullp" href="${pageOf(r)}">Full specs &amp; price history →</a></div>
+<a class="btn buy" style="width:100%" href="${esc(r.buy)}" target="_blank" rel="noopener">View at PadelPROShop</a><a class="fullp" href="${pageOf(r)}">Full specs &amp; price history →</a></div>
 <div><dl class="specs">${spec.map(([k,v])=>`<div class="sp"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${r.cat==='shoes'?`<div class="prof"><h3>Sizes in stock</h3><div class="chips" style="margin-top:10px">${z.length?z.map(v=>`<span class="tag" style="font-size:14px;padding:6px 10px">${esc(v)}</span>`).join(''):'<span class="sub">No sizes in stock right now.</span>'}</div><p class="sub">EU sizes. Check the size guide on the product page before ordering.</p></div>`:''}</div>`;
 $('det').showModal()}
@@ -575,7 +575,7 @@ function compare(){const P=picked,n=P.length,S=P.map(scores),col=i=>`style="--c:
  const ci=P.reduce((a,r,i)=>r.priceCode<P[a].priceCode?i:a,0),dear=Math.max(...P.map(r=>r.priceCode));
  $('crk').style.setProperty('--n',n);$('cbuy').style.setProperty('--n',n);
  $('crk').innerHTML=P.map((r,i)=>`<button type="button" class="crc" ${col(i)} data-det="${r.id}" aria-label="See details of ${esc(r.name)}"><span class="ci"><img src="${esc(imgOf(r))}" alt="" onerror="this.remove()"></span><span style="display:flex;flex-direction:column;min-width:0;font:inherit"><b>${esc(sn(r))}</b><span>${eur(r.priceCode)}</span></span></button>`).join('');
- $('cbuy').innerHTML=P.map((r,i)=>`<a ${col(i)} href="${esc(r.buy)}" target="_blank" rel="noopener">Buy${n<=2?' '+esc(sn(r).split(' ').slice(n===1?0:1,3).join(' ')):''}<small>${eur(r.priceCode)}</small></a>`).join('');
+ $('cbuy').innerHTML=P.map((r,i)=>`<a ${col(i)} href="${esc(r.buy)}" target="_blank" rel="noopener">View${n<=2?' '+esc(sn(r).split(' ').slice(n===1?0:1,3).join(' ')):''}<small>${eur(r.priceCode)}</small></a>`).join('');
  // Overview
  let head,sub;
  if(top>0&&lead.length===1){const w=lead[0];head=`${esc(s4(P[w]))} wins ${top} of ${AXES.length} points`;
