@@ -501,9 +501,10 @@ def init_avg(R):
 
 PLAYERS = []  # (nome, caminho) preenchido por paginas.py
 HUBCSS = """
-.hs{position:relative;margin:4px 0 14px;max-width:560px}.hs input{width:100%;box-sizing:border-box;font:16px Sora,system-ui,sans-serif;padding:14px 16px 14px 44px;border:1.5px solid #cfd8e3;border-radius:14px;background:#fff}
+.hs{display:block;position:relative;margin:0;max-width:560px}.hs input{width:100%;box-sizing:border-box;font:16px Sora,system-ui,sans-serif;padding:14px 16px 14px 44px;border:1.5px solid #cfd8e3;border-radius:14px;background:#fff}
 .hs svg{position:absolute;left:15px;top:50%;transform:translateY(-50%)}
-.jn{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.jn a{background:#0f1b2d;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;text-decoration:none}
+.jn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:22px 0 30px;padding-top:18px;border-top:1px solid #e3e8ef}.jn span{color:#5b6b7c;font-size:13px;font-weight:600;margin-right:4px}.jn a{background:#fff;color:#0f1b2d;border:1px solid #cfd8e3;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;text-decoration:none;line-height:1.2}.jn a:hover{border-color:#0f1b2d;background:#f4f6f9}
+@media(max-width:600px){.jn{gap:6px;margin:18px 0 24px;padding:16px 0 2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.jn::-webkit-scrollbar{display:none}.jn a,.jn span{flex:none}.jn a{padding:6px 12px;font-size:13px}}
 .hb{background:#fff;border:1px solid #dde3ea;border-radius:18px;padding:18px 20px;margin:12px 0}.hb h3{margin:0 0 4px;font-size:18px}.hb p{margin:0 0 12px;color:#5b6b7c;font-size:14px}
 .ch{display:flex;gap:8px;flex-wrap:wrap}.ch a{border:1.5px solid #cfd8e3;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;text-decoration:none;background:#fff}.ch a:hover{border-color:#0f1b2d}
 .ch a.m{background:#d4f24a;border-color:#d4f24a}
@@ -516,7 +517,7 @@ HUBCSS = """
 .fr{margin-top:16px;background:#16263d;border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.fr b{display:block;font-size:18px}.fr small{color:#c9d3e2;font-size:14px}
 .fr .go{margin-left:auto;background:#d4f24a;color:#0f1b2d;border-radius:12px;padding:12px 18px;font-weight:700;text-decoration:none;white-space:nowrap}
 .fr .alt{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#c9d3e2;align-items:center}.fr .alt a{color:#fff;border:1px solid #3a4c66;border-radius:999px;padding:5px 11px;text-decoration:none}
-.ac{position:relative;max-width:560px}.ac ul{position:absolute;z-index:20;left:0;right:0;top:100%;margin:4px 0 0;padding:6px;list-style:none;background:#fff;border:1px solid #dde3ea;border-radius:14px;box-shadow:0 12px 30px rgba(15,27,45,.12)}
+.ac{position:relative;max-width:560px;margin-top:16px}.ac ul{position:absolute;z-index:20;left:0;right:0;top:100%;margin:4px 0 0;padding:6px;list-style:none;background:#fff;border:1px solid #dde3ea;border-radius:14px;box-shadow:0 12px 30px rgba(15,27,45,.12)}
 .ac li a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:15px}.ac li a:hover,.ac li a.on{background:#eef2f7}.ac li small{color:#5b6b7c;white-space:nowrap}
 @media(max-width:760px){.fr .go{margin-left:0;width:100%;text-align:center}}
 @media(max-width:1000px){.hg.h3{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr)}}
@@ -582,8 +583,8 @@ def hub():
             '<label>Budget<select id="f-pr"><option value="">No limit</option><option value="50">Up to €50</option><option value="100">Up to €100</option><option value="150">Up to €150</option><option value="200">Up to €200</option></select></label>'
             '</div><div class="fr" id="f-res" aria-live="polite"></div></div>'
             '<div class="ac"><label class="hs"><span style="position:absolute;left:-9999px">Search the guides</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6b7c" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
-            '<input id="gq" type="search" placeholder="Or search: control, beginners, 100, women, Coello…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gql"></label><ul id="gql" role="listbox" hidden></ul></div>'
-            '<nav class="jn" aria-label="Sections"><a href="#rackets">Rackets</a><a href="#shoes">Shoes</a><a href="#bags">Bags</a><a href="#pros">Pro players</a><a href="#learn">Learn</a></nav>'
+            '<input id="gq" type="search" placeholder="Search: control, women, 100, Coello…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gql"></label><ul id="gql" role="listbox" hidden></ul></div>'
+            '<nav class="jn" aria-label="Sections"><span>Jump to</span><a href="#rackets">Rackets</a><a href="#shoes">Shoes</a><a href="#bags">Bags</a><a href="#pros">Pro players</a><a href="#learn">Learn</a></nav>'
             '<script>window.GPAGES=' + _j.dumps(pages, ensure_ascii=False).replace('</', '<\\/') + ';</script>')
     body = (f'<style>{HUBCSS}</style><p class="lede">Pick what you are looking for: every list shows the products in stock today at PadelPROShop, with our 10% code already applied, and is rebuilt every morning.</p>' + srch +
             f'<section class="sec" id="rackets"><h2>Padel rackets</h2><p>Start with your playing style or your level.</p><h3 style="margin:18px 0 0">By playing style</h3><div class="hg h3">{by_style}</div><h3 style="margin:18px 0 0">By level</h3><div class="hg h3">{by_level}</div><h3 style="margin:18px 0 0">More ways to choose</h3><div class="hg">{price}{more}</div><div class="hg">{needs}{brands}</div></section>'
