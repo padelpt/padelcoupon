@@ -47,12 +47,14 @@ Face material;Fibra de vidrio;Fibreglass;5
 Face material;Fibreglass;Fibreglass;152
 Face material;Fibrix;Fibreglass;1
 Face material;Flex Fiber;Fibreglass;6
+Face material;Glaphite;(sem valor);5
 Face material;HES Carbon;Carbon;8
 Face material;HES Carbon (Double Hexagonal Pattern);Carbon;1
 Face material;HES Carbon 8K;Carbon;4
 Face material;Hybrid Woven (carbon and fiberglass);Hybrid;1
 Face material;Hybrid carbon;Hybrid;2
 Face material;Hybrid composite;Hybrid;26
+Face material;Polyglass;Fibreglass;8
 Face material;Soft Carbon;Carbon;1
 Frame;Carbon Fiber;Carbon;45
 Frame;Carbon fiber;Carbon;10
@@ -61,13 +63,14 @@ Frame;Composición híbrida;Hybrid;6
 Frame;Fiberglass;Fibreglass;4
 Frame;Fibra de carbono;Carbon;8
 Frame;Fibra de vidrio;(sem valor);5
-Frame;Fibreglass;Fibreglass;131
+Frame;Fibreglass;Fibreglass;136
+Frame;Hybrid;(sem valor);8
 Frame;Hybrid composition;(sem valor);35
 Game level;Advanced;Advanced;340
 Game level;Avanzado;Advanced;8
-Game level;Beginner;Beginner;92
+Game level;Beginner;Beginner;97
 Game level;Iniciación;Beginner;8
-Game level;Intermediate;Intermediate;145
+Game level;Intermediate;Intermediate;153
 Game level;Intermedio;Intermediate;3
 Game level;Introduction;Beginner;2
 Rubber;Average;Medium EVA;6
@@ -113,7 +116,7 @@ Rubber;Eva Soft;Soft EVA;2
 Rubber;Eva Soft Energy;Soft EVA;3
 Rubber;Eva Soft Low Density;Soft EVA;2
 Rubber;Eva Soft Performance;Soft EVA;30
-Rubber;Evalastic;EVA;5
+Rubber;Evalastic;EVA;12
 Rubber;Evalstic;EVA;1
 Rubber;Eve;EVA;5
 Rubber;Eve Pro;EVA;1
@@ -158,7 +161,7 @@ Rubber;Mix;EVA;1
 Rubber;Multi-EVA;Medium EVA;1
 Rubber;Multi-EVA foam;Foam;1
 Rubber;Multi-Eva;Medium EVA;2
-Rubber;MultiEVA;Medium EVA;15
+Rubber;MultiEVA;Medium EVA;18
 Rubber;Multieva;Medium EVA;21
 Rubber;Multilayer BlackEva;Medium EVA;1
 Rubber;PRO EVA;EVA;3
@@ -178,33 +181,34 @@ Rubber;Soft Performance;Soft EVA;14
 Rubber;Soft Performance EVA;Soft EVA;1
 Rubber;Soft Performance Eva;Soft EVA;3
 Rubber;SoftEVA;Soft EVA;6
+Rubber;SoftEva;Soft EVA;3
 Rubber;X EVA;EVA;1
 Rubber;X-EVA;EVA;2
 Rubber;foam;Foam;5
 Rubber;powerfoam;Foam;14
 Shape;Diamante (Potencia);Diamond;8
-Shape;Diamond (Power);Diamond;212
+Shape;Diamond (Power);Diamond;217
 Shape;Geometric;Geometric;5
 Shape;Lagrima (Polivalente);Teardrop;2
 Shape;Redonda (Control);Round;9
 Shape;Round (Control);Round;179
 Shape;Tear (Multipurpose);Teardrop;26
-Shape;Teardrop (All-round);Round;5
+Shape;Teardrop (All-round);Round;13
 Shape;Teardrop (Versatile);Teardrop;133
-Surface;3D Grain;Rough 3D;11
+Surface;3D Grain;Rough 3D;15
 Surface;Dual Spin;Rough;13
 Surface;Exclusive Spin;Rough;3
 Surface;Lisa;Smooth;14
-Surface;Rough;Rough;236
+Surface;Rough;Rough;238
 Surface;Rough 3D;Rough 3D;85
 Surface;Rugosa;Rough;7
 Surface;Rugosa 3D;Rough 3D;9
 Surface;Smart Holes Curve;(sem valor);6
 Surface;Smart Holes Lineal;(sem valor);12
-Surface;Smooth;Smooth;101
+Surface;Smooth;Smooth;107
 Surface;Spin Blade Decal;Rough;29
 Surface;Spin Blade Gritt;Rough;1
-Surface;Top Spin;Rough;5
+Surface;Top Spin;Rough;6
 Weight;11.3 oz;[320, 320];1
 Weight;12.7 oz;[360, 360];17
 Weight;13.2 oz;[374, 374];2
@@ -224,7 +228,7 @@ Weight;330-340g;[330, 340];3
 Weight;330-345G;[330, 345];1
 Weight;330–345 g;[330, 345];1
 Weight;335-345;[335, 345];2
-Weight;335-345g;[335, 345];2
+Weight;335-345g;[335, 345];5
 Weight;340;[340, 340];1
 Weight;340-345g;[340, 345];1
 Weight;340-355g;[340, 355];2
@@ -248,7 +252,7 @@ Weight;350 - 365g;[350, 365];2
 Weight;350 – 365 g;[350, 365];1
 Weight;350-360;[350, 360];4
 Weight;350-360 g;[350, 360];1
-Weight;350-360g;[350, 360];24
+Weight;350-360g;[350, 360];25
 Weight;350-365;[350, 365];2
 Weight;350-366;[350, 366];1
 Weight;350-366g;[350, 366];6
@@ -278,7 +282,7 @@ Weight;360 - 380g;[360, 380];1
 Weight;360-370;[360, 370];2
 Weight;360-370 g;[360, 370];1
 Weight;360-370 gr;[360, 370];1
-Weight;360-370g;[360, 370];28
+Weight;360-370g;[360, 370];33
 Weight;360-375;[360, 375];6
 Weight;360-375 g;[360, 375];2
 Weight;360-375G;[360, 375];1
@@ -292,7 +296,7 @@ Weight;365;[365, 365];2
 Weight;365 – 375g;[365, 375];1
 Weight;365-375;[365, 375];5
 Weight;365-375 g;[365, 375];5
-Weight;365-375g;[365, 375];22
+Weight;365-375g;[365, 375];24
 Weight;365-380 gr;[365, 380];1
 Weight;365-380g;[365, 380];3
 Weight;365G;[365, 365];2
@@ -302,4 +306,4 @@ Weight;370;[370, 370];1
 Weight;370 grams;[370, 370];1
 Weight;370-375g;[370, 375];1
 Weight;370g;[370, 370];23
-Weight;9.9oz;[281, 281];2
+Weight;9.9oz;[281, 281];4
