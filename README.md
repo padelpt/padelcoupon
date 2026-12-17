@@ -1,6 +1,6 @@
 # padelcoupon.com
 
-Comparador de raquetes, sapatilhas e sacos de padel da PadelPROShop, com o código de desconto PADELPT.
+Comparador de raquetes, sapatilhas e sacos de padel da PadelPROShop, com o código de desconto PADEL10.
 
 ## Como funciona
 

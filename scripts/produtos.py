@@ -11,7 +11,7 @@ import datetime, html, json, math, os, shutil
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(BASE, *a)
 URL = 'https://padelcoupon.com'
-CODE = 'PADELPT'
+CODE = 'PADEL10'
 FOLDER = {'rackets': 'rackets', 'shoes': 'shoes', 'bags': 'bags'}
 LIST = {'rackets': ('Padel rackets', '/'), 'shoes': ('Padel shoes', '/padel-shoes/'), 'bags': ('Padel bags', '/padel-bags/')}
 E = html.escape
@@ -348,7 +348,7 @@ def page(x, kind, hist, pool, avg, gone=False):
 <script type="application/ld+json">{json.dumps(ld[1:] if gone else ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<a class="strip" href="https://padelproshop.com/discount/PADELPT?redirect=/en" target="_blank" rel="noopener sponsored"><b>Use code {CODE} · 10% OFF</b> everything at PadelPROShop →</a>
+<a class="strip" href="https://padelproshop.com/discount/PADEL10?redirect=/en" target="_blank" rel="noopener sponsored"><b>Use code {CODE} · 10% OFF</b> everything at PadelPROShop →</a>
 <header class="top"><div class="tin"><a class="logo" href="/">padel<span>coupon</span></a><nav class="nav" aria-label="Main"><a href="/">Rackets</a><a href="/padel-shoes/">Shoes</a><a href="/padel-bags/">Bags</a><a href="/guides/">Guides</a><a href="/padelproshop-discount-code/">Discount code</a></nav></div></header>
 <main>
 <nav class="bc" aria-label="Breadcrumb"><a href="/">padelcoupon</a> › <a href="{lst_href}">{lst_name}</a> › {E(x['brand'])}</nav>

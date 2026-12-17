@@ -7,7 +7,7 @@ Uso:      python scripts/outros.py   (depois de normalizar.py)
 import json, os, re, datetime
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(BASE, *a)
-CODE, DISC = 'PADELPT', 0.10
+CODE, DISC = 'PADEL10', 0.10
 SUB = {'Paletero': 'Racket bag', 'Mochila': 'Backpack', 'Bolsas': 'Bag'}
 
 def gender(r):

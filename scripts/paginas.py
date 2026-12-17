@@ -90,35 +90,35 @@ def pages(cat):
     month = datetime.date.today().strftime('%B %Y')
     ranks = [dict(path=f"{rk['slug']}/", cat='rackets',
                   title=f"{(rk.get('h') or 'Best padel rackets ' + rk['name']).title().replace('For ', 'for ').replace('Under ', 'under ')} ({month}) + 10% Code",
-                  desc=f"The best-selling padel rackets {rk['name']} right now, with specs, scores and today's prices including our 10% discount code PADELPT.",
+                  desc=f"The best-selling padel rackets {rk['name']} right now, with specs, scores and today's prices including our 10% discount code PADEL10.",
                   h1=rk.get('h') or f"Best padel rackets {rk['name']}",
                   lede=f"{rk['lead']}|| Compare them side by side and save money with our discount code.",
                   intro=toplist(cat, rk, month), preset=rk['preset'], slug=rk['slug']) for rk in RANKINGS]
     return [
         dict(path='', cat='rackets',
              title='Compare Padel Rackets & Prices – 10% Off at PadelPROShop',
-             desc=f'Compare {n_r} padel rackets in stock by price, level, shape and weight, with specs, scores and price history. Prices include 10% off with code PADELPT.',
+             desc=f'Compare {n_r} padel rackets in stock by price, level, shape and weight, with specs, scores and price history. Prices include 10% off with code PADEL10.',
              h1='Find your racket|and save money',
              lede='Compare rackets, see today\'s real discounts and pay less with our code.|| You\'ll also find the best deals on padel shoes and bags.',
              intro=''),
         dict(path='padel-shoes/', cat='shoes',
-             title='Padel Shoes Deals + 10% Discount Code PADELPT | padelcoupon',
-             desc=f'Compare {n_s} padel shoes in stock from Asics, Bullpadel, Head, adidas and more. Filter by size and gender and save an extra 10% with code PADELPT.',
+             title='Padel Shoes Deals + 10% Discount Code PADEL10 | padelcoupon',
+             desc=f'Compare {n_s} padel shoes in stock from Asics, Bullpadel, Head, adidas and more. Filter by size and gender and save an extra 10% with code PADEL10.',
              h1='Find your padel shoes|and save money',
-             lede='Padel shoes in your size from the top brands, with an extra 10% off.|| See which ones are on sale today and get the discount at checkout with code PADELPT.',
-             intro=intro('Padel shoes', f'{n_s} pairs in stock. Choose your gender and EU size to see only the shoes you can actually order; prices already include the 10% PADELPT discount.')),
+             lede='Padel shoes in your size from the top brands, with an extra 10% off.|| See which ones are on sale today and get the discount at checkout with code PADEL10.',
+             intro=intro('Padel shoes', f'{n_s} pairs in stock. Choose your gender and EU size to see only the shoes you can actually order; prices already include the 10% PADEL10 discount.')),
         dict(path='padel-bags/', cat='bags',
              title='Padel Racket Bags & Backpacks Deals + 10% Discount Code | padelcoupon',
-             desc=f'Compare {n_b} padel racket bags, backpacks and bags in stock. See today\'s deals and save an extra 10% with discount code PADELPT.',
+             desc=f'Compare {n_b} padel racket bags, backpacks and bags in stock. See today\'s deals and save an extra 10% with discount code PADEL10.',
              h1='Find your padel bag|and save money',
-             lede='Racket bags and backpacks from the best padel brands, with an extra 10% off.|| Sale prices are updated every morning and code PADELPT is applied at checkout.',
-             intro=intro('Padel bags', f'{n_b} bags in stock. Filter by racket bag, backpack or bag and by brand; prices already include the 10% PADELPT discount.')),
+             lede='Racket bags and backpacks from the best padel brands, with an extra 10% off.|| Sale prices are updated every morning and code PADEL10 is applied at checkout.',
+             intro=intro('Padel bags', f'{n_b} bags in stock. Filter by racket bag, backpack or bag and by brand; prices already include the 10% PADEL10 discount.')),
         dict(path='padelproshop-discount-code/', cat='rackets',
-             title=f"PadelPROShop Discount Code ({month}): PADELPT – 10% Off",
-             desc='Working PadelPROShop discount code: PADELPT gives 10% off everything, including sale items and Cyber Week deals. How to use it, plus today\'s best padel deals.',
-             h1='PadelPROShop discount code: PADELPT',
-             lede='The code works on every product, including items already on sale.|| Use any View deal button below and it is applied automatically, or type PADELPT at checkout.',
-             intro=intro('How the PadelPROShop code works', 'Code PADELPT takes 10% off your whole order at padelproshop.com: rackets, shoes, clothing, balls and accessories, sale items included. Below are today\'s rackets with the code already worked out.')),
+             title=f"PadelPROShop Discount Code ({month}): PADEL10 – 10% Off",
+             desc='Working PadelPROShop discount code: PADEL10 gives 10% off everything, including sale items and Cyber Week deals. How to use it, plus today\'s best padel deals.',
+             h1='PadelPROShop discount code: PADEL10',
+             lede='The code works on every product, including items already on sale.|| Use any View deal button below and it is applied automatically, or type PADEL10 at checkout.',
+             intro=intro('How the PadelPROShop code works', 'Code PADEL10 takes 10% off your whole order at padelproshop.com: rackets, shoes, clothing, balls and accessories, sale items included. Below are today\'s rackets with the code already worked out.')),
     ] + ranks
 
 
@@ -139,8 +139,8 @@ def og_images():
     d.ellipse((960, -120, 1360, 280), fill='#d4f24a')
     d.text((80, 90), 'padel', font=font(64), fill='white'); w = d.textlength('padel', font=font(64)); d.text((80 + w, 90), 'coupon', font=font(64), fill='#d4f24a')
     d.text((80, 210), 'Compare padel rackets,', font=font(56), fill='white'); d.text((80, 280), 'shoes and bags', font=font(56), fill='white')
-    d.rounded_rectangle((80, 410, 700, 520), 22, fill='#d4f24a'); d.text((112, 432), CODE_TXT, font=font(54), fill='#0f1b2d')
-    d.text((740, 440), 'at PadelPROShop', font=font(40, False), fill='#c9d3e2')
+    d.rounded_rectangle((80, 410, 740, 520), 22, fill='#d4f24a'); d.text((112, 432), CODE_TXT, font=font(54), fill='#0f1b2d')
+    d.text((780, 440), 'at PadelPROShop', font=font(40, False), fill='#c9d3e2')
     im.save(P('site', 'og.png'), optimize=True)
     lg = Image.new('RGB', (512, 512), '#0f1b2d'); d = ImageDraw.Draw(lg); d.ellipse((96, 96, 416, 416), fill='#d4f24a'); d.text((180, 190), 'pc', font=font(130), fill='#0f1b2d')
     lg.save(P('site', 'logo.png'), optimize=True)

@@ -85,7 +85,7 @@ def build(cat):
     body = ('<p class="lede">Every padel racket brand at PadelPROShop with at least a few models in stock, with prices including our 10% code.</p>' + gu.COUPON +
             '<div class="gl">' + ''.join(f'<a href="/{path(b)}"><b>{E(b)} padel rackets</b><span>{n} in stock · from {pr.eur(lo)}</span></a>' for b, n, lo in rows) + '</div>')
     g = dict(path='padel-racket-brands/', title=f'Padel Racket Brands {yr}: Compare Every Brand + 10% Code',
-             desc='Bullpadel, adidas, Nox, Head, Siux, Babolat and more: every padel racket brand at PadelPROShop with models in stock and prices including 10% code PADELPT.',
+             desc='Bullpadel, adidas, Nox, Head, Siux, Babolat and more: every padel racket brand at PadelPROShop with models in stock and prices including 10% code PADEL10.',
              h1='Padel racket brands', body=body, ld=[])
     _write(g, [('padelcoupon', '/')])
     out_paths.append(g['path'])

@@ -111,7 +111,7 @@ def build(cat):
     out = os.path.join(pr.BASE, 'site', 'pro-padel-rackets')
     shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(gu.shell('pro-padel-rackets/', f'Pro Padel Players\' Rackets ({yr}): What Do the Pros Play With?',
-        'The rackets of Tapia, Coello, Galán, Lebrón, Stupaczuk and more: pro versions, easier versions and prices with 10% code PADELPT.', 'Pro padel players\' rackets', body + gu.faq_html(qa), [gu.faq_ld(qa)],
+        'The rackets of Tapia, Coello, Galán, Lebrón, Stupaczuk and more: pro versions, easier versions and prices with 10% code PADEL10.', 'Pro padel players\' rackets', body + gu.faq_html(qa), [gu.faq_ld(qa)],
         [('padelcoupon', '/'), ('Guides', '/guides/')]))
     paths.append('pro-padel-rackets/')
     print('jogadores:', len(found), 'páginas')

@@ -132,7 +132,7 @@ def product_pages(P):
     st = 'Look for a herringbone (spiga) sole for most artificial-grass courts, an omni sole for sandier courts, a reinforced toe if you drag your foot and half a size up if you are between sizes.'
     for p in (50, 100, 150):
         add(f'best-padel-shoes-under-{p}', f'Best padel shoes under {eurk(p)}', f'Best Padel Shoes Under €{p} ({month()})',
-            f'The padel shoes under {eurk(p)} with code PADELPT that sell best at PadelPROShop, with sizes in stock. {st}', [x for x in S if x['priceCode'] <= p], 'shoes-price', (p,))
+            f'The padel shoes under {eurk(p)} with code PADEL10 that sell best at PadelPROShop, with sizes in stock. {st}', [x for x in S if x['priceCode'] <= p], 'shoes-price', (p,))
     for sub, word in (('Men', "men's"), ('Women', "women's")):
         for p in (50, 100):
             add(f'best-{word.replace(chr(39), "")}-padel-shoes-under-{p}', f'Best {word} padel shoes under {eurk(p)}', f'Best {word} Padel Shoes Under €{p} ({month()})',

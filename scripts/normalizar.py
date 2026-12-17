@@ -11,7 +11,7 @@ import json, re, html, csv, collections, os, sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(BASE, *a)
 DISCOUNT = 0.10
-CODE = 'PADELPT'
+CODE = 'PADEL10'
 
 
 def text(h):

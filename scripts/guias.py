@@ -214,7 +214,7 @@ def shell(path, title, desc, h1, body, ld, crumbs):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<a class="strip" href="https://padelproshop.com/discount/PADELPT?redirect=/en" target="_blank" rel="noopener sponsored"><b>Use code {CODE} · 10% OFF</b> everything at PadelPROShop →</a>
+<a class="strip" href="https://padelproshop.com/discount/PADEL10?redirect=/en" target="_blank" rel="noopener sponsored"><b>Use code {CODE} · 10% OFF</b> everything at PadelPROShop →</a>
 <header class="top"><div class="tin"><a class="logo" href="/">padel<span>coupon</span></a><nav class="nav" aria-label="Main"><a href="/">Rackets</a><a href="/padel-shoes/">Shoes</a><a href="/padel-bags/">Bags</a><a href="/guides/">Guides</a><a href="/padelproshop-discount-code/">Discount code</a></nav></div></header>
 <main>
 <nav class="bc" aria-label="Breadcrumb">{bc}</nav>
@@ -299,10 +299,10 @@ def racket_guides(R):
           ('Which padel racket shape should I choose?', 'Round rackets are the most forgiving and suit control and beginners; teardrop rackets balance power and control; '
                                                        'diamond rackets put the weight in the head for powerful smashes but are less forgiving.'),
           ('How much should I spend on a padel racket?', 'Beginners rarely need more than €100–150. Intermediate players get the most for their money between €150 and €250, '
-                                                         'and top-end carbon rackets cost €250–400. Code PADELPT takes another 10% off any of them at PadelPROShop.'),
+                                                         'and top-end carbon rackets cost €250–400. Code PADEL10 takes another 10% off any of them at PadelPROShop.'),
           ('How often is this list updated?', 'Every morning, with the latest stock and prices from PadelPROShop.')]
     G.append(dict(path='best-padel-rackets/', title=f'Best Padel Rackets {yr}: Top Picks by Category + 10% Code | padelcoupon',
-                  desc=f'The best padel rackets for {yr}: best overall, best value, control, power, beginners, comfort and lightweight picks, with specs, scores and prices including 10% code PADELPT.',
+                  desc=f'The best padel rackets for {yr}: best overall, best value, control, power, beginners, comfort and lightweight picks, with specs, scores and prices including 10% code PADEL10.',
                   h1=f'Best padel rackets {yr}', body=body + faq_html(qa), ld=[list_ld(f'Best padel rackets {yr}', picks), faq_ld(qa)]))
 
     # 2) guias temáticos com lista ordenada
@@ -316,19 +316,19 @@ def racket_guides(R):
     wpool = [r for r in A if women.search(r['name'])] + [r for r in A if not women.search(r['name']) and (r['weightMax'] or 999) <= 355]
     themed('best-padel-rackets-for-women/', f'Best padel rackets for women {yr}',
            f'Best Padel Rackets for Women {yr}: Women\'s Editions & Light Rackets | padelcoupon',
-           f'The best padel rackets for women in {yr}: women\'s editions and light rackets from Bullpadel, Oxdog, Drop Shot and more, with today\'s prices including 10% code PADELPT.',
+           f'The best padel rackets for women in {yr}: women\'s editions and light rackets from Bullpadel, Oxdog, Drop Shot and more, with today\'s prices including 10% code PADEL10.',
            'Women\'s editions are usually the same racket in a lighter build (around 340–355 g) with a slightly lower balance, which makes them quicker and easier on the arm. '
            'Below are the best women\'s models in stock plus other light rackets that suit the same needs.',
            wpool, lambda r: sc(r, 'Handling') * .6 + sc(r, 'Comfort') * .5 + (sc(r, 'Control') + sc(r, 'Power')) / 4 + (1.5 if women.search(r['name']) else 0),
            ('Handling', 'Comfort', 'Control'),
            [('Do women need a different padel racket?', 'Not necessarily. Women\'s editions are lighter and often have a softer, lower balance, but the right racket depends on your level and style, not your gender. Many women play with standard models and many men use lighter rackets.'),
             ('What weight should a women\'s padel racket be?', 'Most women\'s rackets weigh 340–360 g. Lighter rackets are quicker at the net and kinder to the arm; heavier ones give more power on smashes.'),
-            ('Does code PADELPT work on women\'s rackets?', 'Yes, it takes 10% off everything at PadelPROShop, sale items included.')])
+            ('Does code PADEL10 work on women\'s rackets?', 'Yes, it takes 10% off everything at PadelPROShop, sale items included.')])
 
     cpool = [r for r in A if r.get('feel') in ('Soft', 'Medium') and (r['weightMin'] or 999) <= 365 and r.get('shape') in ('Round', 'Teardrop')]
     themed('best-padel-rackets-for-tennis-elbow/', f'Best padel rackets for tennis elbow {yr}',
            f'Best Padel Rackets for Tennis Elbow {yr}: Soft, Light & Comfortable | padelcoupon',
-           f'Padel rackets that are kinder to your arm: soft feel, low or medium balance and moderate weight. Our {yr} picks with today\'s prices and 10% code PADELPT.',
+           f'Padel rackets that are kinder to your arm: soft feel, low or medium balance and moderate weight. Our {yr} picks with today\'s prices and 10% code PADEL10.',
            'If your elbow or forearm complains after playing, a softer and lighter racket with the weight closer to the handle can help reduce the strain. '
            'These picks combine a soft or medium feel, a round or teardrop shape and a moderate weight.',
            cpool, lambda r: sc(r, 'Comfort') * 1.2 + sc(r, 'Handling') * .5 + sc(r, 'Control') * .3 - (1 if r.get('balance') == 'High' else 0),
@@ -341,7 +341,7 @@ def racket_guides(R):
     spool = [r for r in A if r.get('surface') in ('Rough', 'Rough 3D')]
     themed('best-padel-rackets-for-spin/', f'Best padel rackets for spin {yr}',
            f'Best Padel Rackets for Spin {yr}: Rough & 3D Faces | padelcoupon',
-           f'The best padel rackets for spin in {yr}: rough and 3D textured faces that grip the ball for vibora, bandeja and kick smashes. Prices include 10% code PADELPT.',
+           f'The best padel rackets for spin in {yr}: rough and 3D textured faces that grip the ball for vibora, bandeja and kick smashes. Prices include 10% code PADEL10.',
            'A rough or 3D textured face grips the ball longer, which adds bite to viboras, bandejas and kick smashes. These are the best textured rackets in stock, ranked by spin, power and popularity.',
            spool, lambda r: sc(r, 'Spin') + sc(r, 'Power') * .4 + sc(r, 'Control') * .3, ('Spin', 'Power', 'Control'),
            [('Do rough padel rackets really add spin?', 'Yes. A textured face (sand, 3D relief or grit in the paint) grips the ball a little longer, which helps with cut shots. Technique still matters more than the face.'),
@@ -352,7 +352,7 @@ def racket_guides(R):
     themed('best-padel-rackets-under-250/', f'Best padel rackets under €250 ({yr})',
            f'Best Padel Rackets Under €250 ({yr}): Best Value Carbon Rackets | padelcoupon',
            f'The best padel rackets between €150 and €250 with our 10% code: carbon rackets with pro-level specs without the top-end price. Updated daily.',
-           'Between €150 and €250 you get carbon faces, refined cores and last season\'s top models at a big discount. These are the best all-round picks in that range today, with code PADELPT already applied.',
+           'Between €150 and €250 you get carbon faces, refined cores and last season\'s top models at a big discount. These are the best all-round picks in that range today, with code PADEL10 already applied.',
            hp, lambda r: (sc(r, 'Power') + sc(r, 'Control') + sc(r, 'Comfort')) / 3 + sc(r, 'Value') * .3, ('Power', 'Control', 'Value'),
            [('Is a €250 padel racket worth it?', 'For regular intermediate and advanced players, yes: this range brings carbon faces and better cores. Beginners will not notice much difference over a €100–150 racket.'),
             ('Are last year\'s models a good deal?', 'Usually. Brands change little from one season to the next, and older collections are often 20–40% cheaper.')])
@@ -390,23 +390,23 @@ def other_guides(prods):
             '<p><a class="more" href="/padel-shoes/">Filter all padel shoes by your size →</a></p>')
     qa = [('Can I play padel in tennis shoes?', 'You can, but padel shoes have a herringbone sole made for artificial grass with sand, which grips better and protects your ankles in quick lateral moves.'),
           ('How do padel shoes fit?', 'Most brands fit true to size; Asics and Bullpadel can feel narrow. If you are between sizes, go half a size up.'),
-          ('Does code PADELPT work on shoes?', 'Yes, it takes 10% off everything at PadelPROShop, including shoes already on sale.')]
+          ('Does code PADEL10 work on shoes?', 'Yes, it takes 10% off everything at PadelPROShop, including shoes already on sale.')]
     G.append(dict(path='best-padel-shoes/', title=f'Best Padel Shoes {yr}: Men\'s & Women\'s Picks + 10% Code | padelcoupon',
-                  desc=f'The best padel shoes for {yr} from Asics, Bullpadel, Head, adidas and more, with sizes in stock and today\'s prices including 10% code PADELPT.',
+                  desc=f'The best padel shoes for {yr} from Asics, Bullpadel, Head, adidas and more, with sizes in stock and today\'s prices including 10% code PADEL10.',
                   h1=f'Best padel shoes {yr}', body=body + faq_html(qa), ld=[list_ld(f'Best padel shoes {yr}', picks), faq_ld(qa)]))
 
     rb = top([x for x in B if x.get('sub') == 'Racket bag'], 5)
     bp = top([x for x in B if x.get('sub') == 'Backpack'], 4)
     picks = rb + bp
-    body = (f'<p class="lede">The best padel racket bags and backpacks in stock at PadelPROShop, ranked by what sells most and today\'s discount, with code PADELPT already applied.</p>{COUPON}'
+    body = (f'<p class="lede">The best padel racket bags and backpacks in stock at PadelPROShop, ranked by what sells most and today\'s discount, with code PADEL10 already applied.</p>{COUPON}'
             + sect('Best padel racket bags', rb, 1) + sect('Best padel backpacks', bp, len(rb) + 1) +
             '<div class="how"><b>Racket bag or backpack?</b><p>A racket bag (paletero) holds two or three rackets plus shoes and clothes in separate compartments, often with a thermal pocket that protects rackets from heat. '
             'A backpack is lighter and easier to carry by bike or on public transport, and usually fits one or two rackets.</p></div>'
             '<p><a class="more" href="/padel-bags/">See all padel bags →</a></p>')
     qa = [('Do I need a thermal racket bag?', 'If you leave your bag in a hot car or play in summer, yes: heat can soften the core and damage the racket. Most racket bags have a thermal compartment.'),
-          ('Does code PADELPT work on bags?', 'Yes, 10% off everything at PadelPROShop, sale items included.')]
+          ('Does code PADEL10 work on bags?', 'Yes, 10% off everything at PadelPROShop, sale items included.')]
     G.append(dict(path='best-padel-bags/', title=f'Best Padel Bags & Backpacks {yr} + 10% Code | padelcoupon',
-                  desc=f'The best padel racket bags and backpacks for {yr} from Bullpadel, Nox, Head, adidas and more, with today\'s prices including 10% code PADELPT.',
+                  desc=f'The best padel racket bags and backpacks for {yr} from Bullpadel, Nox, Head, adidas and more, with today\'s prices including 10% code PADEL10.',
                   h1=f'Best padel bags {yr}', body=body + faq_html(qa), ld=[list_ld(f'Best padel bags {yr}', picks), faq_ld(qa)]))
     return G
 
@@ -442,7 +442,7 @@ def choose_guide(R):
 <p>The <b>core</b> decides the feel: soft EVA or foam cores give comfort and ball output at low speed; hard EVA gives precision and power on fast balls but more vibration. <b>Faces</b> in fibreglass are softer and more forgiving; carbon (3K, 12K, 18K…) is stiffer and more precise. The K number is the carbon weave, not a measure of quality on its own.</p>
 <p>If your elbow hurts after playing, see <a href="/best-padel-rackets-for-tennis-elbow/">rackets for tennis elbow</a>. If you play lots of viboras and bandejas, a rough face helps: <a href="/best-padel-rackets-for-spin/">rackets for spin</a>.</p>
 <h2>6. Set a budget</h2>
-<p>Last season's top models are often the best deal: brands change little from one year to the next and older collections drop 20–40%. Our code PADELPT takes another 10% off at PadelPROShop.</p>
+<p>Last season's top models are often the best deal: brands change little from one year to the next and older collections drop 20–40%. Our code PADEL10 takes another 10% off at PadelPROShop.</p>
 <p><a href="/best-padel-rackets-under-100/">Under €100</a> · <a href="/best-padel-rackets-under-150/">Under €150</a> · <a href="/best-padel-rackets-under-200/">Under €200</a> · <a href="/best-padel-rackets-under-250/">Under €250</a></p>
 <h2>Still not sure?</h2>
 <p>Use the <a href="/">racket finder</a>: filter by level, shape, weight and price, then compare two rackets side by side. Or start from our <a href="/best-padel-rackets/">best padel rackets {yr}</a>.</p>
@@ -452,7 +452,7 @@ def choose_guide(R):
           ('What does 12K or 18K carbon mean?', 'It is the number of carbon filaments per strand in the weave. Higher K usually feels stiffer, but the core and the build matter more.'),
           ('How long does a padel racket last?', 'Playing two or three times a week, most rackets lose some liveliness after a year or so, as the core softens with use.')]
     return dict(path='how-to-choose-a-padel-racket/', title=f'How to Choose a Padel Racket ({yr} Guide): Shape, Balance, Weight | padelcoupon',
-                desc='How to choose a padel racket: level, shape, balance, weight, feel and budget explained simply, with examples in stock and 10% code PADELPT.',
+                desc='How to choose a padel racket: level, shape, balance, weight, feel and budget explained simply, with examples in stock and 10% code PADEL10.',
                 h1='How to choose a padel racket', body=body + faq_html(qa),
                 ld=[{'@context': 'https://schema.org', '@type': 'Article', 'headline': 'How to choose a padel racket', 'dateModified': datetime.date.today().isoformat(),
                      'author': {'@type': 'Organization', 'name': 'padelcoupon'}, 'publisher': {'@type': 'Organization', 'name': 'padelcoupon'}}, faq_ld(qa)])
@@ -614,10 +614,10 @@ function show(){var w=$('f-what').value;$('l-lv').hidden=$('l-st').hidden=w!=='r
 var c=cands(),r=$('f-res');if(!c.length){r.innerHTML='';return}var b=P[c[0]];
 if(w==='r'&&$('f-lv').value&&$('f-st').value&&$('f-pr').value){var lvn={'beginners':'beginner','intermediate-players':'intermediate','advanced-players':'advanced'}[$('f-lv').value];
 var t=$('f-st').options[$('f-st').selectedIndex].text.replace(' (attack)','').toLowerCase()+' rackets for '+lvn+' players up to €'+$('f-pr').value;
-r.innerHTML='<div><small>Your search</small><b>'+t[0].toUpperCase()+t.slice(1)+'</b><small>All matching rackets in stock, with prices including code PADELPT</small></div><a class="go" href="/?level='+lvn+'&style='+$('f-st').value+'&price='+$('f-pr').value+'">Show me →</a>'+
+r.innerHTML='<div><small>Your search</small><b>'+t[0].toUpperCase()+t.slice(1)+'</b><small>All matching rackets in stock, with prices including code PADEL10</small></div><a class="go" href="/?level='+lvn+'&style='+$('f-st').value+'&price='+$('f-pr').value+'">Show me →</a>'+
 '<div class="alt">Ranked lists: '+c.slice(0,3).map(function(p){return '<a href="/'+p+'">'+P[p].t+'</a>'}).join('')+'</div>';return}
 var exact=(w!=='r')||(!!$('f-lv').value+!!$('f-st').value+!!$('f-pr').value<3)||false;
-r.innerHTML='<div><small>Your list</small><b>'+b.t+'</b>'+(b.n?'<small>'+b.n+' in stock today · prices with code PADELPT</small>':'')+'</div><a class="go" href="/'+b.p+'">Show me →</a>'+
+r.innerHTML='<div><small>Your list</small><b>'+b.t+'</b>'+(b.n?'<small>'+b.n+' in stock today · prices with code PADEL10</small>':'')+'</div><a class="go" href="/'+b.p+'">Show me →</a>'+
 (c.length>1?'<div class="alt">Also: '+c.slice(1,4).map(function(p){return '<a href="/'+p+'">'+P[p].t+'</a>'}).join('')+'</div>':'')}
 ['f-what','f-lv','f-st','f-pr','f-for','f-bt'].forEach(function(i){$(i).addEventListener('change',show)});show();
 var q=$('gq'),ul=$('gql'),sel=-1;function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace('€','')}
@@ -629,7 +629,7 @@ q.addEventListener('keydown',function(e){var a=ul.querySelectorAll('a');if(!a.le
 else if(e.key==='Enter'){location.href=a[Math.max(sel,0)].href}else if(e.key==='Escape'){ul.hidden=true}});
 document.addEventListener('click',function(e){if(!e.target.closest('.ac'))ul.hidden=true})})();</script>""")
     return dict(path='guides/', title=f'Padel Buying Guides {yr}: Rackets, Shoes & Bags | padelcoupon',
-                desc='Find the right padel racket, shoes or bag: lists by style, level and budget, pro players\' rackets and buying guides, all updated daily with 10% code PADELPT.',
+                desc='Find the right padel racket, shoes or bag: lists by style, level and budget, pro players\' rackets and buying guides, all updated daily with 10% code PADEL10.',
                 h1='Padel buying guides', body=body, ld=[])
 
 
