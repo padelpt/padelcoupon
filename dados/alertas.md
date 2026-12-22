@@ -1,0 +1,13 @@
+**Coleções novas de campanha na loja:**
+- [Rebajas de PadelPROShop](https://padelproshop.com/en/collections/rebajas-de-padelproshop) (367 produtos)
+- [Rebajas de PadelPROShop · Accesorios de pádel](https://padelproshop.com/en/collections/rebajas-de-padelproshop-accesorios-de-padel) (69 produtos)
+- [Rebajas de PadelPROShop · Bolsas de pádel](https://padelproshop.com/en/collections/rebajas-de-padelproshop-bolsas-de-padel) (21 produtos)
+- [Rebajas de PadelPROShop · Packs de pádel](https://padelproshop.com/en/collections/rebajas-de-padelproshop-packs-de-padel) (30 produtos)
+- [Rebajas de PadelPROShop · Palas de pádel](https://padelproshop.com/en/collections/rebajas-de-padelproshop-palas-de-padel) (184 produtos)
+- [Rebajas de PadelPROShop · Pelotas de pádel](https://padelproshop.com/en/collections/rebajas-de-padelproshop-pelotas-de-padel) (4 produtos)
+- [Rebajas de PadelPROShop · Ropa de pádel](https://padelproshop.com/en/collections/rebajas-de-padelproshop-ropa-de-padel) (64 produtos)
+- [Rebajas de PadelPROShop · Ropa de pádel para hombre](https://padelproshop.com/en/collections/rebajas-de-padelproshop-ropa-hombre) (38 produtos)
+- [Rebajas de PadelPROShop · Ropa de pádel para mujer](https://padelproshop.com/en/collections/rebajas-de-padelproshop-ropa-mujer) (26 produtos)
+- [Rebajas de PadelPROShop · Zapatillas de pádel](https://padelproshop.com/en/collections/rebajas-de-padelproshop-zapatillas-de-padel) (25 produtos)
+- [Rebajas de PadelPROShop · Zapatillas de pádel para hombre](https://padelproshop.com/en/collections/rebajas-de-padelproshop-zapatillas-hombre) (17 produtos)
+- [Rebajas de PadelPROShop · Zapatillas de pádel para mujer](https://padelproshop.com/en/collections/rebajas-de-padelproshop-zapatillas-mujer) (9 produtos)
