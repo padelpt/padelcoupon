@@ -44,6 +44,7 @@ Face material;ComfortFlex;(sem valor);1
 Face material;Dual Weave (carbon + fibreglass);Hybrid;2
 Face material;Fiberglass;Fibreglass;2
 Face material;Fibra de vidrio;Fibreglass;5
+Face material;Fibra vidrio;(sem valor);2
 Face material;Fibreglass;Fibreglass;152
 Face material;Fibrix;Fibreglass;1
 Face material;Flex Fiber;Fibreglass;6
@@ -62,16 +63,16 @@ Frame;Carbon fibre;Carbon;315
 Frame;Composición híbrida;Hybrid;6
 Frame;Fiberglass;Fibreglass;4
 Frame;Fibra de carbono;Carbon;8
-Frame;Fibra de vidrio;(sem valor);5
+Frame;Fibra de vidrio;(sem valor);6
 Frame;Fibreglass;Fibreglass;136
 Frame;Hybrid;(sem valor);8
 Frame;Hybrid composition;(sem valor);35
 Game level;Advanced;Advanced;340
 Game level;Avanzado;Advanced;8
 Game level;Beginner;Beginner;97
-Game level;Iniciación;Beginner;8
+Game level;Iniciación;Beginner;9
 Game level;Intermediate;Intermediate;153
-Game level;Intermedio;Intermediate;3
+Game level;Intermedio;Intermediate;4
 Game level;Introduction;Beginner;2
 Rubber;Average;Medium EVA;6
 Rubber;Bio EVA;EVA;1
@@ -101,7 +102,7 @@ Rubber;EVA SOFT;Soft EVA;1
 Rubber;EVA Soft;Soft EVA;5
 Rubber;EVA Soft Energy;Soft EVA;1
 Rubber;EVA Soft Low Density;Soft EVA;1
-Rubber;EVA Soft Performance;Soft EVA;29
+Rubber;EVA Soft Performance;Soft EVA;30
 Rubber;EVA Soft Performance Rubber;Soft EVA;1
 Rubber;EVA Ultra Speed Soft;Soft EVA;2
 Rubber;EVA · media;Medium EVA;1
@@ -115,7 +116,7 @@ Rubber;Eva Pro High Density;Hard EVA;1
 Rubber;Eva Soft;Soft EVA;2
 Rubber;Eva Soft Energy;Soft EVA;3
 Rubber;Eva Soft Low Density;Soft EVA;2
-Rubber;Eva Soft Performance;Soft EVA;30
+Rubber;Eva Soft Performance;Soft EVA;31
 Rubber;Evalastic;EVA;12
 Rubber;Evalstic;EVA;1
 Rubber;Eve;EVA;5
@@ -189,8 +190,8 @@ Rubber;powerfoam;Foam;14
 Shape;Diamante (Potencia);Diamond;8
 Shape;Diamond (Power);Diamond;217
 Shape;Geometric;Geometric;5
-Shape;Lagrima (Polivalente);Teardrop;2
-Shape;Redonda (Control);Round;9
+Shape;Lagrima (Polivalente);Teardrop;3
+Shape;Redonda (Control);Round;10
 Shape;Round (Control);Round;179
 Shape;Tear (Multipurpose);Teardrop;26
 Shape;Teardrop (All-round);Round;13
@@ -198,10 +199,10 @@ Shape;Teardrop (Versatile);Teardrop;133
 Surface;3D Grain;Rough 3D;15
 Surface;Dual Spin;Rough;13
 Surface;Exclusive Spin;Rough;3
-Surface;Lisa;Smooth;14
+Surface;Lisa;Smooth;15
 Surface;Rough;Rough;238
 Surface;Rough 3D;Rough 3D;85
-Surface;Rugosa;Rough;7
+Surface;Rugosa;Rough;8
 Surface;Rugosa 3D;Rough 3D;9
 Surface;Smart Holes Curve;(sem valor);6
 Surface;Smart Holes Lineal;(sem valor);12
@@ -241,7 +242,7 @@ Weight;345 grams;[345, 345];1
 Weight;345-355g;[345, 355];2
 Weight;345-360;[345, 360];1
 Weight;345-360G;[345, 360];6
-Weight;345-360g;[345, 360];25
+Weight;345-360g;[345, 360];26
 Weight;345-375g;[345, 375];2
 Weight;345g;[345, 345];5
 Weight;347-365 g;[347, 365];1
@@ -286,7 +287,7 @@ Weight;360-370g;[360, 370];33
 Weight;360-375;[360, 375];6
 Weight;360-375 g;[360, 375];2
 Weight;360-375G;[360, 375];1
-Weight;360-375g;[360, 375];127
+Weight;360-375g;[360, 375];128
 Weight;360-380 g;[360, 380];1
 Weight;360-380g;[360, 380];2
 Weight;360g;[360, 360];2
