@@ -26,12 +26,12 @@ function world(st,t){const n=st*60,i=Math.min(F.length-1,Math.floor(n)),j=Math.m
 let slot=null;
 function render(t,seq){g.globalAlpha=1;const st=sim(t),ord=world(Math.min(st,(F.length-1)/60),t);
  if(t>=T0&&t<CARD){if(!slot||!seq){slot=[];ord.forEach((r,i)=>slot[r]=i)}ord.forEach((r,i)=>slot[r]+=(i-slot[r])*.22);
-  g.fillStyle=NV;rr(60,290,960,176,40);g.fill();g.fillStyle=LM;rr(72,302,117,152,30);g.fill();
-  for(let r=0;r<8;r++){const x=131+slot[r]*117;racket(r,x-8,374,0,118);fs(800,28);g.textAlign='center';g.fillStyle=slot[r]<.5?NV:'#fff';g.fillText(r+1,x+38,440)}}
- logo();
- if(t<T0){g.textAlign='left';fs(800,136);g.fillStyle='#fff';g.fillText('Pick your',60,440);g.fillStyle=LM;g.fillText('racket.',60,580);fs(600,46);g.fillStyle='#fff';g.fillText(D.theme,62,664);
+  g.fillStyle=NV;rr(60,308,960,176,40);g.fill();g.fillStyle=LM;rr(72,320,117,152,30);g.fill();
+  for(let r=0;r<8;r++){const x=131+slot[r]*117;racket(r,x-8,392,0,118);fs(800,28);g.textAlign='center';g.fillStyle=slot[r]<.5?NV:'#fff';g.fillText(r+1,x+38,458)}}
+ ticket();
+ if(t<T0){g.textAlign='left';fs(800,136);g.fillStyle='#fff';g.fillText('Pick your',60,436);g.fillStyle=LM;g.fillText('racket.',60,574);fs(600,46);g.fillStyle='#fff';g.fillText(D.theme,62,656);
   const q=t-1.3;if(q>0&&q<2.1){const n=3-Math.floor(q/.7),u=(q%.7)/.7,z=1.5-.5*eo(u*3);g.save();g.translate(540,1450);g.scale(z,z);g.globalAlpha=cl(u*8);fs(800,300);g.textAlign='center';g.fillStyle=LM;g.fillText(n,0,100);g.restore()}}
  else if(t<T0+.6){g.globalAlpha=1-cl((t-T0-.3)/.3);fs(800,300);g.textAlign='center';g.fillStyle=LM;g.fillText('GO!',540,1500);g.globalAlpha=1}
- if(t>S1&&t<S2){g.globalAlpha=cl((t-S1)*6);pill(S.margin<.25?'PHOTO FINISH':'FINISH LINE',540,500,54,RD,'#fff');g.globalAlpha=1}
+ if(t>S1&&t<S2){g.globalAlpha=cl((t-S1)*6);pill(S.margin<.25?'PHOTO FINISH':'FINISH LINE',540,512,54,RD,'#fff');g.globalAlpha=1}
  if(t>=CARD)winner(W,t-CARD)}
 </script>

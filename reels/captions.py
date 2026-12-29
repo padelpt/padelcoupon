@@ -9,11 +9,11 @@ def tags(rk):
     return ' '.join('#' + x for x in dict.fromkeys(t))
 
 
-def make(game, theme, rk, win, date):
-    end = f'Partner code. Price checked {date}.'
-    if game == 'price':
-        L = '\n\n'.join(f"{i + 1}️⃣ {r['title']}\n❌ {E(r['price'])}\n✅ {E(r['code'])} with code PADEL10" for i, r in enumerate(rk))
-        return f'CAN YOU GUESS ALL 3 PADELPROSHOP PRICES? 💶\n\nYou have 3 seconds for each racket.\n\n.\n.\n.\n\n{L}\n\n{FOOT}\n\nHow many did you get? 0, 1, 2 or 3 👇\n\n{end}\n\n{tags(rk)}'
-    r = rk[win]; by = f" by {r['by']}" if r['by'] else ''
-    top = {'arena': f'8 RACKETS. THE ARENA KEEPS SHRINKING. ONLY 1 STAYS IN 🟢\n\nPick your number before the start and watch until the end.', 'race': '8 RACKETS. 1 WINNER. PICK YOUR NUMBER BEFORE THE START 🏁\n\nWatch until the end to see who crosses the line first.'}[game]
-    return f"{top}\n\n.\n.\n.\n\n🏆 {r['title']}{by}\n❌ {E(r['price'])}\n✅ {E(r['code'])} with code PADEL10\n\n{FOOT}\n\nWhich number did you pick? 👇\n\n{end}\n\n{tags([r] + [x for x in rk if x is not r])}"
+def make(game, theme, rk, win, date, hora=20, quiz=None):
+    end = f'Partner code. Price checked {date}.'; r = rk[win]; by = f" by {r['by']}" if r['by'] else ''
+    price = f"❌ {E(r['price'])}\n✅ {E(r['code'])} with code PADEL10"
+    if game == 'quiz':
+        L = '\n'.join(f"{'①②③'[i]} {q['label']}: {q['opts'][q['ok']]}" for i, q in enumerate(quiz))
+        return f"DO YOU REALLY KNOW THIS RACKET? 🎾\n\n3 questions: level, shape and what it's made for. Then the price.\n\n.\n.\n.\n\n{r['title']}{by}\n{L}\n\n{price}\n\n{FOOT}\n\nHow many did you get right? 0, 1, 2 or 3 👇\n\n{end}\n\n{tags(rk)}"
+    top = '8 RACKETS AT THE START. WHICH ONE IS YOURS? 🏁' if hora < 18 else '8 RACKETS. 1 WINNER. PICK YOUR NUMBER BEFORE THE START 🏁'
+    return f"{top}\n\nWatch until the end to see who crosses the line first.\n\n.\n.\n.\n\n🏆 {r['title']}{by}\n{price}\n\n{FOOT}\n\nWhich number did you pick? 👇\n\n{end}\n\n{tags([r] + [x for x in rk if x is not r])}"

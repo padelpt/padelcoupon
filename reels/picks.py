@@ -18,15 +18,22 @@ THEMES = [
 def used(): return json.load(open(USED, encoding='utf-8')).get('usados', {}) if os.path.exists(USED) else {}
 
 
-def choose(rackets, game, day, rnd, site, work, ids=None, theme=None):
-    n = 3 if game == 'price' else 8; u = used(); by = {r['id']: r for r in rackets}
+GIVEAWAY = re.compile(r'attack|power|pwr|ctrl|control|round|diamond|team|light', re.I)  # o nome dava a resposta
+LOW = lambda r: r['level'] in ('Beginner', 'Intermediate')
+
+
+def choose(rackets, game, day, hora, rnd, site, work, ids=None, theme=None):
+    n = 1 if game == 'quiz' else 8; u = used(); by = {r['id']: r for r in rackets}
     if ids: out = [by[i] for i in ids]; pool = []
     else:
         out = []
         ok = [r for r in rackets if r['available'] and not BAD.search(r['name']) and r['price'] and r.get('imgLocal')]
+        if game == 'quiz':  # só raquetes com nível e forma publicados pela loja; alterna níveis para a resposta variar
+            ok = [r for r in ok if r['shape'] in ('Round', 'Teardrop', 'Diamond') and r['level'] in ('Beginner', 'Intermediate', 'Advanced') and not {'shape', 'level'} & set(r.get('src') or {}) and not GIVEAWAY.search(r['name'])]
+            ok = [r for r in ok if LOW(r) == (day.toordinal() % 2 == 0)] or ok
         rank = lambda r: r['rank'] if r['rank'] is not None else 9999
-        old = lambda r: 0 if (day.toordinal() - u.get(str(r['id']), 0)) > (6 if n == 8 else 10) else 1
-        k = day.toordinal() * 3 + ('price', 'arena', 'race').index(game)
+        old = lambda r: 0 if (day.toordinal() - u.get(str(r['id']), 0)) > (6 if n == 8 else 45) else 1
+        k = day.toordinal() * 3 + hora // 7
         # só temas com raquetes suficientes, para o título ser sempre verdade
         good = [x for x in (THEMES[(k + i) % len(THEMES)] for i in range(len(THEMES))) if sum(map(x[1], ok)) >= n * 2]
         t = good[0]; theme = t[0]
@@ -41,6 +48,5 @@ def choose(rackets, game, day, rnd, site, work, ids=None, theme=None):
     for lim in (1, 2, 3, 8):
         for r in pool:
             if len(sel) < n and r not in sel and brands.get(r['brand'], 0) < lim and names.clean(r)['name'] not in [names.clean(x)['name'] for x in sel]: take(r)
-        if n == 3 and len(sel) >= 3: break
     assert len(sel) == n, 'raquetes a menos'
     return theme or 'Pick your racket', sel

@@ -71,11 +71,11 @@ def run(seed, tr, save=False):
     return r
 
 
-def best(base, day, tries=70):
+def best(base, cor, tries=70):
     """Escolhe a corrida só pelo espetáculo (nunca por quem ganha)."""
     tr = track(random.Random(base)); R = [r for r in (run(base + i, tr) for i in range(tries)) if r]
     b = min(R, key=lambda r: r['low']*8 + min(r['margin'], 1.5)*4 - r['leads']*.15 - r['near']*.3 + abs(r['end'] - 21)*.15)
-    return dict(run(b['seed'], tr, True), colors=COLORS[day.toordinal() % len(COLORS)])
+    return dict(run(b['seed'], tr, True), colors=COLORS[cor % len(COLORS)])
 
 
 def sound(m, M, s):

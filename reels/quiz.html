@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:S;font-weight:600;src:url(fonts/sora-latin-600-normal.woff2)}@font-face{font-family:S;font-weight:800;src:url(fonts/sora-latin-800-normal.woff2)}body{margin:0}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas><script src=data.js></script><script src=common.js></script><script>
+// Quiz da raquete do dia: nível, forma e tipo de jogo; no fim, o preço riscado com um X e o preço com o código
+const k=K[0],Q=D.quiz,T0=.9,QD=4.7,REV=3.1,P0=T0+Q.length*QD,END=P0+7;window.M={T0,QD,REV,P0,END};
+const BG=D.colors[0],B2=D.colors[1];
+function shape(n,x,y,s,col){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=col;g.beginPath();
+ if(n=='Round')g.ellipse(0,-8,30,31,0,0,7);
+ else if(n=='Teardrop'){g.moveTo(0,26);g.bezierCurveTo(-16,20,-31,2,-29,-16);g.bezierCurveTo(-27,-34,-12,-41,0,-41);g.bezierCurveTo(12,-41,27,-34,29,-16);g.bezierCurveTo(31,2,16,20,0,26)}
+ else{g.moveTo(-6,26);g.lineTo(-30,-8);g.quadraticCurveTo(-36,-18,-28,-28);g.quadraticCurveTo(-16,-41,0,-41);g.quadraticCurveTo(16,-41,28,-28);g.quadraticCurveTo(36,-18,30,-8);g.lineTo(6,26);g.closePath()}
+ g.fill();g.beginPath();g.moveTo(-12,14);g.lineTo(12,14);g.lineTo(5,34);g.lineTo(5,58);g.lineTo(-5,58);g.lineTo(-5,34);g.closePath();g.fill();g.restore()}
+function check(x,y,r,col){g.strokeStyle=col;g.lineWidth=r*.34;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(x-r*.5,y);g.lineTo(x-r*.12,y+r*.4);g.lineTo(x+r*.55,y-r*.42);g.stroke()}
+function render(t){g.globalAlpha=1;g.fillStyle=BG;g.fillRect(0,0,1080,1920);g.fillStyle=B2;g.beginPath();g.arc(540,790,430,0,7);g.fill();
+ const n=Math.min(Q.length-1,Math.max(0,Math.floor((t-T0)/QD))),u=t<T0?0:t-T0-n*QD;
+ if(t<P0){g.textAlign='left';g.fillStyle='#fff';fs(800,74);g.fillText('Do you know',60,390);g.fillStyle=LM;g.fillText('this racket?',60,468);
+  for(let i=0;i<Q.length;i++){g.fillStyle=i<=n?LM:'rgba(255,255,255,.28)';rr(700+i*110,330,94,20,10);g.fill()}g.textAlign='right';g.fillStyle='#fff';fs(800,38);g.fillText('Question '+(n+1)+' of '+Q.length,1014,404);
+  racket(0,540,800,-.1+.1*Math.sin(t*1.2),590);
+  g.textAlign='center';g.fillStyle='#fff';fit(800,44,k.title,940);g.fillText(k.title,540,1168);
+  const q=Q[n],a=t<T0?1:eo((u-.02)/.3),z=u>REV&&t>T0;g.globalAlpha=a;g.fillStyle=LM;fs(800,62);g.fillText(q.q,540,1254);g.globalAlpha=1;
+  q.opts.forEach((o,i)=>{const X=60+i*330,ok=i==q.ok,e=t<T0?1:eo((u-.12-i*.12)/.3),H=q.kind=='shape'?200:150,y=1290;g.save();g.globalAlpha=e*(z&&!ok?.28:1);const s=z&&ok?1+.1*Math.exp(-(u-REV)*4):1;g.translate(X+150,y+H/2);g.scale(s,s);g.fillStyle=z&&ok?LM:'#fff';rr(-150,-H/2,300,H,34);g.fill();
+   if(q.kind=='shape')shape(o,0,-26,1.05,NV);g.fillStyle=NV;g.textAlign='center';fit(800,44,o,262);g.fillText(o,0,q.kind=='shape'?82:15);g.restore();
+   if(z&&ok){g.fillStyle=NV;g.beginPath();g.arc(X+276,y+18,34,0,7);g.fill();check(X+276,y+18,30,LM)}});
+  const Y=q.kind=='shape'?1516:1470;if(t>T0+.5&&u>=.5&&u<REV){const c=(u-.5)/(REV-.5);g.fillStyle='rgba(255,255,255,.25)';rr(60,Y,960,22,11);g.fill();g.fillStyle=LM;rr(60,Y,Math.max(22,960*(1-c)),22,11);g.fill()}
+ }else{const v=t-P0,e=eo(v/.4);g.save();g.translate(0,1920*(1-e));g.fillStyle=LM;g.fillRect(0,0,1080,1920);g.fillStyle=NV;g.textAlign='left';fs(800,92);g.fillText('And the price?',60,402);fit(800,46,k.title,960);g.fillText(k.title,62,468);
+  racket(0,300,790,-.1+.05*Math.sin(v*1.5),560);
+  Q.forEach((q,i)=>{const o=eo((v-.3-i*.13)/.3),y=590+i*128;g.globalAlpha=o;g.fillStyle='#fff';rr(560,y,460,108,28);g.fill();g.fillStyle='#4a5a72';g.textAlign='left';fs(600,28);g.fillText(q.label,590,y+40);g.fillStyle=NV;fit(800,42,q.opts[q.ok],330);g.fillText(q.opts[q.ok],590,y+84);check(970,y+56,34,'#12a07c')});g.globalAlpha=1;
+  // preço da loja, X, preço com o código
+  const o=eo((v-.9)/.3),X=eo((v-2.3)/.25),X2=eo((v-2.5)/.25),pn=eo((v-3)/.35);g.globalAlpha=o;g.textAlign='center';g.fillStyle='#4a5a72';fs(600,36);g.fillText('Shop price',290,1165);g.globalAlpha=o*(pn>0?1-.45*pn:1);g.fillStyle=NV;fit(800,104,eur(k.price),420);const w=g.measureText(eur(k.price)).width/2+16;g.fillText(eur(k.price),290,1268);g.globalAlpha=1;
+  if(X>0)line([290-w,1180,290-w+2*w*X,1180+104*X],17,RD);if(X2>0)line([290+w,1180,290+w-2*w*X2,1180+104*X2],17,RD);
+  if(pn>0){const s=1+.35*(1-pn);g.save();g.globalAlpha=pn;g.translate(780,1232);g.scale(s,s);g.fillStyle=NV;rr(-240,-108,480,176,34);g.fill();g.textAlign='center';g.fillStyle='#fff';fs(600,34);g.fillText('With PADEL10',0,-58);g.fillStyle=LM;fit(800,104,eur(k.code),430);g.fillText(eur(k.code),0,40);g.restore()}
+  g.globalAlpha=cl((v-3.5)/.3);g.fillStyle=NV;g.textAlign='center';fs(800,48);g.fillText('Code PADEL10, only at PadelPROShop',540,1390);g.fillText('How many did you get right?',540,1490);fs(600,30);g.fillText('Price checked '+D.date+'   padelcoupon.com',540,1556);g.restore()}
+ g.globalAlpha=1;ticket()}
+</script>

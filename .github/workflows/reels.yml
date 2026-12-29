@@ -10,7 +10,7 @@ on:
       jogo:
         description: 'Gerar já este jogo (com IG_TOKEN configurado, publica logo no Instagram)'
         type: choice
-        options: [price, arena, race]
+        options: [quiz, corrida14, corrida20]
 
 permissions:
   contents: write

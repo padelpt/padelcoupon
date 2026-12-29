@@ -1,17 +1,17 @@
-"""Publica os 3 reels do dia: 8h preço, 14h arena, 20h corrida (hora de Lisboa).
+"""Publica os 3 reels do dia: 8h quiz da raquete, 14h e 20h corridas (hora de Lisboa).
 
 O GitHub atrasa as tarefas agendadas, por isso começa antes da hora: gera o reel com os preços do momento,
 envia-o ao João no Telegram, espera pela hora certa e publica no Instagram.
   IG_TOKEN              segredo; sem ele o reel só segue para o Telegram, para publicar à mão
   TELEGRAM_BOT_TOKEN, TELEGRAM_JOAO_CHAT_ID   segredos já usados pela oferta do dia
   REELS_PAUSA=1         variável do repositório para parar tudo
-Uso: python reels/publicar.py [--verificar] [--jogo price|arena|race] [--seco]
+Uso: python reels/publicar.py [--verificar] [--jogo quiz|corrida14|corrida20] [--seco]
 """
 import argparse, datetime, json, os, subprocess, sys, time
 from zoneinfo import ZoneInfo
 import requests
 HERE = os.path.dirname(os.path.abspath(__file__)); EST = os.path.join(HERE, 'estado.json')
-SLOTS = {'price': 8, 'arena': 14, 'race': 20}
+SLOTS = {'quiz': (8, 'quiz'), 'corrida14': (14, 'race'), 'corrida20': (20, 'race')}
 API = 'https://graph.instagram.com/v26.0'
 env = lambda k: os.environ.get(k, '').strip()
 agora = lambda: datetime.datetime.now(ZoneInfo('Europe/Lisbon'))
@@ -22,7 +22,7 @@ def estado(): return json.load(open(EST, encoding='utf-8')) if os.path.exists(ES
 
 def jogo_da_hora(now, e):
     feitos = {(p['data'], p['jogo']) for p in e['publicados']}
-    for g, h in SLOTS.items():
+    for g, (h, _) in SLOTS.items():
         t = now.replace(hour=h, minute=0, second=0, microsecond=0)
         if t - datetime.timedelta(minutes=55) <= now <= t + datetime.timedelta(hours=3) and (now.date().isoformat(), g) not in feitos: return g, t
     return None, None
@@ -55,7 +55,7 @@ def ja_saiu(caption, now):
     """Evita publicar duas vezes se uma execução anterior caiu a meio."""
     for m in ig('GET', f'{API}/me/media', params={'fields': 'id,caption,timestamp', 'limit': 10}).get('data', []):
         t = datetime.datetime.strptime(m['timestamp'], '%Y-%m-%dT%H:%M:%S%z')
-        if (m.get('caption') or '').split('\n')[0].strip() == caption.split('\n')[0].strip() and now - t < datetime.timedelta(hours=10): return m['id']
+        if (m.get('caption') or '').split('\n')[0].strip() == caption.split('\n')[0].strip() and now - t < datetime.timedelta(hours=5): return m['id']
 
 
 def instagram(mp4, caption):
@@ -87,14 +87,14 @@ def main():
         if env('GITHUB_OUTPUT'): open(env('GITHUB_OUTPUT'), 'a').write(f"jogo={g or ''}\n")
         return
     if not g: print('Nada para publicar agora.'); return
-    dia = now.date().isoformat(); subprocess.run([sys.executable, os.path.join(HERE, 'build.py'), g, '--date', dia], check=True)
-    base = os.path.join(HERE, 'out', f'{dia}-{g}'); d = json.load(open(base + '.json', encoding='utf-8')); cap = d['caption']
+    dia = now.date().isoformat(); subprocess.run([sys.executable, os.path.join(HERE, 'build.py'), SLOTS[g][1], '--hora', str(SLOTS[g][0]), '--date', dia], check=True)
+    base = os.path.join(HERE, 'out', f'{dia}-{SLOTS[g][0]:02d}-{SLOTS[g][1]}'); d = json.load(open(base + '.json', encoding='utf-8')); cap = d['caption']
     if o.seco: print(cap); return
     auto = bool(env('IG_TOKEN')); nota = f"⏰ Sai às {hora:%H:%M} no Instagram" if auto else '📲 Pronto para publicares à mão. Descrição na mensagem seguinte'
     enviado = telegram('sendVideo', {'caption': nota, 'supports_streaming': 'true', 'width': 1080, 'height': 1920}, base + '.mp4') and telegram('sendMessage', {'text': cap, 'disable_web_page_preview': 'true'})
     mid = None
     if auto:
-        if now.weekday() == 0 and g == 'price': renovar()
+        if now.weekday() == 0 and g == 'quiz': renovar()
         try:
             mid = ja_saiu(cap, now)
             if not mid:
@@ -105,8 +105,8 @@ def main():
                     time.sleep(30); mid = ja_saiu(cap, now)
                     if not mid: raise
         except IGErro as ex:
-            telegram('sendMessage', {'text': f'❌ O reel das {SLOTS[g]}h não saiu no Instagram: {ex}'}); raise SystemExit(f'Instagram: {ex}')
-        telegram('sendMessage', {'text': f'✅ Reel das {SLOTS[g]}h publicado no Instagram'})
+            telegram('sendMessage', {'text': f'❌ O reel das {SLOTS[g][0]}h não saiu no Instagram: {ex}'}); raise SystemExit(f'Instagram: {ex}')
+        telegram('sendMessage', {'text': f'✅ Reel das {SLOTS[g][0]}h publicado no Instagram'})
     elif not enviado: raise SystemExit('O reel não foi publicado nem enviado: faltam IG_TOKEN e o Telegram')
     if o.jogo and not auto: print('Teste enviado para o Telegram; não conta como publicado.'); return
     e['publicados'] = (e['publicados'] + [dict(data=dia, jogo=g, tema=d['theme'], ids=[r['id'] for r in d['rackets']], vencedora=d['win'], instagram=mid)])[-200:]
