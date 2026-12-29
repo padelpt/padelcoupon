@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:S;font-weight:600;src:url(fonts/sora-latin-600-normal.woff2)}@font-face{font-family:S;font-weight:800;src:url(fonts/sora-latin-800-normal.woff2)}body{margin:0}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas><script src=data.js></script><script src=common.js></script><script>
+const BG='#5a2be2',B2='#4a1fc4',R0=1.0,RD_=5.9,END=R0+3*RD_+5.2;window.M={END,R0,RD:RD_};
+function bg(){g.fillStyle=BG;g.fillRect(0,0,1080,1920);g.fillStyle=B2;g.beginPath();g.arc(540,860,470,0,7);g.fill()}
+function render(t){g.globalAlpha=1;bg();
+ const n=Math.min(2,Math.max(0,Math.floor((t-R0)/RD_))),u=t<R0?-.01:t-R0-n*RD_;
+ if(t<R0+3*RD_){const k=K[n],q=D.quiz[n],rev=3.75,x=t<R0?540:540+(1-eo(u/.4))*(n?1100:0)-(u>RD_-.25&&n<2?Math.pow((u-RD_+.25)/.25,2)*1100:0);
+  g.textAlign='left';g.fillStyle='#fff';fs(800,104);g.fillText('Guess the',60,400);g.fillStyle=LM;g.fillText('price.',60,506);
+  for(let i=0;i<3;i++){g.fillStyle=i<=n?LM:'rgba(255,255,255,.28)';rr(700+i*110,326,94,20,10);g.fill()}g.textAlign='right';g.fillStyle='#fff';fs(800,40);g.fillText('Racket '+(n+1)+' of 3',1014,404);
+  const T=t<R0?t:u;racket(n,x,855,-.12+.1*Math.sin(T*1.3),600+(u>rev?20*Math.exp(-(u-rev)*5):0));
+  g.textAlign='center';g.fillStyle='#fff';fit(800,44,k.title,900);g.fillText(k.title,540,1236);
+  q.opts.forEach((p,i)=>{const X=60+i*330,ok=i==q.ok,z=u>rev,y=1280,a=t<R0?1:eo((u-.1-i*.12)/.3);g.save();g.globalAlpha=a*(z&&!ok?.28:1);const s=z&&ok?1+.1*Math.exp(-(u-rev)*4):1;g.translate(X+150,y+75);g.scale(s,s);g.fillStyle=z&&ok?LM:'#fff';rr(-150,-75,300,150,36);g.fill();g.fillStyle=NV;g.textAlign='center';fs(800,64);const v=Number.isInteger(p)?'€'+p:'€'+p.toFixed(2);fit(800,64,v,256);g.fillText(v,0,22);if(z&&!ok)line([-110,0,110,0],10,RD);g.restore()});
+  if(u>=.7&&u<rev){const c=(u-.7)/(rev-.7);g.fillStyle='rgba(255,255,255,.25)';rr(60,1462,960,22,11);g.fill();g.fillStyle=LM;rr(60,1462,Math.max(22,960*(1-c)),22,11);g.fill()}
+  if(u>rev+.35){g.globalAlpha=eo((u-rev-.35)/.25);pill('With PADEL10: '+eur(k.code),540,1452,50,NV,LM);g.globalAlpha=1}
+ }else{const v=t-R0-3*RD_,e=eo(v/.45);g.save();g.translate(0,1920*(1-e));g.fillStyle=LM;g.fillRect(0,0,1080,1920);g.fillStyle=NV;g.textAlign='left';fs(800,120);g.fillText('How many',60,420);g.fillText('did you get?',60,540);
+  for(let i=0;i<3;i++){const o=eo((v-.3-i*.15)/.35);racket(i,200+i*340,840,-.1+.1*i+.05*Math.sin(v*1.5+i),440,o);g.globalAlpha=o;g.fillStyle=NV;g.textAlign='center';fs(800,56);g.fillText(eur(K[i].code),200+i*340,1150);g.globalAlpha=1}
+  g.textAlign='center';fs(600,36);g.fillText('Prices with the code',540,1210);g.globalAlpha=cl((v-1)/.3);g.fillStyle=NV;rr(60,1255,960,200,44);g.fill();g.textAlign='left';g.fillStyle=LM;fs(800,96);g.fillText('PADEL10',104,1388);g.textAlign='right';g.fillStyle='#fff';fs(600,42);g.fillText('10% off at',972,1345);g.fillText('PadelPROShop',972,1400);g.textAlign='left';g.fillStyle=NV;fs(800,50);g.fillText('Comment your score: 0, 1, 2 or 3',62,1540);fs(600,30);g.fillText('padelcoupon.com   Prices checked '+D.date,62,1594);g.restore()}
+ g.globalAlpha=1;logo()}
+</script>

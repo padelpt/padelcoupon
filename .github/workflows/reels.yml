@@ -1,0 +1,86 @@
+name: Reels do Instagram
+
+on:
+  schedule:
+    # Várias tentativas antes das 8h, 14h e 20h de Lisboa (verão e inverno); o script só publica uma vez por horário.
+    - cron: '10,30,50 6,7,12,13,18,19 * * *'
+    - cron: '15,45 8,14,20 * * *'
+  workflow_dispatch:
+    inputs:
+      jogo:
+        description: 'Gerar já este jogo (com IG_TOKEN configurado, publica logo no Instagram)'
+        type: choice
+        options: [price, arena, race]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: reels
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      REELS_PAUSA: ${{ vars.REELS_PAUSA }}
+      JOGO: ${{ inputs.jogo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Há reel para esta hora?
+        id: hora
+        run: python reels/publicar.py --verificar ${JOGO:+--jogo $JOGO}
+      - name: Preços e stock do momento
+        if: steps.hora.outputs.jogo != ''
+        env:
+          FETCH_MIN_HOURS: '1'
+        run: |
+          python scripts/fetch.py
+          python scripts/normalizar.py
+          python scripts/outros.py
+          python scripts/arquivo.py
+          python scripts/historico.py
+          python scripts/imagens.py
+      - name: Ferramentas de vídeo
+        if: steps.hora.outputs.jogo != ''
+        run: |
+          pip install -r reels/requirements.txt
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          which google-chrome || python -m playwright install --with-deps chromium
+      - name: Gerar e publicar
+        if: steps.hora.outputs.jogo != ''
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_JOAO_CHAT_ID: ${{ secrets.TELEGRAM_JOAO_CHAT_ID }}
+        run: python reels/publicar.py ${JOGO:+--jogo $JOGO}
+      - name: Guardar o registo
+        if: steps.hora.outputs.jogo != ''
+        run: |
+          git config user.name "padelcoupon-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reels/estado.json
+          git diff --cached --quiet || git commit -m "Reel $(date -u +%F) ${{ steps.hora.outputs.jogo }}"
+          git checkout -- . && git clean -fdq
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.hora.outputs.jogo != ''
+        with:
+          name: reel-${{ steps.hora.outputs.jogo }}-${{ github.run_id }}
+          path: reels/out/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Avisar no GitHub se falhar
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Reels - falhou $(date -u '+%F %H:%M') UTC" --body "Registo: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

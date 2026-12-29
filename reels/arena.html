@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:S;font-weight:600;src:url(fonts/sora-latin-600-normal.woff2)}@font-face{font-family:S;font-weight:800;src:url(fonts/sora-latin-800-normal.woff2)}body{margin:0}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas><script src=data.js></script><script src=common.js></script><script>
+const S=D.sim,F=S.frames,T0=3.4,TE=S.end,CARD=T0+TE+1.3,END=CARD+5;window.M={END,T0,CARD};
+const VO='#0a3d33',GR='#12a07c',G2='#0f8a6b',CX=540,CY=1010;
+function render(t){g.globalAlpha=1;const st=cl(t-T0,0,(F.length-1)/60),n=st*60,i=Math.min(F.length-1,Math.floor(n)),j=Math.min(F.length-1,i+1),f=n-i,A=F[i],B=F[j],R=A.R+(B.R-A.R)*f;
+ g.fillStyle=VO;g.fillRect(0,0,1080,1920);
+ g.fillStyle='#062a23';g.beginPath();g.arc(CX,CY+34,R,0,7);g.fill();g.save();g.beginPath();g.arc(CX,CY,R,0,7);g.fillStyle=GR;g.fill();g.clip();g.fillStyle=G2;g.fillRect(0,CY,1080,900);g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=9;g.strokeRect(CX-300,CY-420,600,840);g.beginPath();g.moveTo(CX-300,CY);g.lineTo(CX+300,CY);g.moveTo(CX,CY-420);g.lineTo(CX,CY+420);g.stroke();g.restore();
+ g.strokeStyle=st>2.5&&t<CARD&&Math.sin(t*9)>0?RD:'#fff';g.lineWidth=16;g.beginPath();g.arc(CX,CY,R-8,0,7);g.stroke();
+ const out=r=>S.out[r]!=null&&S.out[r]<=st;let alive=0;
+ for(let r=0;r<K.length;r++){const a=A.b[r],b=B.b[r],x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,q=a[2]+(b[2]-a[2])*f;
+  if(out(r)){const v=(st-S.out[r])/.75;if(v<1){racket(r,x,y+v*v*160,q+v*2,210*(1-v*.75),1-v);g.globalAlpha=1-v;pill('OUT',cl(x,140,940),y-120-v*50,46,RD,'#fff');g.globalAlpha=1}continue}
+  alive++;racket(r,x,y,q,210)}
+ for(let r=0;r<K.length;r++)if(!out(r)){const a=A.b[r],b=B.b[r],x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,q=a[2];const hx=x+Math.sin(q)*38,hy=y-Math.cos(q)*38;g.fillStyle=LM;g.beginPath();g.arc(hx,hy,27,0,7);g.fill();g.fillStyle=NV;fs(800,34);g.textAlign='center';g.fillText(r+1,hx-1,hy+12)}
+ if(t<T0){g.textAlign='left';fs(800,112);g.fillStyle='#fff';g.fillText('Last racket',60,392);g.fillStyle=LM;g.fillText('standing.',60,500);
+    const q=t-1.3;if(q>0&&q<2.1){const m=3-Math.floor(q/.7),u=(q%.7)/.7;g.save();g.translate(CX,CY);const z=1.5-.5*eo(u*3);g.scale(z,z);g.globalAlpha=cl(u*8);fs(800,320);g.textAlign='center';g.fillStyle='#fff';g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=30;g.fillText(m,0,110);g.restore()}
+ }else if(t<CARD){g.fillStyle=NV;rr(60,290,960,176,40);g.fill();for(let r=0;r<8;r++){const x=122+r*119,o=out(r);racket(r,x-8,374,0,118,o?.2:1);fs(800,28);g.textAlign='center';g.fillStyle=o?'#5b6a80':'#fff';g.fillText(r+1,x+38,440);if(o)line([x-42,336,x+30,410],8,RD)}
+  fs(800,44);g.textAlign='right';g.fillStyle='#fff';g.fillText(alive+' left',1014,248)}
+ // legenda com os nomes
+ if(t<CARD){for(let r=0;r<8;r++){const x=75+(r%4)*240,y=1528+Math.floor(r/4)*48,o=out(r);g.globalAlpha=o?.35:1;g.textAlign='left';fs(800,25);g.fillStyle=LM;g.fillText(r+1,x,y);g.fillStyle='#fff';fit(800,25,K[r].name,200);g.fillText(K[r].name,x+24,y)}g.globalAlpha=1}
+ logo();if(t<T0){fs(800,30);const w=g.measureText(D.theme).width+33;pill(D.theme,1020-w/2,208,30,LM,NV)}
+ if(t>=CARD)winner(S.win,t-CARD)}
+</script>

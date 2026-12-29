@@ -21,3 +21,11 @@ Todos os dias às 05:17 (UTC) o GitHub corre `.github/workflows/daily.yml`, que:
 - **Design e funcionamento da página:** em `templates/index.html`.
 
 Depois de guardares uma alteração nestes ficheiros, o site é refeito automaticamente.
+
+## Reels do Instagram
+
+`reels/` gera três jogos por dia (8h preço, 14h arena, 20h corrida, hora de Lisboa) e o workflow `reels.yml` publica-os.
+
+- `IG_TOKEN` (segredo): chave do Instagram. Sem ela, o reel só segue para o Telegram do João.
+- `REELS_PAUSA=1` (variável): pára tudo.
+- Testar no computador: `python reels/build.py race --test`
