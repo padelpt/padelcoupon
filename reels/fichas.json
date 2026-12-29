@@ -1,0 +1,74 @@
+{
+ "_info": "Raquetes confirmadas à mão em várias análises. O quiz usa primeiro estas, por esta ordem. niveis = respostas certas à pergunta do nível.",
+ "raquetes": [
+  {
+   "id": 10591012127025,
+   "nome": "NOX ML10 Pro Cup Coorp",
+   "niveis": [
+    "Beginner",
+    "Intermediate",
+    "Advanced"
+   ],
+   "nota": "padel.fyi: das mais fáceis para aprender; padelshop e padelreference: intermédio a avançado/profissional"
+  },
+  {
+   "id": 10105569280305,
+   "nome": "HEAD Speed Pro 2025",
+   "niveis": [
+    "Intermediate",
+    "Advanced"
+   ],
+   "nota": "padelshop: intermédio a avançado; tennis-warehouse e HEAD: avançado/torneio"
+  },
+  {
+   "id": 10467720593713,
+   "nome": "Siux Fenix Pro Black 2026",
+   "niveis": [
+    "Advanced"
+   ],
+   "nota": "padel.fyi, padelverdict, padelshop: avançado"
+  },
+  {
+   "id": 9217067483441,
+   "nome": "Siux Electra ST3 Stupa",
+   "niveis": [
+    "Intermediate",
+    "Advanced"
+   ],
+   "nota": "padelshop: intermédio e avançado; padelnuestro: avançado"
+  },
+  {
+   "id": 10105612599601,
+   "nome": "adidas Metalbone 3.4 2025",
+   "niveis": [
+    "Advanced"
+   ],
+   "nota": "adidas: profissional; padel.fyi: intermédio-alto e avançado"
+  },
+  {
+   "id": 10386397036849,
+   "nome": "Bullpadel Vertex 05 2026",
+   "niveis": [
+    "Advanced"
+   ],
+   "nota": "padelspeak, justpadel, padelshop: avançado"
+  },
+  {
+   "id": 10459793883441,
+   "nome": "HEAD Gravity Pro 2025",
+   "niveis": [
+    "Advanced"
+   ],
+   "nota": "HEAD: avançado e expert"
+  },
+  {
+   "id": 10424061493553,
+   "nome": "NOX AT10 Genius 18K 2026",
+   "niveis": [
+    "Intermediate",
+    "Advanced"
+   ],
+   "nota": "padelful, clubpadelco, thepadelgang, padelverdict, padel.how: intermédio(-alto) e avançado; simplepadel: difícil para iniciantes"
+  }
+ ]
+}

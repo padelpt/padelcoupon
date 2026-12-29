@@ -15,13 +15,14 @@ function render(t){g.globalAlpha=1;g.fillStyle=BG;g.fillRect(0,0,1080,1920);g.fi
   racket(0,540,800,-.1+.1*Math.sin(t*1.2),590);
   g.textAlign='center';g.fillStyle='#fff';fit(800,44,k.title,940);g.fillText(k.title,540,1168);
   const q=Q[n],a=t<T0?1:eo((u-.02)/.3),z=u>REV&&t>T0;g.globalAlpha=a;g.fillStyle=LM;fs(800,62);g.fillText(q.q,540,1254);g.globalAlpha=1;
-  q.opts.forEach((o,i)=>{const X=60+i*330,ok=i==q.ok,e=t<T0?1:eo((u-.12-i*.12)/.3),H=q.kind=='shape'?200:150,y=1290;g.save();g.globalAlpha=e*(z&&!ok?.28:1);const s=z&&ok?1+.1*Math.exp(-(u-REV)*4):1;g.translate(X+150,y+H/2);g.scale(s,s);g.fillStyle=z&&ok?LM:'#fff';rr(-150,-H/2,300,H,34);g.fill();
+  q.opts.forEach((o,i)=>{const X=60+i*330,ok=q.ok.includes(i),e=t<T0?1:eo((u-.12-i*.12)/.3),H=q.kind=='shape'?200:150,y=1290;g.save();g.globalAlpha=e*(z&&!ok?.28:1);const s=z&&ok?1+.1*Math.exp(-(u-REV)*4):1;g.translate(X+150,y+H/2);g.scale(s,s);g.fillStyle=z&&ok?LM:'#fff';rr(-150,-H/2,300,H,34);g.fill();
    if(q.kind=='shape')shape(o,0,-26,1.05,NV);g.fillStyle=NV;g.textAlign='center';fit(800,44,o,262);g.fillText(o,0,q.kind=='shape'?82:15);g.restore();
    if(z&&ok){g.fillStyle=NV;g.beginPath();g.arc(X+276,y+18,34,0,7);g.fill();check(X+276,y+18,30,LM)}});
+  if(q.hint){g.globalAlpha=a;g.textAlign='center';g.fillStyle='#fff';fs(600,34);g.fillText(q.hint,540,1552);g.globalAlpha=1}
   const Y=q.kind=='shape'?1516:1470;if(t>T0+.5&&u>=.5&&u<REV){const c=(u-.5)/(REV-.5);g.fillStyle='rgba(255,255,255,.25)';rr(60,Y,960,22,11);g.fill();g.fillStyle=LM;rr(60,Y,Math.max(22,960*(1-c)),22,11);g.fill()}
  }else{const v=t-P0,e=eo(v/.4);g.save();g.translate(0,1920*(1-e));g.fillStyle=LM;g.fillRect(0,0,1080,1920);g.fillStyle=NV;g.textAlign='left';fs(800,92);g.fillText('And the price?',60,402);fit(800,46,k.title,960);g.fillText(k.title,62,468);
   racket(0,300,790,-.1+.05*Math.sin(v*1.5),560);
-  Q.forEach((q,i)=>{const o=eo((v-.3-i*.13)/.3),y=590+i*128;g.globalAlpha=o;g.fillStyle='#fff';rr(560,y,460,108,28);g.fill();g.fillStyle='#4a5a72';g.textAlign='left';fs(600,28);g.fillText(q.label,590,y+40);g.fillStyle=NV;fit(800,42,q.opts[q.ok],330);g.fillText(q.opts[q.ok],590,y+84);check(970,y+56,34,'#12a07c')});g.globalAlpha=1;
+  Q.forEach((q,i)=>{const o=eo((v-.3-i*.13)/.3),y=590+i*128;g.globalAlpha=o;g.fillStyle='#fff';rr(540,y,480,108,28);g.fill();g.fillStyle='#4a5a72';g.textAlign='left';fs(600,28);g.fillText(q.label,568,y+40);g.fillStyle=NV;fit(800,42,q.ans,376);g.fillText(q.ans,568,y+84);check(985,y+54,28,'#12a07c')});g.globalAlpha=1;
   // preço da loja, X, preço com o código
   const o=eo((v-.9)/.3),X=eo((v-2.3)/.25),X2=eo((v-2.5)/.25),pn=eo((v-3)/.35);g.globalAlpha=o;g.textAlign='center';g.fillStyle='#4a5a72';fs(600,36);g.fillText('Shop price',290,1165);g.globalAlpha=o*(pn>0?1-.45*pn:1);g.fillStyle=NV;fit(800,104,eur(k.price),420);const w=g.measureText(eur(k.price)).width/2+16;g.fillText(eur(k.price),290,1268);g.globalAlpha=1;
   if(X>0)line([290-w,1180,290-w+2*w*X,1180+104*X],17,RD);if(X2>0)line([290+w,1180,290+w-2*w*X2,1180+104*X2],17,RD);

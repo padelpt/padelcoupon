@@ -10,10 +10,15 @@ CHROME = next((c for c in (os.environ.get('CHROME'), '/usr/bin/google-chrome', '
 
 def quiz(r):
     """Três perguntas sobre a raquete, com as opções sempre pela mesma ordem."""
-    f = lambda q, label, kind, vals, v, show=None: dict(q=q, label=label, kind=kind, opts=[(show or {}).get(x, x) for x in vals], ok=vals.index(v))
-    return [f('What level is it for?', 'Level', 'level', ['Beginner', 'Intermediate', 'Advanced'], r['level']),
-            f('What shape is it?', 'Shape', 'shape', ['Round', 'Teardrop', 'Diamond'], r['shape']),
-            f('What is it made for?', 'Made for', 'style', ['Control', 'All-round', 'Power'], r['style'], {'All-round': 'Hybrid', 'Power': 'Attack'})]
+    f = lambda q, label, kind, vals, certas, show=None: dict(q=q, label=label, kind=kind, opts=[(show or {}).get(x, x) for x in vals], ok=[vals.index(v) for v in certas])
+    q = [f('Who is it for?', 'Level', 'level', picks.NIVEIS, picks.niveis(r)),
+         f('What shape is it?', 'Shape', 'shape', ['Round', 'Teardrop', 'Diamond'], [r['shape']]),
+         f('What is it made for?', 'Made for', 'style', ['Control', 'All-round', 'Power'], [r['style']], {'All-round': 'Hybrid', 'Power': 'Attack'})]
+    for x in q:
+        x['ans'] = 'All levels' if len(x['ok']) == 3 else ' + '.join(x['opts'][i] for i in x['ok'])
+    q[0]['ans'] = {'Intermediate + Advanced': 'Intermediate and up', 'Beginner + Intermediate': 'Up to intermediate'}.get(q[0]['ans'], q[0]['ans'])
+    q[0]['hint'] = 'More than one answer can be right'
+    return q
 
 
 def main():
