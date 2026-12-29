@@ -26,7 +26,7 @@ def main():
     D = dict(rackets=rk, theme=theme, date=f"{day.day} {day:%b} {day.year}"); win = None
     if o.game == 'quiz': D.update(quiz=quiz(raw[0]), colors=[('#5a2be2', '#4a1fc4'), ('#0b7a75', '#08635f'), ('#d6452b', '#bb3820'), ('#1d5fd1', '#174db0')][day.toordinal() % 4]); win = 0
     else:
-        import race_sim; D['sim'] = race_sim.best(rnd.randrange(10 ** 6), day.toordinal() * 3 + o.hora // 7); win = D['sim']['win']
+        import race_sim; D['sim'] = race_sim.best(rnd.randrange(10 ** 6), day.toordinal() * 3 + (o.hora - 2) // 6); win = D['sim']['win']
     open(os.path.join(w, 'data.js'), 'w').write('const D=' + json.dumps(D) + ';')
     for f in (f'{o.game}.html', 'common.js'): shutil.copy(P(f), w)
     shutil.copytree(P('fonts'), os.path.join(w, 'fonts'))

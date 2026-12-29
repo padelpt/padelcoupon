@@ -33,7 +33,7 @@ def choose(rackets, game, day, hora, rnd, site, work, ids=None, theme=None):
             ok = [r for r in ok if LOW(r) == (day.toordinal() % 2 == 0)] or ok
         rank = lambda r: r['rank'] if r['rank'] is not None else 9999
         old = lambda r: 0 if (day.toordinal() - u.get(str(r['id']), 0)) > (6 if n == 8 else 45) else 1
-        k = day.toordinal() * 3 + hora // 7
+        k = day.toordinal() * 3 + (hora - 2) // 6
         # só temas com raquetes suficientes, para o título ser sempre verdade
         good = [x for x in (THEMES[(k + i) % len(THEMES)] for i in range(len(THEMES))) if sum(map(x[1], ok)) >= n * 2]
         t = good[0]; theme = t[0]
