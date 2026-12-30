@@ -78,8 +78,23 @@ def renovar():
     if j.get('access_token') != env('IG_TOKEN'): telegram('sendMessage', {'text': '⚠️ A Meta mudou a chave do Instagram. Gera uma nova e atualiza o segredo IG_TOKEN nas próximas semanas.'})
 
 
+def testar():
+    """Confirma a chave do Instagram e o Telegram sem publicar nada."""
+    if not env('IG_TOKEN'): msg = '❌ Falta o segredo IG_TOKEN no GitHub.'
+    else:
+        try:
+            me = ig('GET', f'{API}/me', params={'fields': 'user_id,username,account_type'})
+            lim = ig('GET', f"{API}/{me['user_id']}/content_publishing_limit", params={'fields': 'quota_usage'})  # só responde se houver permissão para publicar
+            msg = f"✅ Instagram ligado: @{me['username']}. Permissão para publicar confirmada. Os reels saem sozinhos às 8h, 14h e 20h."
+        except IGErro as ex: msg = f'❌ A chave do Instagram não funcionou: {ex}'
+    print(msg); tg = telegram('sendMessage', {'text': msg})
+    if not tg: print('❌ O Telegram não recebeu a mensagem: vê o segredo TELEGRAM_JOAO_CHAT_ID')
+    if msg.startswith('❌'): raise SystemExit(1)
+
+
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('--verificar', action='store_true'); a.add_argument('--jogo', choices=list(SLOTS)); a.add_argument('--seco', action='store_true'); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('--verificar', action='store_true'); a.add_argument('--jogo', choices=list(SLOTS)); a.add_argument('--seco', action='store_true'); a.add_argument('--testar', action='store_true'); o = a.parse_args()
+    if o.testar: testar(); return
     e, now = estado(), agora(); g, hora = (o.jogo, now) if o.jogo else jogo_da_hora(now, e)
     if env('REELS_PAUSA') == '1' and not o.seco: g = None
     if o.verificar:
