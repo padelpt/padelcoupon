@@ -48,7 +48,7 @@ def main():
         g.evaluate('cover(false)'); capa = g.screenshot(type='jpeg', quality=92)  # a capa fica nos últimos 3 fotogramas, para o Instagram a poder usar
         for _ in range(3): f.stdin.write(capa)
         f.stdin.close(); assert f.wait() == 0; b.close()
-    m = audio.Mix((n + 3) / 30, rnd.randrange(999)); wav = os.path.join(w, 'a.wav')
+    capa_ms = round((n + 1.5) * 1000 / 30); m = audio.Mix((n + 3) / 30, rnd.randrange(999)); wav = os.path.join(w, 'a.wav')
     if o.game == 'quiz':
         getattr(m, o.musica)(0, M['END'] - .3)
         for i in range(3):
@@ -62,7 +62,7 @@ def main():
     else: race_sim.sound(m, M, D['sim'])
     m.save(wav); base = P('out', nome)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', base + '.mp4'], check=True)
-    json.dump(dict(capa_ms=round((n + 1.5) * 1000 / 30), game=o.game, date=o.date, theme=theme, win=win, rackets=rk, caption=captions.make(o.game, theme, rk, win, D['date'], o.hora, D.get('quiz'))), open(base + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(dict(capa_ms=capa_ms, game=o.game, date=o.date, theme=theme, win=win, rackets=rk, caption=captions.make(o.game, theme, rk, win, D['date'], o.hora, D.get('quiz'))), open(base + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     shutil.rmtree(w); print(base + '.mp4')
 
 
