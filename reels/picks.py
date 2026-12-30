@@ -57,7 +57,7 @@ def choose(rackets, game, day, hora, rnd, site, work, ids=None, theme=None):
         pool = sorted([r for r in ok if t[1](r)], key=lambda r: (old(r), rank(r) + rnd.uniform(0, 90)))
     sel, brands = [], {}
     def take(r):
-        try: cutout.cut(os.path.join(site, r['imgLocal'].lstrip('/')), os.path.join(work, f'k{len(sel)}.png'))
+        try: cutout.cut(os.path.join(site, r['imgLocal'].lstrip('/')), os.path.join(work, f'k{len(sel)}.png'), r.get('img'))
         except Exception as e: print('foto recusada:', r['name'], e); return False
         sel.append(r); brands[r['brand']] = brands.get(r['brand'], 0) + 1; return True
     for r in out:
