@@ -65,7 +65,7 @@ def fino(im):
     k[fim + 1:] = 0; m &= k; l, c = nd.label(m); m = l == (np.argmax(nd.sum(m, l, range(1, c + 1))) + 1); kk = k.copy(); kk[:top] = 1; a = np.where(nd.binary_dilation(m, iterations=2) & kk, a, 0); a = np.clip((a - 110) * 255 / 130, 0, 255)
     rgb = np.asarray(im.convert('RGB')); a[nd.binary_dilation(furos(rgb, m, a), iterations=1)] = 0
     al = Image.fromarray(a.astype('uint8')); x = al.point(lambda v: 255 * (v > 60)).getbbox(); W, A = x[2] - x[0], x[3] - x[1]
-    if not .4 < W / A < .75: return None
+    if not .4 < W / A < .63: return None  # sem cabo ou com fita agarrada
     s = 1400 / A; t = (round(W * s), 1400); cor = nd.distance_transform_edt(a < 250, return_distances=False, return_indices=True)  # limpa o halo branco das margens
     im = Image.fromarray(rgb[cor[0], cor[1]]).crop(x).resize(t, Image.LANCZOS)
     if s > 1.3: im = im.filter(ImageFilter.UnsharpMask(2, 60, 2))
