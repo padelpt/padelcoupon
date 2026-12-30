@@ -26,6 +26,6 @@ Depois de guardares uma alteração nestes ficheiros, o site é refeito automati
 
 `reels/` gera três reels por dia (8h quiz da raquete do dia, 14h e 20h corridas, hora de Lisboa) e o workflow `reels.yml` publica-os.
 
-- `IG_TOKEN` (segredo): chave do Instagram. Sem ela, o reel só segue para o Telegram do João.
+- `IG_TOKEN` (segredo): chave do Instagram. Sem ela, nada é publicado.
 - `REELS_PAUSA=1` (variável): pára tudo.
 - Testar no computador: `python reels/build.py race --test`

@@ -27,6 +27,7 @@ jobs:
     env:
       REELS_PAUSA: ${{ vars.REELS_PAUSA }}
       JOGO: ${{ inputs.jogo }}
+      TEM_CHAVE: ${{ secrets.IG_TOKEN != '' && 'sim' || 'nao' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,12 +36,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - name: Testar a ligação ao Instagram e ao Telegram
+      - name: Testar a ligação ao Instagram
         if: inputs.jogo == 'testar-ligacao'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_JOAO_CHAT_ID: ${{ secrets.TELEGRAM_JOAO_CHAT_ID }}
         run: python reels/publicar.py --testar
       - name: Há reel para esta hora?
         id: hora
@@ -67,8 +66,6 @@ jobs:
         if: steps.hora.outputs.jogo != '' && inputs.jogo != 'testar-ligacao'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_JOAO_CHAT_ID: ${{ secrets.TELEGRAM_JOAO_CHAT_ID }}
         run: python reels/publicar.py ${JOGO:+--jogo $JOGO}
       - name: Guardar o registo
         if: steps.hora.outputs.jogo != '' && inputs.jogo != 'testar-ligacao'
@@ -83,12 +80,18 @@ jobs:
         if: always() && steps.hora.outputs.jogo != ''
         with:
           name: reel-${{ steps.hora.outputs.jogo }}-${{ github.run_id }}
-          path: reels/out/*.mp4
+          path: |
+            reels/out/*.mp4
+            reels/out/*-capa.png
           retention-days: 7
           if-no-files-found: ignore
-      - name: Avisar no GitHub se falhar
-        if: failure()
+      - name: Avisar no GitHub se for preciso agir
+        if: always() && inputs.jogo != 'testar-ligacao'
         env:
           GH_TOKEN: ${{ github.token }}
+          FALHOU: ${{ job.status == 'failure' }}
         run: |
-          gh issue create --title "Reels - falhou $(date -u '+%F %H:%M') UTC" --body "Registo: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+          [ "$FALHOU" = "true" ] || [ -s reels/out/avisos.md ] || exit 0
+          titulo="Reels do Instagram - aviso de $(date -u +%F)"
+          mkdir -p reels/out; echo "Registo: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> reels/out/avisos.md
+          gh issue list --state open --json title --jq '.[].title' | grep -qxF "$titulo" || gh issue create --title "$titulo" --body-file reels/out/avisos.md || true
