@@ -27,7 +27,7 @@ def main():
     w = P('work', nome); shutil.rmtree(w, ignore_errors=True); os.makedirs(w); os.makedirs(P('out'), exist_ok=True)
     cat = json.load(open(os.path.join(o.catalog, 'catalog.json'), encoding='utf-8'))
     theme, raw = picks.choose(cat['rackets'], o.game, day, o.hora, rnd, o.catalog, w, ids=[int(x) for x in o.ids.split(',')] if o.ids else None, theme=o.theme)
-    rk = [dict(names.clean(r), id=r['id'], price=r['price'], code=r['priceCode'], year=r['year']) for r in raw]
+    rk = [dict(names.clean(r), id=r['id'], price=r['price'], code=r['priceCode'], year=r['year'], spec={x: r.get(x) for x in ('shape', 'feel', 'faces', 'facesK', 'weightMin', 'weightMax')}) for r in raw]
     D = dict(rackets=rk, theme=theme, date=f"{day.day} {day:%b} {day.year}"); win = None
     if o.game == 'quiz': D.update(quiz=quiz(raw[0]), colors=(PAL := [('#5a2be2', '#5024cf'), ('#0b8079', '#09716b'), ('#1d5fd1', '#1954bb'), ('#c93a72', '#b53266')])[day.toordinal() % 4:] + PAL[:day.toordinal() % 4]); win = 0
     else:
