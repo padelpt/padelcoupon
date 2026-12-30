@@ -34,4 +34,8 @@ function render(t,seq){g.globalAlpha=1;const st=sim(t),ord=world(Math.min(st,(F.
  else if(t<T0+.6){g.globalAlpha=1-cl((t-T0-.3)/.3);fs(800,300);g.textAlign='center';g.fillStyle=LM;g.fillText('GO!',540,1500);g.globalAlpha=1}
  if(t>S1&&t<S2){g.globalAlpha=cl((t-S1)*6);pill(S.margin<.25?'PHOTO FINISH':'FINISH LINE',540,512,54,RD,'#fff');g.globalAlpha=1}
  if(t>=CARD)winner(W,t-CARD)}
+function cover(limpa){g.globalAlpha=1;g.fillStyle=BL;g.fillRect(0,0,1080,1920);g.fillStyle=BD;g.fillRect(0,limpa?950:1045,1080,960);const H=limpa?430:395,ys=limpa?[660,1240]:[815,1275];
+ g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=12;g.beginPath();g.moveTo(0,limpa?950:1045);g.lineTo(1080,limpa?950:1045);g.moveTo(540,limpa?0:590);g.lineTo(540,limpa?1920:1500);g.stroke();
+ for(let r=0;r<8;r++){const x=165+(r%4)*250,y=ys[r>>2];racket(r,x,y,(r%2?1:-1)*.05,H);if(!limpa){g.fillStyle=LM;g.beginPath();g.arc(x+72,y+118,38,0,7);g.fill();g.fillStyle=NV;fs(800,48);g.textAlign='center';g.fillText(r+1,x+71,y+135)}}
+ if(limpa)return;g.textAlign='center';fs(800,150);g.fillStyle='#fff';g.fillText('Pick your',540,420);g.fillStyle=LM;g.fillText('racket.',540,566);fs(600,46);g.fillStyle='#fff';g.fillText(D.theme,540,1580)}
 </script>

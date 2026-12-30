@@ -22,7 +22,7 @@ def quiz(r):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('game', choices=['quiz', 'race']); a.add_argument('--hora', type=int, default=20); a.add_argument('--date', default=datetime.date.today().isoformat()); a.add_argument('--musica', default='lofi', choices=['lofi', 'latina']); a.add_argument('--ids'); a.add_argument('--theme'); a.add_argument('--catalog', default=os.path.join(ROOT, 'site')); a.add_argument('--test', action='store_true'); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('game', choices=['quiz', 'race']); a.add_argument('--hora', type=int, default=20); a.add_argument('--date', default=datetime.date.today().isoformat()); a.add_argument('--musica', default='lofi', choices=['lofi', 'latina']); a.add_argument('--ids'); a.add_argument('--theme'); a.add_argument('--catalog', default=os.path.join(ROOT, 'site')); a.add_argument('--test', action='store_true'); a.add_argument('--capa', action='store_true', help='só as capas, com e sem texto'); o = a.parse_args()
     day = datetime.date.fromisoformat(o.date); rnd = random.Random(f'{o.date}-{o.hora}-{o.game}'); nome = f'{o.date}-{o.hora:02d}-{o.game}'
     w = P('work', nome); shutil.rmtree(w, ignore_errors=True); os.makedirs(w); os.makedirs(P('out'), exist_ok=True)
     cat = json.load(open(os.path.join(o.catalog, 'catalog.json'), encoding='utf-8'))
@@ -37,14 +37,18 @@ def main():
     shutil.copytree(P('fonts'), os.path.join(w, 'fonts'))
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME); g = b.new_page(viewport=dict(width=1080, height=1920)); g.goto('file://' + os.path.join(w, f'{o.game}.html')); g.evaluate('ready()'); M = g.evaluate('M')
+        for sfx, limpa in (('capa', 'false'), *((('capa-sem-texto', 'true'),) if o.capa else ())): g.evaluate(f'cover({limpa})'); g.screenshot(path=P('out', f'{nome}-{sfx}.png'))
+        if o.capa: b.close(); return
         if o.test:
             for i in range(10): g.evaluate(f'render({.3 + i * (M["END"] - .8) / 9},false)'); g.screenshot(path=os.path.join(w, f't{i}.png'))
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(w, 't%d.png'), '-vf', 'scale=432:-1,tile=5x2', '-frames:v', '1', P('out', nome + '.jpg')], check=True); print(json.dumps(M), theme, [r['name'] for r in rk]); return
         n = int(M['END'] * 30); v = os.path.join(w, 'v.mp4')
         f = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', '30', v], stdin=subprocess.PIPE)
         for i in range(n): g.evaluate(f'render({i / 30},true)'); f.stdin.write(g.screenshot(type='jpeg', quality=92))
+        g.evaluate('cover(false)'); capa = g.screenshot(type='jpeg', quality=92)  # a capa fica nos últimos 3 fotogramas, para o Instagram a poder usar
+        for _ in range(3): f.stdin.write(capa)
         f.stdin.close(); assert f.wait() == 0; b.close()
-    m = audio.Mix(n / 30, rnd.randrange(999)); wav = os.path.join(w, 'a.wav')
+    m = audio.Mix((n + 3) / 30, rnd.randrange(999)); wav = os.path.join(w, 'a.wav')
     if o.game == 'quiz':
         getattr(m, o.musica)(0, M['END'] - .3)
         for i in range(3):
@@ -58,7 +62,7 @@ def main():
     else: race_sim.sound(m, M, D['sim'])
     m.save(wav); base = P('out', nome)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', base + '.mp4'], check=True)
-    json.dump(dict(game=o.game, date=o.date, theme=theme, win=win, rackets=rk, caption=captions.make(o.game, theme, rk, win, D['date'], o.hora, D.get('quiz'))), open(base + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(dict(capa_ms=round((n + 1.5) * 1000 / 30), game=o.game, date=o.date, theme=theme, win=win, rackets=rk, caption=captions.make(o.game, theme, rk, win, D['date'], o.hora, D.get('quiz'))), open(base + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     shutil.rmtree(w); print(base + '.mp4')
 
 

@@ -28,11 +28,11 @@ def jogo_da_hora(now, e):
     return None, None
 
 
-def telegram(metodo, campos, ficheiro=None):
+def telegram(metodo, campos, ficheiro=None, tipo='video'):
     tk, chat = env('TELEGRAM_BOT_TOKEN'), env('TELEGRAM_JOAO_CHAT_ID')
     if not tk or not chat: print('Telegram por configurar'); return False
     try:
-        f = {'video': open(ficheiro, 'rb')} if ficheiro else None
+        f = {tipo: open(ficheiro, 'rb')} if ficheiro else None
         r = requests.post(f'https://api.telegram.org/bot{tk}/{metodo}', data=dict(campos, chat_id=chat), files=f, timeout=180).json()
         if not r.get('ok'): print('Telegram:', r.get('description'))
         return bool(r.get('ok'))
@@ -58,9 +58,9 @@ def ja_saiu(caption, now):
         if (m.get('caption') or '').split('\n')[0].strip() == caption.split('\n')[0].strip() and now - t < datetime.timedelta(hours=5): return m['id']
 
 
-def instagram(mp4, caption):
+def instagram(mp4, caption, capa_ms):
     uid = ig('GET', f'{API}/me', params={'fields': 'user_id,username'}); uid = uid['user_id']
-    c = ig('POST', f'{API}/{uid}/media', data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption, 'share_to_feed': 'true', 'thumb_offset': '300'})
+    c = ig('POST', f'{API}/{uid}/media', data={'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption, 'share_to_feed': 'true', 'thumb_offset': str(capa_ms)})
     up = c.get('uri') or f"https://rupload.facebook.com/ig-api-upload/v26.0/{c['id']}"
     with open(mp4, 'rb') as f: ig('POST', up, data=f, headers={'Authorization': 'OAuth ' + env('IG_TOKEN'), 'offset': '0', 'file_size': str(os.path.getsize(mp4))})
     for _ in range(60):
@@ -92,13 +92,14 @@ def main():
     if o.seco: print(cap); return
     auto = bool(env('IG_TOKEN')); nota = f"⏰ Sai às {hora:%H:%M} no Instagram" if auto else '📲 Pronto para publicares à mão. Descrição na mensagem seguinte'
     enviado = telegram('sendVideo', {'caption': nota, 'supports_streaming': 'true', 'width': 1080, 'height': 1920}, base + '.mp4') and telegram('sendMessage', {'text': cap, 'disable_web_page_preview': 'true'})
+    if enviado and not auto: telegram('sendDocument', {'caption': '🖼️ Capa: escolhe-a ao publicar, para nada ficar cortado no perfil'}, base + '-capa.png', 'document')
     mid = None
     if auto:
         if now.weekday() == 0 and g == 'quiz': renovar()
         try:
             mid = ja_saiu(cap, now)
             if not mid:
-                uid, cid = instagram(base + '.mp4', cap)
+                uid, cid = instagram(base + '.mp4', cap, d['capa_ms'])
                 time.sleep(max(0, (hora - agora()).total_seconds()))
                 try: mid = ig('POST', f'{API}/{uid}/media_publish', data={'creation_id': cid})['id']
                 except IGErro:
