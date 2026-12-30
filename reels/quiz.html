@@ -1,32 +1,50 @@
 <!doctype html><meta charset=utf8><style>@font-face{font-family:S;font-weight:600;src:url(fonts/sora-latin-600-normal.woff2)}@font-face{font-family:S;font-weight:800;src:url(fonts/sora-latin-800-normal.woff2)}body{margin:0}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas><script src=data.js></script><script src=common.js></script><script>
-// Quiz da raquete do dia: nível, forma e tipo de jogo; no fim, o preço riscado com um X e o preço com o código
-const k=K[0],Q=D.quiz,T0=.9,QD=4.7,REV=3.1,P0=T0+Q.length*QD,END=P0+7;window.M={T0,QD,REV,P0,END};
-const BG=D.colors[0],B2=D.colors[1];
+// Quiz da raquete do dia. As opções da 1.ª pergunta já estão no ecrã no primeiro fotograma e não voltam a entrar.
+const k=K[0],Q=D.quiz,T0=.4,QD=4.7,REV=3.4,P0=T0+Q.length*QD,END=P0+7;window.M={T0,QD,REV,P0,END};
+const C=D.colors,CX=540,CY=800,RR=322;
 function shape(n,x,y,s,col){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=col;g.beginPath();
  if(n=='Round')g.ellipse(0,-8,30,31,0,0,7);
  else if(n=='Teardrop'){g.moveTo(0,26);g.bezierCurveTo(-16,20,-31,2,-29,-16);g.bezierCurveTo(-27,-34,-12,-41,0,-41);g.bezierCurveTo(12,-41,27,-34,29,-16);g.bezierCurveTo(31,2,16,20,0,26)}
  else{g.moveTo(-6,26);g.lineTo(-30,-8);g.quadraticCurveTo(-36,-18,-28,-28);g.quadraticCurveTo(-16,-41,0,-41);g.quadraticCurveTo(16,-41,28,-28);g.quadraticCurveTo(36,-18,30,-8);g.lineTo(6,26);g.closePath()}
  g.fill();g.beginPath();g.moveTo(-12,14);g.lineTo(12,14);g.lineTo(5,34);g.lineTo(5,58);g.lineTo(-5,58);g.lineTo(-5,34);g.closePath();g.fill();g.restore()}
 function check(x,y,r,col){g.strokeStyle=col;g.lineWidth=r*.34;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(x-r*.5,y);g.lineTo(x-r*.12,y+r*.4);g.lineTo(x+r*.55,y-r*.42);g.stroke()}
-function render(t){g.globalAlpha=1;g.fillStyle=BG;g.fillRect(0,0,1080,1920);g.fillStyle=B2;g.beginPath();g.arc(540,790,430,0,7);g.fill();
- const n=Math.min(Q.length-1,Math.max(0,Math.floor((t-T0)/QD))),u=t<T0?0:t-T0-n*QD;
- if(t<P0){g.textAlign='left';g.fillStyle='#fff';fs(800,74);g.fillText('Do you know',60,390);g.fillStyle=LM;g.fillText('this racket?',60,468);
-  for(let i=0;i<Q.length;i++){g.fillStyle=i<=n?LM:'rgba(255,255,255,.28)';rr(700+i*110,330,94,20,10);g.fill()}g.textAlign='right';g.fillStyle='#fff';fs(800,38);g.fillText('Question '+(n+1)+' of '+Q.length,1014,404);
-  racket(0,540,800,-.1+.1*Math.sin(t*1.2),590);
-  g.textAlign='center';g.fillStyle='#fff';fit(800,44,k.title,940);g.fillText(k.title,540,1168);
-  const q=Q[n],a=t<T0?1:eo((u-.02)/.3),z=u>REV&&t>T0;g.globalAlpha=a;g.fillStyle=LM;fs(800,62);g.fillText(q.q,540,1254);g.globalAlpha=1;
-  q.opts.forEach((o,i)=>{const X=60+i*330,ok=q.ok.includes(i),e=t<T0?1:eo((u-.12-i*.12)/.3),H=q.kind=='shape'?200:150,y=1290;g.save();g.globalAlpha=e*(z&&!ok?.28:1);const s=z&&ok?1+.1*Math.exp(-(u-REV)*4):1;g.translate(X+150,y+H/2);g.scale(s,s);g.fillStyle=z&&ok?LM:'#fff';rr(-150,-H/2,300,H,34);g.fill();
-   if(q.kind=='shape')shape(o,0,-26,1.05,NV);g.fillStyle=NV;g.textAlign='center';fit(800,44,o,262);g.fillText(o,0,q.kind=='shape'?82:15);g.restore();
-   if(z&&ok){g.fillStyle=NV;g.beginPath();g.arc(X+276,y+18,34,0,7);g.fill();check(X+276,y+18,30,LM)}});
-  if(q.hint){g.globalAlpha=a;g.textAlign='center';g.fillStyle='#fff';fs(600,34);g.fillText(q.hint,540,1552);g.globalAlpha=1}
-  const Y=q.kind=='shape'?1516:1470;if(t>T0+.5&&u>=.5&&u<REV){const c=(u-.5)/(REV-.5);g.fillStyle='rgba(255,255,255,.25)';rr(60,Y,960,22,11);g.fill();g.fillStyle=LM;rr(60,Y,Math.max(22,960*(1-c)),22,11);g.fill()}
- }else{const v=t-P0,e=eo(v/.4);g.save();g.translate(0,1920*(1-e));g.fillStyle=LM;g.fillRect(0,0,1080,1920);g.fillStyle=NV;g.textAlign='left';fs(800,92);g.fillText('And the price?',60,402);fit(800,46,k.title,960);g.fillText(k.title,62,468);
-  racket(0,300,790,-.1+.05*Math.sin(v*1.5),560);
-  Q.forEach((q,i)=>{const o=eo((v-.3-i*.13)/.3),y=590+i*128;g.globalAlpha=o;g.fillStyle='#fff';rr(540,y,480,108,28);g.fill();g.fillStyle='#4a5a72';g.textAlign='left';fs(600,28);g.fillText(q.label,568,y+40);g.fillStyle=NV;fit(800,42,q.ans,376);g.fillText(q.ans,568,y+84);check(985,y+54,28,'#12a07c')});g.globalAlpha=1;
-  // preço da loja, X, preço com o código
-  const o=eo((v-.9)/.3),X=eo((v-2.3)/.25),X2=eo((v-2.5)/.25),pn=eo((v-3)/.35);g.globalAlpha=o;g.textAlign='center';g.fillStyle='#4a5a72';fs(600,36);g.fillText('Shop price',290,1165);g.globalAlpha=o*(pn>0?1-.45*pn:1);g.fillStyle=NV;fit(800,104,eur(k.price),420);const w=g.measureText(eur(k.price)).width/2+16;g.fillText(eur(k.price),290,1268);g.globalAlpha=1;
-  if(X>0)line([290-w,1180,290-w+2*w*X,1180+104*X],17,RD);if(X2>0)line([290+w,1180,290+w-2*w*X2,1180+104*X2],17,RD);
-  if(pn>0){const s=1+.35*(1-pn);g.save();g.globalAlpha=pn;g.translate(780,1232);g.scale(s,s);g.fillStyle=NV;rr(-240,-108,480,176,34);g.fill();g.textAlign='center';g.fillStyle='#fff';fs(600,34);g.fillText('With PADEL10',0,-58);g.fillStyle=LM;fit(800,104,eur(k.code),430);g.fillText(eur(k.code),0,40);g.restore()}
-  g.globalAlpha=cl((v-3.5)/.3);g.fillStyle=NV;g.textAlign='center';fs(800,48);g.fillText('Code PADEL10, only at PadelPROShop',540,1390);g.fillText('How many did you get right?',540,1490);fs(600,30);g.fillText('Price checked '+D.date+'   padelcoupon.com',540,1556);g.restore()}
+
+const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function bg(n,t){const[a,b]=C[n%C.length];g.fillStyle=a;g.fillRect(0,0,1080,1920);g.save();g.translate(CX,CY);g.rotate(t*.12);g.fillStyle=b;for(let i=0;i<14;i++){g.beginPath();g.moveTo(0,0);g.arc(0,0,1500,i*Math.PI/7,(i+.5)*Math.PI/7);g.closePath();g.fill()}g.restore()}
+function confetti(x,y,u,seed,n=46){if(u<0||u>1.7)return;for(let i=0;i<n;i++){const a=-Math.PI*(.08+.84*rnd(seed+i)),v=620+900*rnd(seed+i+99),px=x+Math.cos(a)*v*u*.8,py=y+Math.sin(a)*v*u+1150*u*u,z=9+13*rnd(seed+i+7);g.save();g.translate(px,py);g.rotate(u*9*(rnd(seed+i+3)-.5)*2);g.globalAlpha=cl((1.7-u)/.5);g.fillStyle=[LM,'#fff',RD,NV][i%4];g.fillRect(-z/2,-z/3,z,z*.66);g.restore()}}
+function glow(x,y,a,H,al,sx){const m=I[0],s=H/m.height;if(!glow.c){const q=glow.c=document.createElement('canvas');q.width=m.width+80;q.height=m.height+80;const h=q.getContext('2d');for(let i=0;i<24;i++)h.drawImage(m,40+34*Math.cos(i*Math.PI/12),40+34*Math.sin(i*Math.PI/12));h.globalCompositeOperation='source-in';h.fillStyle=LM;h.fillRect(0,0,q.width,q.height)}
+ g.save();g.globalAlpha=al;g.translate(x,y);g.rotate(a);g.scale(sx,1);g.drawImage(glow.c,-glow.c.width*s/2,-H/2-40*s,glow.c.width*s,glow.c.height*s);g.restore()}
+function question(n,u,first,t){const q=Q[n],z=u>REV,out=u>QD-.28&&n<Q.length-1?Math.pow((u-QD+.28)/.28,2):0,H=q.kind=='shape'?204:156,y=1306;
+ g.textAlign='center';const a=first?1:eo(u/.35);g.save();g.translate((1-a)*1080-out*1080,0);g.fillStyle=LM;fs(800,70);g.fillText(q.q,540,1270);g.restore();
+ q.opts.forEach((o,i)=>{const X=60+i*330,ok=q.ok.includes(i),e=first?1:eo((u-.1-i*.09)/.35),r=z?eo((u-REV)/.22):0;g.save();g.translate(X+150+(1-e)*1080-out*1080,y+H/2+(first?5*Math.sin(t*3+i*1.1):0));
+  const s=z?(ok?1+.12*Math.exp(-(u-REV)*4)+.04:1-.07*r):1;g.scale(s,s);g.globalAlpha=z&&!ok?1-.62*r:1;g.shadowColor='rgba(8,14,40,.35)';g.shadowBlur=16;g.shadowOffsetY=8;g.fillStyle=z&&ok?LM:'#fff';rr(-150,-H/2,300,H,36);g.fill();g.shadowColor='transparent';
+  const sy=q.kind=='shape';if(sy)shape(o,18,-26,1.08,NV);g.fillStyle=NV;g.textAlign='center';fit(800,44,o,262);g.fillText(o,0,sy?86:42);
+  g.fillStyle=z&&ok?NV:C[n%C.length][0];g.beginPath();g.arc(sy?-104:0,sy?-56:-32,29,0,7);g.fill();if(z&&ok)check(sy?-104:0,sy?-56:-32,25,LM);else{g.fillStyle='#fff';fs(800,34);g.fillText('ABC'[i],sy?-105:-1,sy?-44:-20)}g.restore()});
+ if(q.hint){g.globalAlpha=(first?1:a)*(1-out);g.fillStyle='#fff';fs(600,34);g.textAlign='center';g.fillText(q.hint,540,1528);g.globalAlpha=1}
+ if(z)q.ok.forEach(i=>confetti(60+i*330+150,y+40,u-REV,n*50+i*13+1,q.ok.length>1?26:46))}
+function render(t){g.globalAlpha=1;const n=t<T0?0:Math.min(Q.length-1,Math.floor((t-T0)/QD)),u=t<T0?0:t-T0-n*QD;
+ if(t<P0){bg(n,t);if(n&&u<.5){bg(n-1,t);g.save();g.beginPath();g.arc(CX,CY,1500*Math.pow(u/.5,1.6),0,7);g.clip();bg(n,t);g.restore()}
+  // anel do tempo à volta da raquete
+  g.fillStyle='rgba(8,14,40,.2)';g.beginPath();g.arc(CX,CY,RR,0,7);g.fill();g.lineWidth=20;g.lineCap='round';g.strokeStyle='rgba(255,255,255,.25)';g.beginPath();g.arc(CX,CY,RR,0,7);g.stroke();
+  const c=cl(1-(u-.4)/(REV-.4));if(c>0){g.strokeStyle=LM;g.beginPath();g.arc(CX,CY,RR,-Math.PI/2,-Math.PI/2+Math.PI*2*c);g.stroke()}
+  g.textAlign='left';g.fillStyle='#fff';fs(800,74);g.fillText('Do you know',60,384);g.fillStyle=LM;g.fillText('this racket?',60,462);
+  for(let i=0;i<Q.length;i++){const d=i<n||(i==n&&u>REV);g.fillStyle=d?LM:'rgba(255,255,255,.28)';g.beginPath();g.arc(806+i*88,366,34,0,7);g.fill();if(d)check(806+i*88,366,30,NV);else{g.fillStyle='#fff';fs(800,36);g.textAlign='center';g.fillText(i+1,805+i*88,379)}}
+  // a raquete roda sobre si própria em cada mudança de pergunta
+  const f=n&&u<.6?Math.cos(eo(u/.6)*Math.PI*2):1,sx=Math.abs(f)<.06?.06:f,p=u>REV?.07*Math.exp(-(u-REV)*4):0,A=-.1+.09*Math.sin(t*1.3),H=(558+12*Math.sin(t*2))*(1+p);
+  if(u>REV)glow(CX,CY,A,H,cl((u-REV)/.15),sx);racket(0,CX,CY,A,H,1,sx);
+  if(c>0&&t>T0){const m=Math.ceil(c*3),v=c*3%1,s=1+.3*Math.max(0,v-.8)/.2;g.save();g.translate(CX+RR*.72,CY-RR*.7);g.scale(s,s);g.fillStyle=NV;g.beginPath();g.arc(0,0,54,0,7);g.fill();g.fillStyle=LM;fs(800,64);g.textAlign='center';g.fillText(m,-1,23);g.restore()}
+  g.textAlign='center';g.fillStyle='#fff';fit(800,42,k.title,940);g.fillText(k.title,540,1184);
+  question(n,u,n==0,t);
+ }else{const v=t-P0,e=eo(v/.45);bg(Q.length-1,t);g.save();g.beginPath();g.arc(CX,CY,1500*e,0,7);g.clip();g.fillStyle=LM;g.fillRect(0,0,1080,1920);g.save();g.translate(300,790);g.rotate(v*.12);g.fillStyle='#c8e83c';for(let i=0;i<14;i++){g.beginPath();g.moveTo(0,0);g.arc(0,0,1600,i*Math.PI/7,(i+.5)*Math.PI/7);g.closePath();g.fill()}g.restore();
+  g.fillStyle=NV;g.textAlign='left';fs(800,92);g.fillText('And the price?',60,402);fit(800,46,k.title,960);g.fillText(k.title,62,468);
+  racket(0,540-240*e,790,-.1+.05*Math.sin(v*1.5),560);
+  Q.forEach((q,i)=>{const o=eo((v-.25-i*.12)/.35),y=590+i*128;g.save();g.translate((1-o)*560,0);g.fillStyle='#fff';rr(540,y,480,108,28);g.fill();g.fillStyle='#4a5a72';g.textAlign='left';fs(600,28);g.fillText(q.label,568,y+40);g.fillStyle=NV;fit(800,42,q.ans,376);g.fillText(q.ans,568,y+84);check(985,y+54,28,'#12a07c');g.restore()});
+  const o=eo((v-.8)/.3),X=eo((v-2.1)/.2),X2=eo((v-2.3)/.2),pn=eo((v-2.8)/.35),sk=v>2.1&&v<2.6?9*Math.sin(v*70)*(2.6-v)*2:0;g.save();g.translate(sk,0);
+  // o preço da loja começa grande ao centro e afasta-se para dar lugar ao preço com o código
+  const mv=eo((v-2.6)/.4),px=540-250*mv,ps=1.45-.45*mv;g.save();g.translate(px,1236);g.scale(ps,ps);g.globalAlpha=o;g.textAlign='center';g.fillStyle='#4a5a72';fs(600,36);g.fillText('Shop price',0,-72);g.globalAlpha=o*(1-.4*pn);g.fillStyle=NV;fit(800,104,eur(k.price),420);const w=g.measureText(eur(k.price)).width/2+16;g.fillText(eur(k.price),0,32);g.globalAlpha=1;
+  if(X>0)line([-w,-56,-w+2*w*X,-56+104*X],16,RD);if(X2>0)line([w,-56,w-2*w*X2,-56+104*X2],16,RD);g.restore();
+  if(pn>0){const s=1+.5*(1-pn)+.02*Math.sin(v*5),val=k.price-(k.price-k.code)*eo((v-2.9)/.8);g.save();g.globalAlpha=pn;g.translate(780,1232);g.scale(s,s);g.fillStyle=NV;rr(-240,-108,480,176,34);g.fill();g.textAlign='center';g.fillStyle='#fff';fs(600,34);g.fillText('With PADEL10',0,-58);g.fillStyle=LM;fit(800,104,eur(k.code),430);g.fillText(eur(val),0,40);g.restore()}
+  g.restore();confetti(780,1200,v-2.95,777,70);
+  g.globalAlpha=cl((v-3.6)/.3);g.fillStyle=NV;g.textAlign='center';fs(800,48);g.fillText('Code PADEL10, only at PadelPROShop',540,1390);g.fillText('How many did you get right?',540,1486);fs(600,30);g.fillText('Price checked '+D.date+'   padelcoupon.com',540,1548);g.restore()}
  g.globalAlpha=1;ticket()}
 </script>

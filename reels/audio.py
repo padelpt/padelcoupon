@@ -26,6 +26,41 @@ class Mix:
         s.add(t0 + 2.1, s.mar(81, .8), .6)
     def fanfare(s, t):
         for i, n in enumerate((72, 76, 79, 84, 88)): s.add(t + i*.09, s.mar(n, .9), .42)
+    def snare(s): t = tt(.2); return (.7*s.rg.normal(size=len(t))*np.exp(-t*26) + .6*np.sin(2*np.pi*190*t)*np.exp(-t*30))
+    def rim(s): t = tt(.06); return np.sin(2*np.pi*820*t)*np.exp(-t*70) + .3*s.rg.normal(size=len(t))*np.exp(-t*90)
+    def tick(s): t = tt(.05); return np.sin(2*np.pi*1500*t)*np.exp(-t*90)
+    def bell(s, n): t = tt(1.1); return (np.sin(2*np.pi*f(n)*t) + .3*np.sin(2*np.pi*f(n)*2.76*t)*np.exp(-t*7))*np.exp(-t*4.5)*np.minimum(1, t*400)
+    def whoosh(s): t = tt(.45); x = np.convolve(s.rg.normal(size=len(t)), np.ones(14)/14, 'same'); return x*np.sin(np.pi*t/.45)**2*2.2
+    def soft(s): t = tt(.05); return np.convolve(s.rg.normal(size=len(t)), np.ones(3)/3, 'same')*np.exp(-t*75)
+    def keys(s, n, d):  # piano elétrico suave
+        t = tt(d); w = 2*np.pi*f(n)*t; return np.sin(w + .9*np.exp(-t*5)*np.sin(w*2))*np.exp(-t*1.7)*np.minimum(1, t*90)*(1 + .12*np.sin(2*np.pi*4.6*t))*np.minimum(1, (d - t)*14)
+    def sub(s, n, d): t = tt(d); w = 2*np.pi*f(n)*t; return (np.sin(w) + .25*np.sin(2*w))*np.minimum(1, t*120)*np.minimum(1, (d - t)*20)*np.exp(-t*1.6)
+    def pluck(s, n): t = tt(.42); w = 2*np.pi*f(n)*t; return (np.sin(w) + .5*np.sin(2*w)*np.exp(-t*10) + .25*np.sin(3*w)*np.exp(-t*18))*np.exp(-t*8.5)*np.minimum(1, t*500)
+    def lofi(s, a, b):
+        """Groove calmo com piano elétrico, a 88 bpm."""
+        B = 60/88; bars = [((53, 57, 60, 64), 41), ((52, 55, 59, 62), 40), ((50, 53, 57, 60), 38), ((48, 52, 55, 59), 36)]; t = a; i = 0
+        while t < b:
+            ch, r = bars[i % 4]
+            for q, d in ((0, 1.6), (2.5, 1.3)):
+                for j, n in enumerate(ch): s.add(t + q*B + j*.012, s.keys(n + 12, d*B), .085)
+            for q, n, d in ((0, r, 1.3), (1.5, r, .45), (2.5, r + 7, .9)): s.add(t + q*B, s.sub(n, d*B), .30)
+            for q in (0, 1.66, 2.5): s.add(t + q*B, s.kick(), .55 if q != 1.66 else .35)
+            for q in (1, 3): s.add(t + q*B, s.snare(), .22); s.add(t + q*B, s.rim(), .12)
+            for q in range(8): s.add(t + (q/2 + (.1 if q % 2 else 0))*B, s.soft(), .10 if q % 2 else .06)
+            for q, n in (((.5, 76), (1.6, 79), (3.1, 74)) if i % 2 == 0 else ((.5, 72), (2.1, 76))): s.add(t + q*B, s.pluck(n), .09)
+            t += 4*B; i += 1
+    def latina(s, a, b):
+        """Ritmo latino com cordas dedilhadas, a 98 bpm."""
+        B = 60/98; bars = [((57, 60, 64), 45), ((53, 57, 60), 41), ((48, 52, 55), 36), ((55, 59, 62), 43)]; t = a; i = 0
+        while t < b:
+            ch, r = bars[i % 4]
+            for q in range(4): s.add(t + q*B, s.kick(), .55)
+            for q in (.75, 1.5, 2.75, 3.5): s.add(t + q*B, s.snare(), .24); s.add(t + q*B, s.rim(), .14)
+            for q in range(16): s.add(t + q*B/4, s.soft(), .07 if q % 4 == 2 else .035)
+            for q, d in ((0, .7), (1.5, .4), (2, .7), (3.5, .4)): s.add(t + q*B, s.sub(r, d*B), .32)
+            for q, j in ((0, 0), (.5, 1), (.75, 2), (1.5, 1), (2, 2), (2.5, 1), (2.75, 0), (3.5, 2)): s.add(t + q*B, s.pluck(ch[j] + 12), .17)
+            for q in (0, 1.5): s.add(t + q*B, s.pluck(ch[2] + 24), .06)
+            t += 4*B; i += 1
     def save(s, path):
         o = np.tanh(s.o * .95); k = int(R*.5); o[-k:] *= np.linspace(1, 0, k); o *= .88 / max(1e-6, np.abs(o).max())
         w = wave.open(path, 'wb'); w.setparams((1, 2, R, 0, 'NONE', '')); w.writeframes((o*32767).astype('<i2').tobytes())

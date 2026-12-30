@@ -22,14 +22,14 @@ def quiz(r):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('game', choices=['quiz', 'race']); a.add_argument('--hora', type=int, default=20); a.add_argument('--date', default=datetime.date.today().isoformat()); a.add_argument('--ids'); a.add_argument('--theme'); a.add_argument('--catalog', default=os.path.join(ROOT, 'site')); a.add_argument('--test', action='store_true'); o = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('game', choices=['quiz', 'race']); a.add_argument('--hora', type=int, default=20); a.add_argument('--date', default=datetime.date.today().isoformat()); a.add_argument('--musica', default='lofi', choices=['lofi', 'latina']); a.add_argument('--ids'); a.add_argument('--theme'); a.add_argument('--catalog', default=os.path.join(ROOT, 'site')); a.add_argument('--test', action='store_true'); o = a.parse_args()
     day = datetime.date.fromisoformat(o.date); rnd = random.Random(f'{o.date}-{o.hora}-{o.game}'); nome = f'{o.date}-{o.hora:02d}-{o.game}'
     w = P('work', nome); shutil.rmtree(w, ignore_errors=True); os.makedirs(w); os.makedirs(P('out'), exist_ok=True)
     cat = json.load(open(os.path.join(o.catalog, 'catalog.json'), encoding='utf-8'))
     theme, raw = picks.choose(cat['rackets'], o.game, day, o.hora, rnd, o.catalog, w, ids=[int(x) for x in o.ids.split(',')] if o.ids else None, theme=o.theme)
     rk = [dict(names.clean(r), id=r['id'], price=r['price'], code=r['priceCode'], year=r['year']) for r in raw]
     D = dict(rackets=rk, theme=theme, date=f"{day.day} {day:%b} {day.year}"); win = None
-    if o.game == 'quiz': D.update(quiz=quiz(raw[0]), colors=[('#5a2be2', '#4a1fc4'), ('#0b7a75', '#08635f'), ('#d6452b', '#bb3820'), ('#1d5fd1', '#174db0')][day.toordinal() % 4]); win = 0
+    if o.game == 'quiz': D.update(quiz=quiz(raw[0]), colors=(PAL := [('#5a2be2', '#5024cf'), ('#0b8079', '#09716b'), ('#1d5fd1', '#1954bb'), ('#c93a72', '#b53266')])[day.toordinal() % 4:] + PAL[:day.toordinal() % 4]); win = 0
     else:
         import race_sim; D['sim'] = race_sim.best(rnd.randrange(10 ** 6), day.toordinal() * 3 + (o.hora - 2) // 6); win = D['sim']['win']
     open(os.path.join(w, 'data.js'), 'w').write('const D=' + json.dumps(D) + ';')
@@ -46,13 +46,15 @@ def main():
         f.stdin.close(); assert f.wait() == 0; b.close()
     m = audio.Mix(n / 30, rnd.randrange(999)); wav = os.path.join(w, 'a.wav')
     if o.game == 'quiz':
-        m.beat(0, M['P0'], 116, g=.7); m.beat(M['P0'] + .4, M['END'] - .4, 116, (48, 48, 43, 43), .7)
+        getattr(m, o.musica)(0, M['END'] - .3)
         for i in range(3):
             t = M['T0'] + i * M['QD']
-            for k in range(5): m.add(t + .6 + k * .5, m.mar(76 if k % 2 else 72, .2), .16 + .03 * k)
-            m.add(t + M['REV'], m.mar(79, .8), .5); m.add(t + M['REV'] + .1, m.mar(84, .8), .5)
-        for x in (2.3, 2.5): m.add(M['P0'] + x, m.kick(), .9); m.add(M['P0'] + x, m.hat(), .3)
-        m.fanfare(M['P0'] + 3)
+            for x in range(3): m.add(t + .4 + x, m.tick(), .30 + .06 * x)
+            if i: m.add(t, m.whoosh(), .22)
+            for x, n in ((0, 76), (.09, 83)): m.add(t + M['REV'] + x, m.bell(n), .34)
+        m.add(M['P0'], m.whoosh(), .3)
+        for x in (2.1, 2.3): m.add(M['P0'] + x, m.snare(), .7)
+        for x, n in enumerate((72, 76, 79, 84)): m.add(M['P0'] + 2.85 + x * .08, m.bell(n), .3)
     else: race_sim.sound(m, M, D['sim'])
     m.save(wav); base = P('out', nome)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', base + '.mp4'], check=True)
