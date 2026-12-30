@@ -13,8 +13,8 @@ function ticket(){const X=60,Y=186,W=960,H=104,C=470,n=15;g.save();g.shadowColor
  g.fillStyle=NV;g.textAlign='center';const m=X+C+(W-C)/2+6;fs(800,42);g.fillText('10% off',m,Y+48);fs(800,34);g.fillText('at PadelPROShop',m,Y+86);g.restore()}
 // caixa do código: diz sempre em que loja funciona
 function codebox(k,y){const H=270;g.fillStyle=NV;rr(60,y,960,H,44);g.fill();g.fillStyle='#fff';rr(60,y,960,84,[44,44,0,0]);g.fill();g.strokeStyle=NV;g.lineWidth=6;rr(63,y+3,954,H-6,42);g.stroke();
- g.fillStyle=NV;g.textAlign='center';fs(800,46);g.fillText('Only at PadelPROShop',540,y+59);
- g.textAlign='left';g.fillStyle='#c9d3e2';fs(600,36);g.fillText('Exclusive code',108,y+138);g.fillStyle=LM;fs(800,88);g.fillText('PADEL10',104,y+228);g.textAlign='right';
+ g.fillStyle=NV;g.textAlign='center';fs(800,46);g.fillText('Use it at padelproshop.com',540,y+59);
+ g.textAlign='left';g.fillStyle='#c9d3e2';fs(600,36);g.fillText('Discount code',108,y+138);g.fillStyle=LM;fs(800,88);g.fillText('PADEL10',104,y+228);g.textAlign='right';
  if(k){g.fillStyle='#c9d3e2';fs(600,42);const p=eur(k.price);g.fillText(p,972,y+138);const w=g.measureText(p).width;line([972-w,y+124,972,y+124],4,'#c9d3e2');g.fillStyle='#fff';fs(800,84);g.fillText(eur(k.code),972,y+228)}
  else{g.fillStyle='#fff';fs(800,84);g.fillText('10% off',972,y+228)}g.textAlign='left'}
 function winner(W,u){const k=K[W],e=eo(u/.45);g.save();g.translate(0,1920*(1-e));g.fillStyle=LM;g.fillRect(0,0,1080,1920);ticket();g.fillStyle=NV;g.textAlign='left';fs(800,150);g.fillText('Winner!',60,430);
