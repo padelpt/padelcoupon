@@ -36,7 +36,7 @@ def get(url, **kw):
     for i in range(len(waits) + 1):
         try:
             r = S.get(url, timeout=30, **kw)
-            bad = r.status_code in (429, 430) or r.status_code >= 500
+            bad = r.status_code in (401, 403, 429, 430) or r.status_code >= 500
             if want_json and r.status_code == 200 and 'json' not in (r.headers.get('content-type') or '') and 'javascript' not in (r.headers.get('content-type') or ''):
                 bad = True
             if not bad:
@@ -53,7 +53,11 @@ def get(url, **kw):
 def all_products(path='/products.json'):
     out, page = [], 1
     while True:
-        j = get(f'{SHOP}{path}?limit=250&page={page}').json()
+        r = get(f'{SHOP}{path}?limit=250&page={page}')
+        try:
+            j = r.json()
+        except ValueError:
+            raise Blocked(f'{path} página {page}: {r.status_code} {r.headers.get("content-type")} (resposta sem JSON)')
         if not j.get('products'): break
         out += j['products']; page += 1
     return out
