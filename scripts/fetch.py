@@ -53,7 +53,9 @@ def get(url, **kw):
 def all_products(path='/products.json'):
     out, page = [], 1
     while True:
-        j = get(f'{SHOP}{path}?limit=250&page={page}').json()
+        r = get(f'{SHOP}{path}?limit=250&page={page}')
+        print('DIAG', r.status_code, r.headers.get('content-type'), r.url, dict((k, v) for k, v in r.headers.items() if k.lower() in ('server', 'cf-ray', 'location', 'retry-after', 'x-shopify-stage', 'content-length')), repr(r.text[:400]), flush=True)
+        j = r.json()
         if not j.get('products'): break
         out += j['products']; page += 1
     return out
